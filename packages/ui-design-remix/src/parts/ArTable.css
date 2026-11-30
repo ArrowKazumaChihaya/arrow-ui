@@ -239,3 +239,7 @@
 [data-ar-design="remix"] [data-ar="table"]>[data-part="scroll-shade"][data-side="end"]{background:linear-gradient(to left,rgba(31,41,51,.07),transparent)}
 /* 操作の列：幅は「ボタンの並び＋左右12px」（ArTable が測って決める）。余白はどの表も左右12pxにそろえる。 */
 [data-ar-design="remix"] [data-ar="table"][data-sized] tbody td:is([data-kind="actions"],[data-col="actions"]),[data-ar-design="remix"] [data-ar="table"][data-sized] tfoot td:is([data-kind="actions"],[data-col="actions"]),[data-ar-design="remix"] [data-ar="table"][data-sized] thead th:is([data-kind="actions"],[data-col="actions"]){padding-left:12px;padding-right:12px}
+/* 行の中の入力欄・選択・ボタンは行の高さに収める（編集にしても行の高さが変わらない。上下の余白4pxと線1pxの分を引いた高さ）。
+   2段の入力（手当の単価と回数、シフトの時間帯など）は段の数だけ伸びるのは仕方ない。 */
+[data-ar-design="remix"] [data-ar="table"]:not([data-variant="board"]) tbody[data-part="body"]{--ar-size-control-md:34px;--ar-size-control-sm:30px}
+[data-ar-design="remix"] [data-ar="table"][data-density="compact"]:not([data-variant="board"]) tbody[data-part="body"]{--ar-size-control-md:27px;--ar-size-control-sm:27px}

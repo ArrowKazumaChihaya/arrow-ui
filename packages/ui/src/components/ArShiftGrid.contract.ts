@@ -137,6 +137,8 @@ export interface ArShiftGridShow {
   planBreaks: boolean;
   /** マスの中の勤怠（打刻）の時間（cell.punches）。 */
   punches: boolean;
+  /** シフトのあるマスの中にも、提出（勤務可能）の時間を出す（出さない時は右上の「希」の札だけ）。 */
+  availTimes?: boolean;
   /** 表の下のショートカットキー・チャートの操作の案内。 */
   hints: boolean;
 }
@@ -247,6 +249,12 @@ export interface ArShiftGridLabels {
   break: string;
   punch: string;
   planBreak: string;
+  /** マスの中の時刻の前の1文字の札（休憩・シフト休憩・勤怠・有給・提出）。 */
+  breakTag: string;
+  planBreakTag: string;
+  punchTag: string;
+  leaveTag: string;
+  availTag: string;
   noShift: string;
   noPattern: string;
   weekdays: readonly string[];

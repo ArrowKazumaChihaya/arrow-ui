@@ -44,6 +44,7 @@ import type {
   ArTableSort,
 } from "./ArTable.contract";
 import { editKeyOf, isFilledRange, toTimeRanges } from "../internal/table";
+import { actionsWidthMemo } from "../internal/tableMemo";
 import ArButton from "./ArButton.vue";
 import ArViewOptions from "./ArViewOptions.vue";
 import type { ArViewOptionGroup } from "./ArViewOptions.contract";
@@ -65,7 +66,8 @@ const props = withDefaults(defineProps<ArTableProps<Row>>(), {
   blank: "—",
   rowOff: undefined,
   labels: () => ({}),
-  sortableRows: false,
+  // 渡されない時は undefined（並べ替えのない表）。false は「並べ替えのある表で、今だけ止めている」（追加・編集中など）。
+  sortableRows: undefined,
   columnGroups: () => [],
   openGroups: () => [],
   edits: () => ({}),
@@ -98,8 +100,19 @@ const groupOf = (c: ArTableColumn<Row>): ArTableColumnGroup | undefined =>
   c.group ? groupMap.value.get(c.group) : undefined;
 const isGroupOpen = (k?: string) => !!k && openSet.value.has(k);
 /** いま出す列（まとまりの開け閉めで出る列が変わる）。 */
-const hiddenViewKeys = ref<string[]>([]);
 const columnViewKey = (c: ArTableColumn<Row>) => (c.group ? "group:" + c.group : "column:" + c.key);
+/** 表示内容で隠している列。viewHidden の列は最初から隠しておく（後から増えた列も、選ばれるまで隠す）。 */
+const hiddenViewKeys = ref<string[]>(props.columns.filter((c) => c.viewHidden).map((c) => "column:" + c.key));
+const seenViewKeys = new Set(props.columns.map((c) => "column:" + c.key));
+watch(
+  () => props.columns.map((c) => c.key),
+  () => {
+    const added = props.columns.filter((c) => !seenViewKeys.has("column:" + c.key));
+    added.forEach((c) => seenViewKeys.add("column:" + c.key));
+    const hide = added.filter((c) => c.viewHidden).map((c) => "column:" + c.key);
+    if (hide.length) hiddenViewKeys.value = [...hiddenViewKeys.value, ...hide];
+  },
+);
 const requiredViewKeys = computed(
   () => new Set(props.columns.filter((c, index) => index === 0 || c.key === "actions").map(columnViewKey)),
 );
@@ -322,7 +335,9 @@ const hoverKey = ref<ArRowKey | null>(null);
 const selectHead = useDesignForm<"check" | "label">("ArTable", "selectHead", "check");
 /** 形（ArDesign.forms.ArTable.dragHandle）：column は並べ替えのつまみを左の専用の列に、cell は1列目のセルの頭に置く。 */
 const handleForm = useDesignForm<"column" | "cell">("ArTable", "dragHandle", "column");
-const handleColumn = computed(() => props.sortableRows && handleForm.value === "column");
+/** 並べ替えのある表か（今止めていても、つまみの場所は空けたままにして列の幅を変えない）。 */
+const reorderable = computed(() => props.sortableRows !== undefined);
+const handleColumn = computed(() => reorderable.value && handleForm.value === "column");
 /** 形（ArDesign.forms.ArTable.groupToggle）：chevron は開け閉めのボタンに ∨／›、menu は今の ARROW の Th の isToggle と同じ menu の絵。 */
 const groupToggle = useDesignForm<"chevron" | "menu">("ArTable", "groupToggle", "chevron");
 const L = computed<ArTableLabels>(() => ({
@@ -721,6 +736,8 @@ const MAX_STRETCH = 1.5;
 const NARROW_WIDTH = 640;
 /** 選択・つまみ・開閉の列の幅。 */
 const SIDE_WIDTH = { drag: 40, select: 48, expand: 40 } as const;
+/** 選択の列の幅（「全選択」の文字がある時は文字とチェックが入る幅）。 */
+const selectColWidth = computed(() => Math.max(SIDE_WIDTH.select, headMin.value.__select ?? 0));
 /** 操作の列の既定の幅：小さいボタン2つ（32px）と間・左右の余白。入力できる表は［取り消し］［確定］の入る幅。 */
 const ACTIONS_WIDTH = 104;
 const EDITABLE_ACTIONS_WIDTH = 136;
@@ -746,11 +763,26 @@ function baseOf(c: ArTableColumn<Row>): number {
  * （編集の行のボタンなどで行ごとに並びが違っても、操作するたびに列の幅が動かないように）。
  */
 const actionsContent = ref<Record<string, number>>({});
+/** 測った幅を覚えておく鍵（同じ表を開き直した時・行が0件の時もその幅を使う）。 */
+const memoKey = computed(() => `${props.caption ?? ""}|${cols.value.map((c) => c.key).join(",")}|${fontScale.value}|${narrow.value}`);
+watch(
+  memoKey,
+  (key) => {
+    const memo = actionsWidthMemo.get(key);
+    if (memo) actionsContent.value = { ...memo, ...actionsContent.value };
+  },
+  { immediate: true },
+);
 /** 操作の列の、ボタンの左右の余白。 */
 const ACTIONS_PAD = 12;
+/** 小さいボタンの大きさ（測る前の既定の幅を、ボタン2つ分としてここから出す）。 */
+const controlSm = ref(0);
 function actionsWidthOf(key: string, fallback: number): number {
   const content = actionsContent.value[key];
-  return content ? Math.ceil(content) + ACTIONS_PAD * 2 : Math.round(fallback * fontScale.value);
+  if (content) return Math.ceil(content) + ACTIONS_PAD * 2;
+  // まだ測っていない（行が0件など）：ボタン2つ分。入力できる表などで決まった幅を渡されたら、その幅より狭くはしない。
+  const twoButtons = controlSm.value ? controlSm.value * 2 + 8 + ACTIONS_PAD * 2 : 0;
+  return twoButtons && fallback === ACTIONS_WIDTH ? twoButtons : Math.round(fallback * fontScale.value);
 }
 /** 操作の列（kind:"actions"）の幅。 */
 function fixedColWidth(c: ArTableColumn<Row>): number {
@@ -760,6 +792,17 @@ function fixedColWidth(c: ArTableColumn<Row>): number {
 const actionsSlotWidth = computed(() =>
   actionsWidthOf("__actions", props.actionsWidth ?? (editableTable.value ? EDITABLE_ACTIONS_WIDTH : ACTIONS_WIDTH)),
 );
+/** 見出しに差し込んだ中身（「全選択」の文字とチェックなど）の、折り返さない時の幅＋見出しの左右の余白。 */
+function naturalHeadWidth(th: HTMLElement): number {
+  const probe = document.createElement("div");
+  probe.style.cssText = "position:absolute;left:0;top:0;visibility:hidden;pointer-events:none;width:max-content;white-space:nowrap;display:flex;align-items:center";
+  for (const node of Array.from(th.childNodes)) probe.appendChild(node.cloneNode(true));
+  th.appendChild(probe);
+  const width = probe.getBoundingClientRect().width;
+  probe.remove();
+  const cs = getComputedStyle(th);
+  return width + (Number.parseFloat(cs.paddingLeft) || 0) + (Number.parseFloat(cs.paddingRight) || 0);
+}
 let headCanvas: CanvasRenderingContext2D | null | undefined;
 /** 見出しの文字を測るための canvas（使えない環境では null）。 */
 function headMeasureContext(): CanvasRenderingContext2D | null {
@@ -797,35 +840,58 @@ function measureContentWidths(): void {
       actionsChanged = true;
     }
   }
-  if (actionsChanged) actionsContent.value = actions;
+  if (actionsChanged) {
+    actionsContent.value = actions;
+    actionsWidthMemo.set(memoKey.value, actions);
+  }
   const heads: Record<string, number> = { ...headMin.value };
   let headsChanged = false;
   const ctx = headMeasureContext();
   for (const th of ctx ? Array.from(t.querySelectorAll<HTMLTableCellElement>("thead th[data-col-key]")) : []) {
     const key = th.dataset.colKey;
     const col = cols.value.find((c) => c.key === key);
-    if (!key || !col || !col.title || isFixedCol(col) || th.colSpan > 1) continue;
+    if (!key || !col || isFixedCol(col) || th.colSpan > 1) continue;
+    // 見出しに部品を差し込んだ列（head-<key> の欄）は、中身そのものの幅を測る。
+    if (slots[`head-${key}`]) {
+      const need = Math.ceil(naturalHeadWidth(th) + 2);
+      if (need !== heads[key]) {
+        heads[key] = need;
+        headsChanged = true;
+      }
+      continue;
+    }
+    if (!col.title) continue;
     // 見出しの文字の幅はフォントから直接測る（表の並びに左右されない）。並べ替えの印・余白の分を足す。
-    const sort = th.querySelector<HTMLElement>('[data-part="sort"]');
-    const textEl = sort?.querySelector<HTMLElement>("span") ?? th;
+    // 並べ替えのボタン・開閉のボタン（閉じた列の「支給合計」など）は、アイコンと間の分も足す。
+    const control = th.querySelector<HTMLElement>('[data-part="sort"],[data-part="group-toggle"]');
+    const textEl = control?.dataset.part === "sort" ? (control.querySelector<HTMLElement>("span") ?? control) : (control ?? th);
     const cs = getComputedStyle(textEl);
     ctx!.font = cs.font;
     const spacing = Number.parseFloat(cs.letterSpacing) || 0;
     const text = ctx!.measureText(col.title).width + spacing * col.title.length;
     const thCs = getComputedStyle(th);
     let extra = (Number.parseFloat(thCs.paddingLeft) || 0) + (Number.parseFloat(thCs.paddingRight) || 0);
-    if (sort) {
-      const icon = sort.querySelector("svg")?.getBoundingClientRect().width ?? 0;
-      const sortCs = getComputedStyle(sort);
+    if (control) {
+      const icon = control.querySelector("svg")?.getBoundingClientRect().width ?? 0;
+      const controlCs = getComputedStyle(control);
       extra +=
         icon +
-        (Number.parseFloat(sortCs.columnGap) || 0) +
-        (Number.parseFloat(sortCs.paddingLeft) || 0) +
-        (Number.parseFloat(sortCs.paddingRight) || 0);
+        (Number.parseFloat(controlCs.columnGap) || 0) +
+        (Number.parseFloat(controlCs.paddingLeft) || 0) +
+        (Number.parseFloat(controlCs.paddingRight) || 0);
     }
     const need = Math.ceil(text + extra + 2);
     if (need !== heads[key]) {
       heads[key] = need;
+      headsChanged = true;
+    }
+  }
+  // 「全選択」の文字のある選択の列（select-head="label"）も、文字とチェックが入る幅にする。
+  const selectTh = t.querySelector<HTMLElement>('thead th[data-col="select"]');
+  if (selectTh && selectHead.value === "label") {
+    const need = Math.ceil(naturalHeadWidth(selectTh) + 2);
+    if (need !== heads.__select) {
+      heads.__select = need;
       headsChanged = true;
     }
   }
@@ -843,7 +909,7 @@ function colStyle(c: ArTableColumn<Row>): Record<string, string> | undefined {
 const sideWidth = computed(
   () =>
     (handleColumn.value ? SIDE_WIDTH.drag : 0) +
-    (props.selectable ? SIDE_WIDTH.select : 0) +
+    (props.selectable ? selectColWidth.value : 0) +
     (props.expandable ? SIDE_WIDTH.expand : 0),
 );
 /** 種類を決めた表の幅（列の幅の合計。中身では変わらない）。 */
@@ -866,6 +932,8 @@ function relayout(): void {
   const vp = viewportEl.value;
   if (!root || !vp) return;
   const scale = Number.parseFloat(getComputedStyle(root).getPropertyValue("--ar-font-scale")) || 1;
+  const body = tableEl.value?.querySelector("tbody") ?? root;
+  controlSm.value = Number.parseFloat(getComputedStyle(body).getPropertyValue("--ar-size-control-sm")) || 0;
   const isNarrow = root.clientWidth < NARROW_WIDTH;
   if (scale !== fontScale.value || isNarrow !== narrow.value) {
     // 文字の大きさや詰めた幅が変わったら、ボタンの並びと見出しを測り直す。
@@ -885,7 +953,7 @@ function relayout(): void {
 }
 /** はみ出して「…」になったセルには、マウスを乗せた時に全文を出す（title）。 */
 function showClippedText(event: MouseEvent): void {
-  if (!sized.value || !(event.target instanceof Element)) return;
+  if (!(event.target instanceof Element)) return;
   const cell = event.target.closest<HTMLElement>("td,th");
   if (!cell || !tableEl.value?.contains(cell)) return;
   // 切れている要素（いちばん内側）の文字だけを出す（氏名の頭文字の丸などは入れない）。
@@ -959,7 +1027,7 @@ const colspan = computed(
         </caption>
         <colgroup>
           <col v-if="handleColumn" data-col="drag" :style="sized ? { width: `${SIDE_WIDTH.drag}px` } : undefined" />
-          <col v-if="selectable" data-col="select" :style="sized ? { width: `${SIDE_WIDTH.select}px` } : undefined" />
+          <col v-if="selectable" data-col="select" :style="sized ? { width: `${selectColWidth}px` } : undefined" />
           <col v-if="expandable" data-col="expand" :style="sized ? { width: `${SIDE_WIDTH.expand}px` } : undefined" />
           <col
             v-for="c in cols"
@@ -1242,7 +1310,8 @@ const colspan = computed(
                     data-part="drag-handle"
                     :data-key="keyOf(row)"
                     :aria-label="L.dragHandle"
-                    :disabled="anyEditing || undefined"
+                    :disabled="anyEditing || !sortableRows || undefined"
+                    :data-idle="!sortableRows || undefined"
                     @click.stop
                     @keydown="onHandleKey($event, i)"
                     @mousedown="armed = keyOf(row)"
@@ -1317,12 +1386,13 @@ const colspan = computed(
                   :style="cellStickStyle(row, c)"
                 >
                   <button
-                    v-if="sortableRows && !handleColumn && c === cols[0] && j === 1"
+                    v-if="reorderable && !handleColumn && c === cols[0] && j === 1"
                     type="button"
                     data-part="drag-handle"
                     :data-key="keyOf(row)"
                     :aria-label="L.dragHandle"
-                    :disabled="anyEditing || undefined"
+                    :disabled="anyEditing || !sortableRows || undefined"
+                    :data-idle="!sortableRows || undefined"
                     @click.stop
                     @keydown="onHandleKey($event, i)"
                     @mousedown="armed = keyOf(row)"

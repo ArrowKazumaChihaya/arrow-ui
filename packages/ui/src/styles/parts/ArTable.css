@@ -66,3 +66,5 @@
 [data-ar="table"]>[data-part="toolbar"]{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:8px;margin-bottom:12px;max-width:100%}
 [data-ar="table"]>[data-part="scroll-shade"]{position:absolute;width:12px;pointer-events:none;opacity:0;transition:opacity .25s ease;z-index:4}
 [data-ar="table"]>[data-part="scroll-shade"][data-on]{opacity:1}
+/* 並べ替えを今だけ止めている時（追加・編集中など）は、つまみを隠して場所だけ残す（列の幅・項目名の位置を変えない）。 */
+[data-ar="table"] [data-part="drag-handle"][data-idle]{visibility:hidden}

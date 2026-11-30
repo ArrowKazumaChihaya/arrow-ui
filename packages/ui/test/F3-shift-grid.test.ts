@@ -223,7 +223,11 @@ describe("ArShiftGrid", () => {
       "1": { ...cells["1"], "2026-10-18": { ...cells["1"]!["2026-10-18"], leave: { time: { start: 780, end: 1080 } } } },
     };
     const w = mount(ArShiftGrid, { props: { ...base, cells: withLeave, columnWidth: 120 } });
-    expect(cell(w, 0, 0).get('[data-part="leave-mark"]').text()).toBe("有給 13:00–18:00");
+    // 半日有給はマスの中の1行（有の札と時刻）。時刻の下の札（leave-mark）は使わない。
+    const leaveRow = cell(w, 0, 0).get('[data-part="detail"]:has([data-kind="leave"])');
+    expect(leaveRow.get('[data-part="detail-tag"]').text()).toBe("有");
+    expect(leaveRow.get('[data-part="detail-tag"]').attributes("title")).toBe("有給");
+    expect(leaveRow.text()).toBe("有13:00–18:00");
     expect(cell(w, 0, 0).findAll('[data-part="shift"]>[data-part="line"]').map((x) => x.text())).toEqual(["9:00–18:00"]);
     await w.setProps({ show: { leave: false } });
     expect(cell(w, 0, 0).find('[data-part="leave-mark"]').exists()).toBe(false);
@@ -234,10 +238,12 @@ describe("ArShiftGrid", () => {
   it("マスにシフト・休憩・勤怠の時間を出し、表示内容でそれぞれ消せる。列の幅を決めたら枠が余っても広げない", async () => {
     const withPunch = { ...cells, "1": { ...cells["1"], "2026-10-18": { ...cells["1"]!["2026-10-18"], punches: [{ start: 542, end: 1085 }] } } };
     const w = mount(ArShiftGrid, { props: { ...base, cells: withPunch, columnWidth: 120 } });
-    expect(cell(w, 0, 0).findAll('[data-part="detail"]').map((x) => x.text())).toEqual(["休憩12:00–13:00", "勤怠9:02–18:05"]);
+    // 時刻の前は1文字の札（休・勤）。札の title に名前（休憩・勤怠）。
+    expect(cell(w, 0, 0).findAll('[data-part="detail"]').map((x) => x.text())).toEqual(["休12:00–13:00", "勤9:02–18:05"]);
+    expect(cell(w, 0, 0).findAll('[data-part="detail-tag"]').map((x) => x.attributes("title"))).toEqual(["休憩", "勤怠"]);
     expect(w.get('[data-ar="shift-grid"]').attributes("data-fixed")).toBe("");
     await w.setProps({ show: { punches: false } });
-    expect(cell(w, 0, 0).findAll('[data-part="detail"]').map((x) => x.text())).toEqual(["休憩12:00–13:00"]);
+    expect(cell(w, 0, 0).findAll('[data-part="detail"]').map((x) => x.text())).toEqual(["休12:00–13:00"]);
     await w.setProps({ show: { breaks: false, punches: false, times: false } });
     expect(cell(w, 0, 0).findAll('[data-part="detail"]')).toHaveLength(0);
     expect(cell(w, 0, 0).findAll('[data-part="shift"]>[data-part="line"]')).toHaveLength(0);

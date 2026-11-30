@@ -118,6 +118,11 @@ const L = computed<ArShiftGridLabels>(() => ({
   break: "休憩",
   punch: "勤怠",
   planBreak: "シフト休憩",
+  breakTag: "休",
+  planBreakTag: "予",
+  punchTag: "勤",
+  leaveTag: "有",
+  availTag: "希",
   noShift: "シフトなし",
   noPattern: "パターンなし",
   weekdays: ["日", "月", "火", "水", "木", "金", "土"],
@@ -166,7 +171,7 @@ const tipForm = useDesignForm<"line" | "section">("ArShiftGrid", "tip", "line");
 const hintForm = useDesignForm<"kbd" | "text">("ArShiftGrid", "hint", "kbd");
 const summaryForm = useDesignForm<"dots" | "paren">("ArShiftGrid", "summary", "dots");
 
-const SHOW: ArShiftGridShow = { avatar: true, code: false, hours: true, days: true, off: true, count: true, shortage: true, events: true, locked: true, unpublished: true, leave: true, avail: true, times: true, breaks: true, planBreaks: true, punches: true, hints: true };
+const SHOW: ArShiftGridShow = { avatar: true, code: false, hours: true, days: true, off: true, count: true, shortage: true, events: true, locked: true, unpublished: true, leave: true, avail: true, times: true, breaks: true, planBreaks: true, punches: true, availTimes: false, hints: true };
 const show = computed<ArShiftGridShow>(() => ({ ...SHOW, ...props.show }));
 const uid = useId("ar-sg");
 
@@ -405,9 +410,15 @@ const cellViews = computed<CellView[][]>(() => {
         // シフト・休憩・シフト休憩・勤怠（打刻）は、表示内容でそれぞれ出す・出さないを選ぶ。
         const planBreaks = [...(c?.planBreaks ?? [])];
         const punches = [...(c?.punches ?? [])];
-        if (show.value.breaks && breaks.length) detail.push({ label: narrow ? "" : L.value.break, values: spans(breaks) });
-        if (show.value.planBreaks && planBreaks.length) detail.push({ label: narrow ? "" : L.value.planBreak, values: spans(planBreaks) });
-        if (show.value.punches && punches.length) detail.push({ label: narrow ? "" : L.value.punch, values: spans(punches) });
+        // 時刻の前に1文字の札（休・予・勤）を置いて、どの時刻か分かるようにする（狭い列でも札は消さない）。
+        if (show.value.breaks && breaks.length) detail.push({ label: L.value.break, tag: L.value.breakTag, kind: "break", values: spans(breaks) });
+        if (show.value.planBreaks && planBreaks.length) detail.push({ label: L.value.planBreak, tag: L.value.planBreakTag, kind: "planBreak", values: spans(planBreaks) });
+        if (show.value.punches && punches.length) detail.push({ label: L.value.punch, tag: L.value.punchTag, kind: "punch", values: spans(punches) });
+        // 同じ日の半日・時間有給も同じ形の1行（有の札と時刻）。時刻の下に札を詰めて置かない。
+        if (show.value.leave && isLeave(c)) detail.push({ label: leaveLabel, tag: L.value.leaveTag, kind: "leave", values: leaveTime ? spans([leaveTime]) : [] });
+        // 表示内容で選んだ時は、提出（勤務可能）の時間もマスの中に出す。
+        if (show.value.avail && show.value.availTimes && c?.avail?.times.length)
+          detail.push({ label: L.value.avail, tag: L.value.availTag, kind: "avail", values: spans(c.avail.times) });
         if (cellText.value.hidden) {
           lines = [];
           detail = [];
@@ -438,9 +449,10 @@ const cellViews = computed<CellView[][]>(() => {
         times,
         breaks,
         barLabel: leave ? leaveLabel : times.map(spanShort).join(" / "),
-        leaveMark: leaveWithShift ? (leaveTime && colW.value >= 60 ? `${leaveLabel} ${spanShort(leaveTime)}` : leaveLabel) : "",
+        // 有給はマスの中の行（有の札）で出すので、時刻の下の札は使わない（leaveMark は旧来の利用のために空で残す）。
+        leaveMark: "",
         leaveTime: leaveWithShift ? leaveTime : undefined,
-        availMark: !!availMark,
+        availMark: !!availMark && !show.value.availTimes,
         style,
       };
     }),
@@ -1130,7 +1142,7 @@ const dayOf = (dv: DayView) => dv.d;
                       <span v-for="(l, i) in cv(mv.r, c).lines" :key="i" data-part="line">{{ l }}</span>
                       <span v-if="cv(mv.r, c).leaveMark" data-part="leave-mark">{{ cv(mv.r, c).leaveMark }}</span>
                       <span v-for="(d, i) in cv(mv.r, c).detail" :key="'d' + i" data-part="detail">
-                        <b data-part="detail-label">{{ d.label }}</b><span v-for="(v, j) in d.values" :key="j" data-part="line">{{ v }}</span>
+                        <b v-if="d.tag" data-part="detail-tag" :data-kind="d.kind" :title="d.label">{{ d.tag }}</b><b v-else data-part="detail-label">{{ d.label }}</b><span v-for="(v, j) in d.values" :key="j" data-part="line">{{ v }}</span>
                       </span>
                     </span>
                     <button
@@ -1181,7 +1193,7 @@ const dayOf = (dv: DayView) => dv.d;
                     </span>
                     <span data-part="bar-label">{{ drag && barsOf(mv.r, c).state ? barsOf(mv.r, c).times.map(spanShort).join(" / ") : cv(mv.r, c).barLabel }}</span>
                   </span>
-                  <i v-if="cv(mv.r, c).availMark" data-part="avail-mark" aria-hidden="true" />
+                  <i v-if="cv(mv.r, c).availMark" data-part="avail-mark" aria-hidden="true" :title="L.avail">{{ L.availTag }}</i>
                   <span v-if="fillHere(mv.r, c)" data-part="fill-handle" aria-hidden="true" />
                   <ArIcon v-if="cv(mv.r, c).locked && show.locked" line name="lock" data-part="lock" aria-hidden="true" />
                 </div>
