@@ -4,7 +4,8 @@
 [data-ar-design="remix"] [data-ar="table"]>[data-part="viewport"]:focus-visible{outline:2px solid var(--ar-accent);outline-offset:2px}
 /* 見出しは本文より少し大きく中央寄せ。列の境目が分かるよう、薄い縦線を入れる（最後の列は入れない）。 */
 [data-ar-design="remix"] [data-ar="table"] [data-part="header-cell"]{padding:0 8px;background:var(--ar-accent-subtle);color:var(--ar-accent-ink);font-size:calc(13px * var(--ar-font-scale, 1));font-weight:700;letter-spacing:.02em;line-height:1.5;white-space:nowrap;text-align:center;border-bottom:1px solid var(--ar-color-border);border-right:1px solid color-mix(in srgb,var(--ar-accent-ink) 32%,transparent)}
-[data-ar-design="remix"] [data-ar="table"] tr>[data-part="header-cell"]:last-child{border-right:0}
+/* 右の線を消すのは表の右端の見出しだけ（data-edge-end）。2段の見出しの2段目の最後（ボタンの列の左の「休終」など）は右端ではないので線を残す。 */
+[data-ar-design="remix"] [data-ar="table"] [data-part="header-cell"][data-edge-end]{border-right:0}
 [data-ar-design="remix"] [data-ar="table"] [data-part="header-cell"]:is([data-col="select"],[data-col="drag"],[data-col="expand"],[data-col="actions"]){border-right:0}
 [data-ar-design="remix"] [data-ar="table"] thead[data-part="head"]>tr{height:42px}
 [data-ar-design="remix"] [data-ar="table"] :is(tbody[data-part="body"]>tr[data-part="row"],tfoot[data-part="foot"]>tr){height:44px}

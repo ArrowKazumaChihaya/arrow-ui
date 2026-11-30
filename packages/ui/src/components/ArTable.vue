@@ -1092,6 +1092,7 @@ const colspan = computed(
                 v-if="h.kind === 'group'"
                 data-part="header-cell"
                 data-group-cell
+                :data-edge-end="(!hasActions && cols[cols.length - 1]?.group === h.group.key) || undefined"
                 scope="colgroup"
                 :colspan="h.colspan"
                 :data-collapsible="h.group.collapsible || undefined"
@@ -1123,6 +1124,7 @@ const colspan = computed(
                 :data-wrap="h.col.wrap || undefined"
                 :data-kind="h.col.kind"
                 :data-col-key="h.col.key"
+                :data-edge-end="(!hasActions && h.col === cols[cols.length - 1]) || undefined"
                 :data-sticky="stickAttr(h.col)"
                 :data-sticky-key="stickAttr(h.col) ? h.col.key : undefined"
                 :data-sticky-edge="edgeAttr(h.col)"
@@ -1197,6 +1199,7 @@ const colspan = computed(
               data-part="header-cell"
               data-col="actions"
               data-col-key="__actions"
+              data-edge-end
               data-align="end"
               scope="col"
               :rowspan="headSpan"
@@ -1216,6 +1219,7 @@ const colspan = computed(
                 :data-group-start="groupStart(h.col) || undefined"
                 :data-kind="h.col.kind"
                 :data-col-key="h.col.key"
+                :data-edge-end="(!hasActions && h.col === cols[cols.length - 1]) || undefined"
                 :aria-sort="ariaSort(h.col)"
               >
                 <slot :name="`head-${h.col.key}`" :column="h.col">

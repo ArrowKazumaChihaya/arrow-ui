@@ -585,6 +585,8 @@
 /* 古い表の見出しも新しい表（ArTable）と同じ：13px・中央寄せ・区切り線はテーマ色、2段の見出しの間にも線。 */
 [data-ar-design="remix"] table[data-ui-part="table"] thead th:not([data-ui-fixed], [data-ui-fixed] *){font-size:calc(13px * var(--ar-font-scale, 1));text-align:center;letter-spacing:.02em}
 [data-ar-design="remix"] table[data-ui-part="table"]:not(.login__version) thead th+th:not([data-ui-fixed], [data-ui-fixed] *){border-left-color:color-mix(in srgb,var(--ar-accent-ink) 32%,transparent)}
+/* 2段の見出しの2段目の最初の見出し（勤怠詳細の「シフト」の「開始」など）：左は2段にまたがる見出しなので、左の線を引く（th+th では付かない）。 */
+[data-ar-design="remix"] table[data-ui-part="table"]:not(.login__version) thead tr+tr>th:first-child:not([data-ui-fixed], [data-ui-fixed] *){border-left:1px solid color-mix(in srgb,var(--ar-accent-ink) 32%,transparent)}
 [data-ar-design="remix"] table[data-ui-part="table"] thead tr+tr>th:not([data-ui-fixed], [data-ui-fixed] *){border-top:1px solid color-mix(in srgb,var(--ar-accent-ink) 24%,transparent)}
 
 /* 勤怠詳細の時刻の列（2026-11-27 詰め直し）：左右の余白は 4px。同じまとまりの列は同じ幅で、編集していない時も幅を変えない。
