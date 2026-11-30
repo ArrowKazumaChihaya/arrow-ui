@@ -866,7 +866,8 @@ function measureContentWidths(): void {
     const control = th.querySelector<HTMLElement>('[data-part="sort"],[data-part="group-toggle"]');
     const textEl = control?.dataset.part === "sort" ? (control.querySelector<HTMLElement>("span") ?? control) : (control ?? th);
     const cs = getComputedStyle(textEl);
-    ctx!.font = cs.font;
+    // cs.font（まとめた書き方）は font-variant などの指定で空になることがある（空だと既定の小さい字体で測ってしまう）。
+    ctx!.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
     const spacing = Number.parseFloat(cs.letterSpacing) || 0;
     const text = ctx!.measureText(col.title).width + spacing * col.title.length;
     const thCs = getComputedStyle(th);
