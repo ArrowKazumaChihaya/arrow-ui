@@ -26,6 +26,8 @@ export interface ArViewOption {
   sample?: ArViewOptionSample;
   /** 選べない（いつも出すものなど）。 */
   disabled?: boolean;
+  /** 並べ替え（sortable）で動かせない（固定の列など）。 */
+  fixed?: boolean;
 }
 
 export interface ArViewOptionGroup {
@@ -62,6 +64,10 @@ export interface ArViewOptionPresetDraft {
 export interface ArViewOptionsProps {
   /** 出すものの key の並び（v-model）。 */
   modelValue: readonly string[];
+  /** 並べ替えできるようにする（1.2）。項目の左のつまみをドラッグ、または Alt+↑↓ で、同じまとまりの中で順番を入れ替え、update:order を出す。 */
+  sortable?: boolean;
+  /** 項目の順番（v-model:order。全部の key）。省くと groups の順。 */
+  order?: readonly string[];
   /** 選べるもの（見出しごとのまとまり）。 */
   groups: readonly ArViewOptionGroup[];
   /** ボタンの文字（「表示内容」「カレンダーに表示」）。 */

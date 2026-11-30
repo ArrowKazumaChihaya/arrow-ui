@@ -264,6 +264,8 @@ export interface ArTableProps<Row> {
   columns: readonly ArTableColumn<Row>[];
   /** 列・サムネイルの表示を ArViewOptions で切り替える。先頭列と操作列は常に表示する。 */
   viewOptions?: boolean;
+  /** 行の中で入力する表。普段の行も入力欄が収まる高さにして、編集にしても行の高さを変えない（入力できる列・editing のある表は自動）。 */
+  inputRows?: boolean;
   viewOptionsLabels?: { label?: string; columns?: string; avatar?: string; all?: string; close?: string };
 
   /** 行のデータ（並べ替え・絞り込み・ページ分けは製品がしたもの）。 */

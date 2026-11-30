@@ -47,3 +47,9 @@
 
 /* 項目のチェックは ArCheckbox の decorative・sm（16px・角丸5。印は _choice.css）。項目を hover したら印もテーマ色の枠。 */
 [data-ar-design="remix"] [data-ar="view-options-panel"]>[data-part="panel"]>[data-part="group"]>[data-part="option"]:hover:not(:disabled)>[data-ar="checkbox"]>[data-part="control"]>[data-part="box"]{border-color:var(--ar-accent)}
+/* 1.2 並べ替え：左のつまみ（固定の項目は場所だけ残して隠す）、つかんだ項目は薄く、落とす位置に線。 */
+[data-ar-design="remix"] [data-ar="view-options-panel"] [data-part="option"]>[data-part="grip"]{flex:none;width:14px;height:14px;color:var(--ar-color-text-faint);cursor:grab}
+[data-ar-design="remix"] [data-ar="view-options-panel"] [data-part="option"]>[data-part="grip"][data-fixed]{visibility:hidden}
+[data-ar-design="remix"] [data-ar="view-options-panel"] [data-part="option"][data-dragging]{opacity:.45}
+[data-ar-design="remix"] [data-ar="view-options-panel"] [data-part="option"][data-drop="before"]{box-shadow:inset 0 2px 0 var(--ar-accent)}
+[data-ar-design="remix"] [data-ar="view-options-panel"] [data-part="option"][data-drop="after"]{box-shadow:inset 0 -2px 0 var(--ar-accent)}

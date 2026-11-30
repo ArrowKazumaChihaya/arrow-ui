@@ -409,6 +409,37 @@ describe("ArTable 操作の列はボタンの並び＋左右12px、見出しは�
   });
 });
 
+describe("ArTable 表示内容の並べ替え", () => {
+  it("固定の列（先頭・止めた列）は動かさず、ほかの列だけ並べ替え、まとまりは一緒に動く", async () => {
+    const columns = [
+      { key: "code", title: "コード" },
+      { key: "name", title: "氏名", sticky: true },
+      { key: "a", title: "A" },
+      { key: "g1", title: "G1", group: "g" },
+      { key: "g2", title: "G2", group: "g" },
+      { key: "b", title: "B" },
+    ];
+    const w = mount(T, {
+      props: { rows: [{ id: 1 }], rowKey: "id", columns, columnGroups: [{ key: "g", title: "まとまり" }], viewOptions: true, caption: "並べ替えの確認" },
+    });
+    const vo = w.findComponent({ name: "ArViewOptions" });
+    expect(vo.props("sortable")).toBe(true);
+    const options = (vo.props("groups") as { options: { key: string; fixed?: boolean }[] }[])[0]!.options;
+    expect(options.filter((o) => o.fixed).map((o) => o.key)).toEqual(["column:code", "column:name"]);
+    vo.vm.$emit("update:order", ["column:code", "column:name", "column:b", "group:g", "column:a"]);
+    await nextTick();
+    const heads = w.findAll("thead tr:last-child th, thead tr:first-child th[rowspan]").map((x) => x.text());
+    expect(w.findAll("colgroup col").length).toBe(6);
+    expect(w.find("thead").text().replace(/\s/g, "")).toMatch(/コード.*氏名.*B.*まとまり.*A/);
+    expect(heads.join(",")).toContain("G1");
+    // 同じ見出しの表を開き直しても順番を覚えている。
+    const again = mount(T, {
+      props: { rows: [{ id: 1 }], rowKey: "id", columns, columnGroups: [{ key: "g", title: "まとまり" }], viewOptions: true, caption: "並べ替えの確認" },
+    });
+    expect(again.find("thead").text().replace(/\s/g, "")).toMatch(/コード.*氏名.*B.*まとまり.*A/);
+  });
+});
+
 describe("ArTable 表の上のボタン（toolbar）", () => {
   it("表と同じ幅の並びに入れ、右端を表の右端にそろえる", () => {
     const w = mount(T, {

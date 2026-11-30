@@ -44,7 +44,7 @@ import type {
   ArTableSort,
 } from "./ArTable.contract";
 import { editKeyOf, isFilledRange, toTimeRanges } from "../internal/table";
-import { actionsWidthMemo } from "../internal/tableMemo";
+import { actionsWidthMemo, viewOptionsMemo } from "../internal/tableMemo";
 import ArButton from "./ArButton.vue";
 import ArViewOptions from "./ArViewOptions.vue";
 import type { ArViewOptionGroup } from "./ArViewOptions.contract";
@@ -75,6 +75,7 @@ const props = withDefaults(defineProps<ArTableProps<Row>>(), {
   editing: () => [],
   fullRow: undefined,
   viewOptions: false,
+  inputRows: false,
   viewOptionsLabels: () => ({}),
 });
 const emit = defineEmits<{
@@ -101,8 +102,18 @@ const groupOf = (c: ArTableColumn<Row>): ArTableColumnGroup | undefined =>
 const isGroupOpen = (k?: string) => !!k && openSet.value.has(k);
 /** いま出す列（まとまりの開け閉めで出る列が変わる）。 */
 const columnViewKey = (c: ArTableColumn<Row>) => (c.group ? "group:" + c.group : "column:" + c.key);
+/** 表示内容の選び方を覚えておく鍵（同じ見出しの表を開き直しても同じ見え方にする）。 */
+const viewMemoKey = props.caption ? `view:${props.caption}` : "";
+const viewMemo = viewMemoKey ? viewOptionsMemo.get(viewMemoKey) : undefined;
 /** 表示内容で隠している列。viewHidden の列は最初から隠しておく（後から増えた列も、選ばれるまで隠す）。 */
-const hiddenViewKeys = ref<string[]>(props.columns.filter((c) => c.viewHidden).map((c) => "column:" + c.key));
+const hiddenViewKeys = ref<string[]>(
+  viewMemo ? [...viewMemo.hidden] : props.columns.filter((c) => c.viewHidden).map((c) => "column:" + c.key),
+);
+/** 表示内容で並べ替えた列の順（列・まとまりの key）。空なら columns の順。 */
+const viewOrder = ref<string[]>(viewMemo ? [...viewMemo.order] : []);
+watch([hiddenViewKeys, viewOrder], () => {
+  if (viewMemoKey) viewOptionsMemo.set(viewMemoKey, { hidden: [...hiddenViewKeys.value], order: [...viewOrder.value] });
+});
 const seenViewKeys = new Set(props.columns.map((c) => "column:" + c.key));
 watch(
   () => props.columns.map((c) => c.key),
@@ -116,10 +127,38 @@ watch(
 const requiredViewKeys = computed(
   () => new Set(props.columns.filter((c, index) => index === 0 || c.key === "actions").map(columnViewKey)),
 );
+/** 並べ替えで動かせない列（先頭・止めた列・操作の列）。その場所に残し、ほかの列だけを入れ替える。 */
+const fixedViewKeys = computed(
+  () =>
+    new Set(
+      props.columns
+        .filter((c, index) => index === 0 || !!c.sticky || c.key === "actions" || c.kind === "actions")
+        .map(columnViewKey),
+    ),
+);
+/** 表示内容で並べ替えた順の列。固定の列は元の位置、まとまり（折りたたむ列）はまとめて動かす。 */
+const orderedColumns = computed(() => {
+  const keys = [...new Set(props.columns.map(columnViewKey))];
+  if (!props.viewOptions || !viewOrder.value.length) return props.columns;
+  const at = new Map(viewOrder.value.map((k, i) => [k, i]));
+  const movable = keys.filter((k) => !fixedViewKeys.value.has(k)).sort((a, b) => (at.get(a) ?? 1e9) - (at.get(b) ?? 1e9));
+  let next = 0;
+  const sequence = keys.map((k) => (fixedViewKeys.value.has(k) ? k : movable[next++]!));
+  const byKey = new Map<string, ArTableColumn<Row>[]>();
+  for (const c of props.columns) byKey.set(columnViewKey(c), [...(byKey.get(columnViewKey(c)) ?? []), c]);
+  return sequence.flatMap((k) => byKey.get(k) ?? []);
+});
+/** 並べ替えた順を受け取る（avatar は列ではないので外す）。 */
+const viewOrderSetter = computed({
+  get: () => viewOrderAll.value,
+  set: (keys: string[]) => (viewOrder.value = keys.filter((k) => k !== "avatar")),
+});
+/** 表示内容の項目の順（並べ替えの v-model:order）。 */
+const viewOrderAll = computed(() => [...new Set(orderedColumns.value.map(columnViewKey)), "avatar"]);
 const viewGroups = computed<ArViewOptionGroup[]>(() => {
   const options = [
     ...new Map(
-      props.columns
+      orderedColumns.value
         .filter((c) => c.key !== "actions")
         .map((c) => [
           columnViewKey(c),
@@ -127,6 +166,7 @@ const viewGroups = computed<ArViewOptionGroup[]>(() => {
             key: columnViewKey(c),
             label: groupOf(c)?.title ?? c.title ?? c.key,
             disabled: requiredViewKeys.value.has(columnViewKey(c)),
+            fixed: fixedViewKeys.value.has(columnViewKey(c)),
           },
         ]),
     ).values(),
@@ -152,7 +192,7 @@ const viewShown = computed({
   },
 });
 const cols = computed(() =>
-  props.columns.filter(
+  orderedColumns.value.filter(
     (c) =>
       (!props.viewOptions ||
         requiredViewKeys.value.has(columnViewKey(c)) ||
@@ -1011,6 +1051,7 @@ const colspan = computed(
     :data-variant="variant"
     :data-fit="fit || undefined"
     :data-sized="sized || undefined"
+    :data-input-rows="inputRows || editableTable || undefined"
     :data-density="density"
     :data-vertical-align="verticalAlign"
     :data-sticky-header="stickyHeader || undefined"
@@ -1510,6 +1551,8 @@ const colspan = computed(
       <ArViewOptions
         v-if="viewOptions"
         v-model="viewShown"
+        v-model:order="viewOrderSetter"
+        sortable
         :groups="viewGroups"
         :label="viewOptionsLabels.label ?? '表示内容'"
         :labels="{ all: viewOptionsLabels.all ?? 'すべて表示', close: viewOptionsLabels.close ?? '閉じる' }"

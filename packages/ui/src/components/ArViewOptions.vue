@@ -25,11 +25,14 @@ const props = withDefaults(defineProps<ArViewOptionsProps>(), {
   disabled: false,
   presets: undefined,
   saveScopes: () => [],
+  sortable: false,
+  order: undefined,
   labels: () => ({ all: "すべて表示", close: "閉じる" }),
 });
 const emit = defineEmits<{
   "update:modelValue": [keys: string[]];
   "update:open": [open: boolean];
+  "update:order": [keys: string[]];
   apply: [preset: ArViewOptionPreset];
   "save-preset": [draft: ArViewOptionPresetDraft];
   "delete-preset": [preset: ArViewOptionPreset];
@@ -59,7 +62,64 @@ watch(
   () => props.open,
   (v) => v !== undefined && (inner.value = v),
 );
-const all = computed<ArViewOption[]>(() => props.groups.flatMap((g) => [...g.options]));
+/** 並べ替えた順の項目（order にない項目は元の順で後ろ）。 */
+function ordered(options: readonly ArViewOption[]): ArViewOption[] {
+  if (!props.sortable || !props.order) return [...options];
+  const at = new Map(props.order.map((k, i) => [k, i]));
+  return [...options].sort((a, b) => (at.get(a.key) ?? 1e9) - (at.get(b.key) ?? 1e9));
+}
+const shownGroups = computed(() => props.groups.map((g) => ({ ...g, options: ordered(g.options) })));
+const all = computed<ArViewOption[]>(() => shownGroups.value.flatMap((g) => [...g.options]));
+/** 同じまとまりの中で、from の項目を to の前（after なら後ろ）へ動かす。固定の項目は動かさない。 */
+function move(from: string, to: string, after: boolean) {
+  if (from === to) return;
+  const keys = all.value.map((o) => o.key);
+  const group = shownGroups.value.find((g) => g.options.some((o) => o.key === from));
+  if (!group || !group.options.some((o) => o.key === to)) return;
+  if (group.options.find((o) => o.key === from)?.fixed || group.options.find((o) => o.key === to)?.fixed) return;
+  const next = keys.filter((k) => k !== from);
+  next.splice(next.indexOf(to) + (after ? 1 : 0), 0, from);
+  emit("update:order", next);
+}
+const dragKey = ref<string | null>(null);
+const dropAt = ref<{ key: string; after: boolean } | null>(null);
+function onDragStart(e: DragEvent, o: ArViewOption) {
+  if (!props.sortable || o.fixed) return e.preventDefault();
+  dragKey.value = o.key;
+  e.dataTransfer?.setData("text/plain", o.key);
+  if (e.dataTransfer) e.dataTransfer.effectAllowed = "move";
+}
+function onDragOver(e: DragEvent, o: ArViewOption) {
+  if (!dragKey.value || o.fixed || o.key === dragKey.value) return;
+  e.preventDefault();
+  const r = (e.currentTarget as HTMLElement).getBoundingClientRect();
+  dropAt.value = { key: o.key, after: e.clientY > r.top + r.height / 2 };
+}
+function onDrop(e: DragEvent) {
+  e.preventDefault();
+  if (dragKey.value && dropAt.value) move(dragKey.value, dropAt.value.key, dropAt.value.after);
+  dragKey.value = null;
+  dropAt.value = null;
+}
+function onDragEnd() {
+  dragKey.value = null;
+  dropAt.value = null;
+}
+/** Alt+↑↓：となりの動かせる項目と入れ替える（同じまとまりの中）。 */
+function onOptionKey(e: KeyboardEvent, o: ArViewOption) {
+  if (!props.sortable || !e.altKey || (e.key !== "ArrowUp" && e.key !== "ArrowDown") || o.fixed) return;
+  e.preventDefault();
+  e.stopPropagation();
+  const group = shownGroups.value.find((g) => g.options.some((x) => x.key === o.key));
+  if (!group) return;
+  const list = group.options;
+  const i = list.findIndex((x) => x.key === o.key);
+  const j = i + (e.key === "ArrowUp" ? -1 : 1);
+  const target = list[j];
+  if (!target || target.fixed) return;
+  move(o.key, target.key, e.key === "ArrowDown");
+  void nextTick(() => panel.value?.querySelector<HTMLElement>(`[data-option-key="${CSS.escape(o.key)}"]`)?.focus());
+}
 const chosen = computed(() => new Set(props.modelValue));
 const onCount = computed(() => all.value.filter((o) => chosen.value.has(o.key)).length);
 
@@ -186,7 +246,7 @@ function onPanelKey(e: KeyboardEvent) {
             <ArButton v-if="p.deletable" data-part="preset-delete" tone="muted" icon="x" size="sm" tabindex="-1" :label="`${L.delete}：${p.label}`" @click="emit('delete-preset', p)" />
           </div>
         </div>
-        <div v-for="(g, gi) in groups" :key="gi" data-part="group" role="group" :aria-label="g.label">
+        <div v-for="(g, gi) in shownGroups" :key="gi" data-part="group" role="group" :aria-label="g.label">
           <div v-if="g.label" data-part="group-title" aria-hidden="true">{{ g.label }}</div>
           <button
             v-for="o in g.options"
@@ -196,10 +256,21 @@ function onPanelKey(e: KeyboardEvent) {
             data-part="option"
             :data-state="[chosen.has(o.key) && 'checked', o.disabled && 'disabled'].filter(Boolean).join(' ') || undefined"
             :aria-checked="chosen.has(o.key) ? 'true' : 'false'"
-            :disabled="o.disabled"
+            :disabled="o.disabled && !(sortable && !o.fixed)"
+            :aria-disabled="o.disabled ? 'true' : undefined"
+            :data-option-key="o.key"
+            :draggable="sortable && !o.fixed ? 'true' : undefined"
+            :data-dragging="dragKey === o.key || undefined"
+            :data-drop="dropAt?.key === o.key ? (dropAt.after ? 'after' : 'before') : undefined"
             tabindex="-1"
             @click="toggle(o)"
+            @keydown="onOptionKey($event, o)"
+            @dragstart="onDragStart($event, o)"
+            @dragover="onDragOver($event, o)"
+            @drop="onDrop"
+            @dragend="onDragEnd"
           >
+            <ArIcon v-if="sortable" name="grip" size="sm" data-part="grip" :data-fixed="o.fixed || undefined" aria-hidden="true" />
             <ArCheckbox decorative size="sm" data-part="box" :model-value="chosen.has(o.key)" :disabled="o.disabled" />
             <span data-part="text">
               <b>{{ o.label }}</b>
