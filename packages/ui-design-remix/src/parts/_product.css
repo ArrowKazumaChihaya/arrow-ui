@@ -434,6 +434,17 @@
   [data-ar-design="remix"] [data-ui-responsive="cards"] table[data-ui-part="table"] td.init_type .row:not([data-ui-fixed], [data-ui-fixed] *){flex-wrap:wrap;max-width:100%}
   [data-ar-design="remix"] [data-ui-responsive="cards"] table[data-ui-part="table"] td.init_type .row:first-child>[data-ar="select"]:not([data-ui-fixed], [data-ui-fixed] *){width:100%}
   [data-ar-design="remix"] [data-ui-responsive="cards"] table[data-ui-part="table"] tbody>tr:hover>td:not(.name):not([data-ui-fixed], [data-ui-fixed] *){background:transparent}
+  /* 入力にした行（追加・編集）は、見出しの右に入力を並べると見出しが1文字ずつ縦に折り返し、入力がはみ出していた。見出しの下に入力を置き、幅いっぱいにする */
+  [data-ar-design="remix"] [data-ui-responsive="cards"] table[data-ui-part="table"]>tbody>tr>td[data-label]:has(:is([data-ar="select"],[data-ar="text-input"],[data-ar="date-input"],[data-ar="time-input"],[data-ar="textarea"],select,textarea,.dropdown,[data-ar="button"])):not([data-ui-fixed], [data-ui-fixed] *){flex-direction:column;align-items:stretch;gap:4px}
+  [data-ar-design="remix"] [data-ui-responsive="cards"] table[data-ui-part="table"]>tbody>tr>td[data-label]:has(:is([data-ar="select"],[data-ar="text-input"],[data-ar="date-input"],[data-ar="time-input"],[data-ar="textarea"],select,textarea,.dropdown,[data-ar="button"]))::before{flex:none}
+  [data-ar-design="remix"] [data-ui-responsive="cards"] table[data-ui-part="table"]>tbody>tr>td[data-label] :is([data-ar="select"],[data-ar="text-input"],[data-ar="date-input"],[data-ar="time-input"],[data-ar="textarea"]):not([data-ui-fixed], [data-ui-fixed] *){width:100%;max-width:100%;min-width:0}
+  [data-ar-design="remix"] [data-ui-responsive="cards"] table[data-ui-part="table"]>tbody>tr>td[data-label]>:is(.no_drag,.is_drag):has(:is([data-ar="select"],[data-ar="text-input"],[data-ar="button"])):not([data-ui-fixed], [data-ui-fixed] *){width:100%;max-width:100%;min-width:0}
+  [data-ar-design="remix"] [data-ui-responsive="cards"] table[data-ui-part="table"]>tbody>tr>td[data-label] [data-ar="button"]:not([data-ui-fixed], [data-ui-fixed] *){max-width:100%}
+  /* 半分の幅のマスで見出しを値の左に置くと、見出しが1文字ずつ縦に折り返していた（勤務形態設定など）。見出しは値の上に置く */
+  [data-ar-design="remix"] [data-ui-responsive="cards"] table[data-ui-part="table"]>tbody>tr>td[data-label]:not(.button):not([data-ui-fixed], [data-ui-fixed] *){flex-direction:column;justify-content:flex-start;gap:2px}
+  [data-ar-design="remix"] [data-ui-responsive="cards"] table[data-ui-part="table"]>tbody>tr>td[data-label]:not(.button):not([data-ui-fixed], [data-ui-fixed] *)::before{flex:none}
+  /* カードの見出し（説明の札）は上に止めない。止めると下のカードの入力に重なっていた */
+  [data-ar-design="remix"] [data-ui-responsive="cards"] table[data-ui-part="table"]>thead:not([data-ui-fixed], [data-ui-fixed] *){position:static}
   @layer arrow-product-layout {
     [data-ar-design="remix"] [data-ui-responsive="cards"].sortable_table_component table[data-ui-part="table"]>thead>tr:not([data-ui-fixed], [data-ui-fixed] *){display:flex!important;flex-wrap:wrap;gap:6px}
     [data-ar-design="remix"] [data-ui-responsive="cards"].sortable_table_component table[data-ui-part="table"]>tbody>tr:not([data-ui-fixed], [data-ui-fixed] *){display:grid!important}
