@@ -29,3 +29,5 @@
 
 /* ラベルは上下中央（値が複数行でも項目名が上に寄らない） */
 [data-ar-design="remix"] [data-ar="descriptions"][data-variant="bordered"]>[data-part="list"]>[data-part="item"]>[data-part="label"]{display:flex;align-items:center}
+/* 1列の枠付き一覧は、値の列が画面の右端まで伸びて間延びしていた（会社情報・合計所得金額）。見出しは11rem、値は中身の幅（折り返さない）にし、全体は36〜48rem */
+@container ar-descriptions (min-width:481px){[data-ar-design="remix"] [data-ar="descriptions"][data-variant="bordered"][data-layout="inline"]>[data-part="list"][style*="--ar-desc-columns: 1;"]{width:max-content;min-width:min(100%,36rem);max-width:min(100%,48rem);grid-template-columns:11rem minmax(12rem,1fr)}}

@@ -40,8 +40,11 @@
 }
 
 [data-ar-design="remix"] [data-ar="profile-card"][data-layout="compact"] [data-part="name"]{font-size:calc(18px * var(--ar-font-scale, 1))}
-[data-ar-design="remix"] [data-ar="profile-card"][data-layout="compact"] [data-ar="descriptions"]>[data-part="list"]>[data-part="item"]{padding:4px 8px;border-radius:6px;background:var(--ar-color-surface-alt)}
+/* 項目全体に背景を敷くと横に長い帯になって違和感があった。背景は項目名だけ（小さな札）、値は地のまま */
+[data-ar-design="remix"] [data-ar="profile-card"][data-layout="compact"] [data-ar="descriptions"]>[data-part="list"]>[data-part="item"]{padding:0;border-radius:0;background:transparent;align-items:center}
+[data-ar-design="remix"] [data-ar="profile-card"][data-layout="compact"] [data-ar="descriptions"]>[data-part="list"]>[data-part="item"]>[data-part="label"]{padding:2px 8px;border-radius:6px;background:var(--ar-color-surface-alt)}
 [data-ar-design="remix"] [data-ar="profile-card"] [data-part="photo-button"]:hover{box-shadow:0 0 0 4px var(--ar-accent-subtle)}
 @container (max-width:600px){[data-ar-design="remix"] [data-ar="profile-card"] [data-part="photo-button"]>[data-ar="avatar"]{width:40px;height:40px;font-size:calc(16px * var(--ar-font-scale, 1))}}
 /* 詰めた形のサムネは、コード・読み・氏名の3行の上端から下端までの高さ（64px）にする */
 @container (min-width:601px){[data-ar-design="remix"] [data-ar="profile-card"][data-layout="compact"] [data-part="photo"] [data-ar="avatar"]{width:64px;height:64px;font-size:calc(24px * var(--ar-font-scale, 1))}}
+[data-ar-design="remix"] [data-ar="profile-card"][data-layout="compact"] [data-ar="descriptions"][data-variant][data-layout]>[data-part="list"]{grid-template-columns:none;column-gap:28px}

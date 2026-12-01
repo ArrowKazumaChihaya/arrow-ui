@@ -35,3 +35,6 @@
 [data-ar-design="remix"] [data-ar="field"][data-layout="inline"]>[data-part="control"]:not(:has(input,select,textarea,table,[data-ar="table"],[data-ar="stack"],[data-ar="card"],[data-ar="select"],[data-ar="tree-select"])){display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-height:36px}
 [data-ar-design="remix"] [data-ar="field"][data-layout="inline"]>[data-part="control"]:not(:has(input,select,textarea,table,[data-ar="table"],[data-ar="stack"],[data-ar="card"],[data-ar="select"],[data-ar="tree-select"]))>:is([data-part="help"],[data-part="error"]){flex-basis:100%;margin-top:-4px}
 [data-ar-design="remix"] [data-ar="field"][data-layout="inline"]>[data-part="control"]:not(:has(input,select,textarea,table,[data-ar="table"],[data-ar="stack"],[data-ar="card"],[data-ar="select"],[data-ar="tree-select"]))>:not([data-part="help"],[data-part="error"],[data-ar="button"]){min-height:36px;display:inline-flex;align-items:center;flex-wrap:wrap}
+
+/* 姓・名のように入力欄2つだけを2列に並べた格子は、画面いっぱいに伸びて欄が大きく離れていた。1つ約250pxまでにして並べる */
+[data-ar-design="remix"] [data-ar="field"] [data-ar="grid"][data-cols="2"]:has(> [data-ar="text-input"]:first-child + [data-ar="text-input"]:last-child){max-width:32rem}

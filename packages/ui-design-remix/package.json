@@ -1,6 +1,6 @@
 {
   "name": "@s_and_a/arrow-ui-design-remix",
-  "version": "1.0.85",
+  "version": "1.0.86",
   "description": "ARROW UI の design：remix",
   "type": "module",
   "sideEffects": [

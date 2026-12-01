@@ -176,3 +176,6 @@ html[data-ar-modal-open]{overflow:hidden;padding-right:var(--ar-scrollbar-gap,0p
 
 /* 浮かぶもの（ArFloat）：置く場所はライブラリが計算する */
 [data-ar-float]{position:fixed;z-index:1060;box-sizing:border-box;max-width:calc(100vw - 16px)}
+/* 利用者の表示の設定で消した部品（製品が <html> に目印を付ける）。印刷ボタンは製品が data-print-button を付ける */
+html[data-ar-hide-view-options] [data-ar="view-options"]{display:none!important}
+html[data-ar-hide-print-buttons] [data-print-button]{display:none!important}
