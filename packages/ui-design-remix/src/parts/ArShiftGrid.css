@@ -153,3 +153,8 @@
 [data-ar-design="remix"] [data-ar="shift-grid"] [data-part="cell"]>:is([data-part="shift"],[data-part="avail"])>[data-part="detail"]>[data-part="detail-tag"]{justify-self:center}
 [data-ar-design="remix"] [data-ar="shift-grid"] [data-part="cell"]>:is([data-part="shift"],[data-part="avail"])>[data-part="detail"]>[data-part="times"]{display:inline-flex;gap:0 4px;justify-self:start;white-space:nowrap}
 [data-ar-design="remix"] [data-ar="shift-grid"] [data-part="cell"]>:is([data-part="shift"],[data-part="avail"])>[data-part="detail"]>[data-part="times"]>[data-part="line"]{display:inline}
+/* 時間帯が複数ある日は横に並べず縦に並べ、札はその行数分の高さ（文字は上下中央）にする。有給だけの日も同じ形（全日は「全日有給」の札） */
+[data-ar-design="remix"] [data-ar="shift-grid"] [data-part="cell"]>:is([data-part="shift"],[data-part="avail"])>[data-part="detail"]>[data-part="times"]{flex-direction:column;align-items:flex-start;gap:0;line-height:1.25}
+[data-ar-design="remix"] [data-ar="shift-grid"] [data-part="cell"]>:is([data-part="shift"],[data-part="avail"])>[data-part="detail"]>[data-part="times"]>[data-part="line"]{display:block}
+[data-ar-design="remix"] [data-ar="shift-grid"] [data-part="cell"]>:is([data-part="shift"],[data-part="avail"])>[data-part="detail"]>[data-part="detail-tag"]{display:inline-flex;align-items:center;justify-content:center;align-self:stretch;height:auto;min-height:1.5em;box-sizing:border-box}
+[data-ar-design="remix"] [data-ar="shift-grid"] [data-part="cell"]>:is([data-part="shift"],[data-part="avail"])>[data-part="detail"]>[data-part="detail-tag"]:has(+ [data-part="times"]:empty){padding:0 5px;white-space:nowrap}

@@ -263,6 +263,8 @@ export interface ArShiftGridLabels {
   planBreakTag: string;
   punchTag: string;
   leaveTag: string;
+  /** 全日の有給の札（「全日有給」）。 */
+  leaveAllTag: string;
   availTag: string;
   noShift: string;
   noPattern: string;

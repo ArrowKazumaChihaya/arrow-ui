@@ -124,6 +124,7 @@ const L = computed<ArShiftGridLabels>(() => ({
   planBreakTag: "予",
   punchTag: "勤",
   leaveTag: "有",
+  leaveAllTag: "全日有給",
   availTag: "提",
   noShift: "シフトなし",
   noPattern: "パターンなし",
@@ -404,8 +405,14 @@ const cellViews = computed<CellView[][]>(() => {
           if (breaks.length) detail.push({ label: L.value.break, values: breaks.map((t) => spanLong(t)) });
           if (c?.punches?.length) detail.push({ label: L.value.punch, values: c.punches.map((t) => spanLong(t)) });
         }
-      } else if (leave) lines = [leaveTime && colW.value >= 88 ? `${leaveLabel} ${spanShort(leaveTime)}` : leaveLabel];
-      else if (shift) {
+      } else if (leave) {
+        // 有給だけの日も、シフトと同じ形（札と時刻）。全日は「全日有給」の札だけ、半日・時間は「有」の札の右に時間帯。
+        const narrow = cellText.value.narrow;
+        const spans = (list: readonly ArShiftGridTime[]) => (narrow ? list.flatMap((t) => [clockShort(t.start), clockShort(t.end)]) : list.map(spanShort));
+        detail = leaveTime
+          ? [{ label: leaveLabel, tag: L.value.leaveTag, kind: "leave", values: cellText.value.hidden ? [] : spans([leaveTime]) }]
+          : [{ label: L.value.leaveAll, tag: L.value.leaveAllTag, kind: "leave", values: [] }];
+      } else if (shift) {
         // 狭い列は「開始」「終了」を2行に分けて、文字の大きさ（--sg-fs）を列の幅に合わせる（cellText）。
         const narrow = cellText.value.narrow;
         const spans = (list: readonly ArShiftGridTime[]) => (narrow ? list.flatMap((t) => [clockShort(t.start), clockShort(t.end)]) : list.map(spanShort));
@@ -420,7 +427,7 @@ const cellViews = computed<CellView[][]>(() => {
         if (show.value.punches && punches.length) detail.push({ label: L.value.punch, tag: L.value.punchTag, kind: "punch", values: spans(punches) });
         if (show.value.planBreaks && planBreaks.length) detail.push({ label: L.value.planBreak, tag: L.value.planBreakTag, kind: "planBreak", values: spans(planBreaks) });
         // 同じ日の半日・時間有給も同じ形の1行（有の札と時刻）。時刻の下に札を詰めて置かない。
-        if (show.value.leave && isLeave(c)) detail.push({ label: leaveLabel, tag: L.value.leaveTag, kind: "leave", values: leaveTime ? spans([leaveTime]) : [] });
+        if (show.value.leave && isLeave(c)) detail.push(leaveTime ? { label: leaveLabel, tag: L.value.leaveTag, kind: "leave", values: spans([leaveTime]) } : { label: L.value.leaveAll, tag: L.value.leaveAllTag, kind: "leave", values: [] });
         // 表示内容で選んだ時は、提出（勤務可能）の時間もマスの中に出す。
         if (show.value.avail && show.value.availTimes && c?.avail?.times.length)
           detail.push({ label: L.value.avail, tag: L.value.availTag, kind: "avail", values: spans(c.avail.times) });
