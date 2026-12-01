@@ -270,18 +270,16 @@
 [data-ar-design="remix"] td [data-ar="date-input"]{max-width:100%;flex-wrap:wrap;row-gap:4px}
 
 /* 表のマスの中の入力欄は、ページごとに「小（30px・13px）」と「中（36px・14px）」が混ざっていた。
-   表の中ではどのページも小の大きさにそろえる（編集にしても行の高さが変わりにくい）。大きさを指定しない入力（中）も小として描く */
-[data-ar-design="remix"] td [data-ar="text-input"]:not([data-size="lg"]):not([data-ui-fixed] *){height:var(--ar-size-control-sm);font-size:calc(13px * var(--ar-font-scale, 1));border-radius:9px}
-[data-ar-design="remix"] td [data-ar="text-input"]:not([data-size="lg"])>[data-part="addon"]:not([data-ui-fixed] *){border-radius:8px 0 0 8px}
-[data-ar-design="remix"] td [data-ar="text-input"]:not([data-size="lg"])>[data-part="addon"][data-side="end"]:not([data-ui-fixed] *){border-radius:0 8px 8px 0}
-[data-ar-design="remix"] td :is([data-ar="select"],[data-ar="cascader"],[data-ar="tree-select"]):not([data-size="lg"]):not([data-multiple]):not([data-ui-fixed] *){height:var(--ar-size-control-sm);min-height:var(--ar-size-control-sm);font-size:calc(13px * var(--ar-font-scale, 1));border-radius:9px;padding-left:10px}
-[data-ar-design="remix"] td [data-ar="date-input"]:not([data-size="lg"]):not([data-ui-fixed] *){font-size:calc(12.5px * var(--ar-font-scale, 1))}
-[data-ar-design="remix"] td [data-ar="date-input"]:not([data-size="lg"])>:is([data-part="year"],input):not([data-ui-fixed] *){height:var(--ar-size-control-sm);border-radius:9px;font-size:calc(13px * var(--ar-font-scale, 1))}
-[data-ar-design="remix"] td [data-ar="date-input"]:not([data-size="lg"]):not([data-era])>[data-part="year"]:not([data-ui-fixed] *){width:70px;padding:0 18px 0 8px}
-[data-ar-design="remix"] td [data-ar="date-input"]:not([data-size="lg"])>input:not([data-ui-fixed] *){width:36px}
-[data-ar-design="remix"] td [data-ar="date-input"]:not([data-size="lg"])>[data-part="weekday"]:not([data-ui-fixed] *){font-size:calc(11.5px * var(--ar-font-scale, 1))}
-[data-ar-design="remix"] td [data-ar="time-input"]:not([data-size="lg"]):not([data-ui-fixed] *){height:var(--ar-size-control-sm);border-radius:9px}
-[data-ar-design="remix"] td [data-ar="time-input"]:not([data-size="lg"])>[data-part="input"]:not([data-ui-fixed] *){width:60px;font-size:calc(13px * var(--ar-font-scale, 1))}
-[data-ar-design="remix"] td [data-ar="time-input"]:not([data-size="lg"])>[data-part="day-toggle"]:not([data-ui-fixed] *){padding:0 6px;font-size:calc(10.5px * var(--ar-font-scale, 1))}
-[data-ar-design="remix"] td [data-ar="duration-input"]:not([data-size="lg"]):not([data-ui-fixed] *){font-size:calc(11.5px * var(--ar-font-scale, 1))}
-[data-ar-design="remix"] td [data-ar="duration-input"]:not([data-size="lg"])>input:not([data-ui-fixed] *){width:44px;height:var(--ar-size-control-sm);border-radius:9px;font-size:calc(13px * var(--ar-font-scale, 1))}
+   表の中ではどのページも標準（中：36px・14px）にそろえる（小にそろえたら「細くて使いにくい」との指摘）。小を指定した入力も中として描く */
+[data-ar-design="remix"] td [data-ar="text-input"][data-size="sm"]:not([data-ui-fixed] *){height:var(--ar-size-control-md);font-size:calc(14px * var(--ar-font-scale, 1));border-radius:10px}
+[data-ar-design="remix"] td :is([data-ar="select"],[data-ar="cascader"],[data-ar="tree-select"])[data-size="sm"]:not([data-multiple]):not([data-ui-fixed] *){height:var(--ar-size-control-md);min-height:var(--ar-size-control-md);font-size:calc(14px * var(--ar-font-scale, 1));border-radius:10px;padding-left:12px}
+[data-ar-design="remix"] td [data-ar="date-input"][data-size="sm"]:not([data-ui-fixed] *){font-size:calc(13px * var(--ar-font-scale, 1))}
+[data-ar-design="remix"] td [data-ar="date-input"][data-size="sm"]>:is([data-part="year"],input):not([data-ui-fixed] *){height:var(--ar-size-control-md);border-radius:10px;font-size:calc(14px * var(--ar-font-scale, 1))}
+[data-ar-design="remix"] td [data-ar="date-input"][data-size="sm"]:not([data-era])>[data-part="year"]:not([data-ui-fixed] *){width:76px;padding:0 20px 0 9px}
+[data-ar-design="remix"] td [data-ar="date-input"][data-size="sm"]>input:not([data-ui-fixed] *){width:40px}
+[data-ar-design="remix"] td [data-ar="date-input"][data-size="sm"]>[data-part="weekday"]:not([data-ui-fixed] *){font-size:calc(12px * var(--ar-font-scale, 1))}
+[data-ar-design="remix"] td [data-ar="time-input"][data-size="sm"]:not([data-ui-fixed] *){height:var(--ar-size-control-md);border-radius:10px}
+[data-ar-design="remix"] td [data-ar="time-input"][data-size="sm"]>[data-part="input"]:not([data-ui-fixed] *){width:60px;font-size:calc(14px * var(--ar-font-scale, 1))}
+[data-ar-design="remix"] td [data-ar="time-input"][data-size="sm"]>[data-part="day-toggle"]:not([data-ui-fixed] *){padding:0 7px;font-size:calc(11px * var(--ar-font-scale, 1))}
+[data-ar-design="remix"] td [data-ar="duration-input"][data-size="sm"]:not([data-ui-fixed] *){font-size:calc(12px * var(--ar-font-scale, 1))}
+[data-ar-design="remix"] td [data-ar="duration-input"][data-size="sm"]>input:not([data-ui-fixed] *){width:48px;height:var(--ar-size-control-md);border-radius:10px;font-size:calc(14px * var(--ar-font-scale, 1))}

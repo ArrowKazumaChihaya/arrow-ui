@@ -625,3 +625,6 @@
 [data-ar-design="remix"] .table_component>[data-ui-part="actions"]:not([data-ui-fixed], [data-ui-fixed] *){padding:4px 4px 0}
 [data-ar-design="remix"] .table_component>.pagination_wrap:not([data-ui-fixed], [data-ui-fixed] *){padding:0 4px 4px}
 [data-ar-design="remix"] .branches_table_wrap .branch_control_wrap:not([data-ui-fixed], [data-ui-fixed] *){padding:4px 4px 0}
+/* 表の行の中の入力欄・選択欄は、包む入れ物（.no_drag は文字の行、.row は塊）によって上端が約2pxずれていた（カスタム情報の追加の行）。入れ物の行の高さを 0 にして入力欄の上端をそろえる */
+[data-ar-design="remix"] td :is(.no_drag,.row):has(> :is([data-ar="text-input"],[data-ar="select"],[data-ar="date-input"],[data-ar="time-input"],[data-ar="duration-input"]):only-child):not([data-ui-fixed], [data-ui-fixed] *){display:block;line-height:0}
+[data-ar-design="remix"] td :is(.no_drag,.row) > :is([data-ar="text-input"],[data-ar="select"],[data-ar="date-input"],[data-ar="time-input"],[data-ar="duration-input"]):only-child:not([data-ui-fixed], [data-ui-fixed] *){line-height:normal;vertical-align:top}
