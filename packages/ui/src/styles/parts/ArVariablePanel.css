@@ -19,7 +19,7 @@
 [data-ar="variable-panel"]>[data-part="body"]>[data-part="empty"]:empty{display:none}
 [data-ar="variable-panel"][data-layout="chips"]>[data-part="body"]>[data-part="empty"]{width:100%}
 /* menu：ARROW の印のボタンと浮かぶメニュー（まとまりの横並び・押したまとまりの変数の縦の一覧。自作書類の「ARROWの変数」と同じ選び方） */
-[data-ar="variable-panel"][data-layout="menu"]{display:inline-flex;flex-direction:row;align-items:center}
+[data-ar="variable-panel"][data-layout="menu"]{display:flex;flex-direction:row;align-items:center}
 [data-ar="variable-panel"]>[data-part="trigger"]{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px;border:1px solid var(--ar-color-border,#d9dee3);border-radius:8px;background:var(--ar-color-surface,#fff);color:var(--ar-color-text,#1f2933);font:600 calc(12.5px * var(--ar-font-scale, 1))/normal var(--ar-font-family,inherit);white-space:nowrap;cursor:pointer;box-sizing:border-box}
 [data-ar="variable-panel"]>[data-part="trigger"]:hover{background:var(--ar-color-surface-alt,#f5f7f9)}
 [data-ar="variable-panel"]>[data-part="trigger"]:focus-visible{outline:2px solid var(--ar-accent,#2c82c9);outline-offset:1px}
