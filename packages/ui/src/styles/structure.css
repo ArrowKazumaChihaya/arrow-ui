@@ -44,6 +44,8 @@
 [data-ar="grid"][data-min="sm"]{grid-template-columns:repeat(auto-fill,minmax(min(160px,100%),1fr))}
 [data-ar="grid"][data-min="md"]{grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr))}
 [data-ar="grid"][data-min="lg"]{grid-template-columns:repeat(auto-fill,minmax(min(360px,100%),1fr))}
+/* 項目が1つだけの時は列の幅に縛らず全幅に（半分の幅で選択肢が無駄に折り返していた：通知設定の通知先） */
+[data-ar="grid"][data-min="lg"]>:only-child{grid-column:1/-1}
 [data-ar="split"]{container-type:inline-size;min-width:0}
 [data-ar="split"]>[data-part="track"]{display:grid;gap:var(--ar-gap);grid-template-columns:var(--ar-split-start) minmax(0,1fr)}
 [data-ar="split"]>[data-part="track"][data-fixed="end"]{grid-template-columns:minmax(0,1fr) var(--ar-split-start)}

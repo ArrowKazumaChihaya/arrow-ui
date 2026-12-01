@@ -269,12 +269,11 @@ const wide = computed(() => colW.value >= 100);
  * どのマスも一緒に文字を出さない（色だけ。中身は触れると出る）。週・半月は文字を消さない。
  */
 const cellText = computed(() => {
+  // 札（約1.2文字分）と「10:00–19:00」の1行が入る文字の大きさ。1行に入らない幅では、改行して詰めず、マスに文字を出さない（色だけ。中身は触れると出る）。
   const room = colW.value - 8;
-  const oneLine = room / 6.8;
-  if (oneLine >= 10.5) return { narrow: false, fs: Math.min(13, Math.round(oneLine * 10) / 10), hidden: false };
-  const twoLines = room / 3.3;
-  if (n.value >= 28 && twoLines < 10) return { narrow: true, fs: 9, hidden: true };
-  return { narrow: true, fs: Math.min(13, Math.max(9, Math.round(twoLines * 10) / 10)), hidden: false };
+  const oneLine = (room - 3) / 6.84;
+  if (oneLine >= 10) return { narrow: false, fs: Math.min(13, Math.round(oneLine * 10) / 10), hidden: false };
+  return { narrow: true, fs: 9, hidden: true };
 });
 
 const dayViews = computed(() =>
@@ -416,14 +415,17 @@ const cellViews = computed<CellView[][]>(() => {
         const planBreaks = [...(c?.planBreaks ?? [])];
         const punches = [...(c?.punches ?? [])];
         // 時刻の前に1文字の札（シ・休・予・勤）を置いて、どの時刻か分かるようにする（狭い列でも札は消さない）。
+        // 並びは シフト → シフトの休憩（breaks）→ 勤怠 → 勤怠の休憩（planBreaks。休憩を分けて持つ設定で使う）。
         if (show.value.breaks && breaks.length) detail.push({ label: L.value.break, tag: L.value.breakTag, kind: "break", values: spans(breaks) });
-        if (show.value.planBreaks && planBreaks.length) detail.push({ label: L.value.planBreak, tag: L.value.planBreakTag, kind: "planBreak", values: spans(planBreaks) });
         if (show.value.punches && punches.length) detail.push({ label: L.value.punch, tag: L.value.punchTag, kind: "punch", values: spans(punches) });
+        if (show.value.planBreaks && planBreaks.length) detail.push({ label: L.value.planBreak, tag: L.value.planBreakTag, kind: "planBreak", values: spans(planBreaks) });
         // 同じ日の半日・時間有給も同じ形の1行（有の札と時刻）。時刻の下に札を詰めて置かない。
         if (show.value.leave && isLeave(c)) detail.push({ label: leaveLabel, tag: L.value.leaveTag, kind: "leave", values: leaveTime ? spans([leaveTime]) : [] });
         // 表示内容で選んだ時は、提出（勤務可能）の時間もマスの中に出す。
         if (show.value.avail && show.value.availTimes && c?.avail?.times.length)
           detail.push({ label: L.value.avail, tag: L.value.availTag, kind: "avail", values: spans(c.avail.times) });
+        // 出す時間帯が1種類で、それがシフトか勤怠なら、札は出さない（何の時刻かは明らか）。
+        if (detail.length === 1 && (detail[0]!.kind === "shift" || detail[0]!.kind === "punch")) detail = [{ ...detail[0]!, tag: undefined, bare: true }];
         if (cellText.value.hidden) {
           lines = [];
           detail = [];
@@ -432,8 +434,8 @@ const cellViews = computed<CellView[][]>(() => {
       // 提出だけのマスは、シフトの行と同じ形（「提」の札と時刻）。狭い列は開始・終了を2行に分ける。とても狭い列は「提」だけ。
       const availSpan = avail ? { start: avail.times[0]!.start, end: avail.times[avail.times.length - 1]!.end } : undefined;
       const availWideText = !!availSpan && !fill && (colW.value >= 44 || mode.value === "chart");
-      const availText = !avail || fill || availWideText ? "" : L.value.availShort;
-      const availLines = availWideText && availSpan ? (cellText.value.narrow && mode.value !== "chart" ? [clockShort(availSpan.start), clockShort(availSpan.end)] : [spanShort(availSpan)]) : [];
+      const availText = !avail || fill || (availWideText && !(cellText.value.hidden && mode.value !== "chart")) ? "" : L.value.availShort;
+      const availLines = availWideText && availSpan && !(cellText.value.hidden && mode.value !== "chart") ? [spanShort(availSpan)] : [];
       if (fill && avail && wide.value) detail = [{ label: "勤務可能", values: avail.times.map((t) => spanLong(t)) }];
       const leaveWithShift = show.value.leave && isLeave(c) && shift;
       return {
@@ -1146,7 +1148,7 @@ const dayOf = (dv: DayView) => dv.d;
                       <span v-for="(l, i) in cv(mv.r, c).lines" :key="i" data-part="line">{{ l }}</span>
                       <span v-if="cv(mv.r, c).leaveMark" data-part="leave-mark">{{ cv(mv.r, c).leaveMark }}</span>
                       <span v-for="(d, i) in cv(mv.r, c).detail" :key="'d' + i" data-part="detail">
-                        <b v-if="d.tag" data-part="detail-tag" :data-kind="d.kind" :data-tone="d.kind ? tagTones[d.kind] : undefined" :title="d.label">{{ d.tag }}</b><b v-else data-part="detail-label">{{ d.label }}</b><span v-for="(v, j) in d.values" :key="j" data-part="line">{{ v }}</span>
+                        <b v-if="d.tag" data-part="detail-tag" :data-kind="d.kind" :data-tone="d.kind ? tagTones[d.kind] : undefined" :title="d.label">{{ d.tag }}</b><b v-else-if="!d.bare" data-part="detail-label">{{ d.label }}</b><span data-part="times"><span v-for="(v, j) in d.values" :key="j" data-part="line">{{ v }}</span></span>
                       </span>
                     </span>
                     <button
@@ -1159,7 +1161,7 @@ const dayOf = (dv: DayView) => dv.d;
                       @click="emit('avail', { ...spot(mv.r, c), avail: cv(mv.r, c).avail! })"
                     >
                       <template v-if="cv(mv.r, c).availText">{{ cv(mv.r, c).availText }}</template>
-                      <span v-else-if="cv(mv.r, c).availLines.length" data-part="detail"><b data-part="detail-tag" data-kind="avail" :title="L.avail">{{ L.availTag }}</b><span v-for="(v, j) in cv(mv.r, c).availLines" :key="j" data-part="line">{{ v }}</span></span>
+                      <span v-else-if="cv(mv.r, c).availLines.length" data-part="detail"><b data-part="detail-tag" data-kind="avail" :title="L.avail">{{ L.availTag }}</b><span data-part="times"><span v-for="(v, j) in cv(mv.r, c).availLines" :key="j" data-part="line">{{ v }}</span></span></span>
                       <template v-else-if="cv(mv.r, c).detail.length">
                         <span v-for="(d, i) in cv(mv.r, c).detail" :key="'a' + i" data-part="detail"><b data-part="detail-label">{{ d.label }}</b><span v-for="(v, j) in d.values" :key="j" data-part="line">{{ v }}</span></span>
                       </template>

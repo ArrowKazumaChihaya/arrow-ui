@@ -318,7 +318,7 @@ defineExpose({ focus: () => root.value?.focus(), open: () => setOpen(true), clos
           :src="single.avatarSrc"
           :seed="single.avatarSeed"
           :color="single.avatarColor || single.avatarInk ? [single.avatarColor ?? '', single.avatarInk ?? ''] : undefined"
-        /><span data-part="value-text">{{ single.label }}</span
+        /><span data-part="value-text" :title="single.label">{{ single.label }}</span
         ><small v-if="valueDescription && single.description" data-part="value-description">{{ single.description }}</small></span
       >
       <span v-else data-part="placeholder">{{ placeholder }}</span>

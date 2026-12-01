@@ -184,4 +184,6 @@ export interface TipRow {
   /** マスの中で時刻の前に置く1文字の札（シ・休・予・勤・有・提）と、その種類（札の色分け）。 */
   tag?: string;
   kind?: "shift" | "break" | "planBreak" | "punch" | "leave" | "avail";
+  /** 札も見出しも出さない（マスに出す時間帯が1種類だけの時）。 */
+  bare?: boolean;
 }

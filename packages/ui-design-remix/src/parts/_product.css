@@ -203,8 +203,8 @@
   padding: 6px 4px;
   font-size:calc(13px * var(--ar-font-scale, 1));
 }
-[data-ar-design="remix"] [data-ar="modal"] table thead th:not([data-ui-fixed], [data-ui-fixed] *),
-[data-ar-design="remix"] [data-ar="modal"] table tr:first-child > th:not([data-ui-fixed], [data-ui-fixed] *) {
+/* ダイアログの中の表の見出しも、ふつうの表と同じ見た目（区切り線・色）。見出しの行がない表の1行目だけ見出しの色にする */
+[data-ar-design="remix"] [data-ar="modal"] table:not(:has(thead)) tr:first-child > th:not([data-ui-fixed], [data-ui-fixed] *) {
   background: var(--ar-accent-subtle, #f0f5fb);
   color: var(--ar-color-text-secondary, #4a5562);
   font-weight: 700;
@@ -240,11 +240,6 @@
   margin: 0;
 }
 
-[data-ar-design="remix"] [data-ar="modal"] table thead th:not([data-ui-fixed], [data-ui-fixed] *) {
-  background: var(--ar-accent-subtle, #f0f5fb) !important;
-  color: var(--ar-color-text-secondary, #4a5562) !important;
-  border-color: var(--ar-color-border-subtle, #f0f3f6) !important;
-}
 [data-ar-design="remix"] [data-ar="modal"] table thead th.sunday:not([data-ui-fixed], [data-ui-fixed] *) {
   color: var(--ar-color-sun, #c8322b) !important;
 }

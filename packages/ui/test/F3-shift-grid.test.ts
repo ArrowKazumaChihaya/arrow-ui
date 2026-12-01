@@ -26,6 +26,8 @@ const cells: Record<string, Record<string, ArShiftGridCell>> = {
   "2": { "2026-10-18": { leave: true }, "2026-10-20": { avail: { times: [{ start: 600, end: 900 }], note: "午後は通院" } } },
 };
 const base = { members, days, cells, patterns, today: "2026-10-20", platform: "mac" as const };
+/** マスの最初の行（シフトの時刻）の時刻。 */
+const shiftLines = (w: ReturnType<typeof mount>, r: number, c: number) => (cell(w, r, c).findAll('[data-part="detail"]')[0]?.findAll('[data-part="line"]') ?? []).map((x) => x.text());
 const cell = (w: ReturnType<typeof mount>, r: number, c: number) => w.get(`[data-part="cell"][data-r="${r}"][data-c="${c}"]`);
 
 describe("ArShiftGrid", () => {
@@ -55,9 +57,9 @@ describe("ArShiftGrid", () => {
     expect(av.get('[data-part="detail-tag"]').attributes("data-kind")).toBe("avail");
     await av.trigger("click");
     expect(w.emitted("avail")![0]![0]).toMatchObject({ member: 2, date: "2026-10-20", row: 1, col: 2 });
-    // 狭い列でも文字は消さず、開始・終了を2行に分ける。
+    // 1行に入らない狭い列は、改行して詰めず、マスに文字を出さない（提出は「提」だけ）。
     await w.setProps({ columnWidth: 32 });
-    expect(cell(w, 0, 2).findAll('[data-kind="shift"]~[data-part="line"]').map((x) => x.text())).toEqual(["9:00", "12:00", "17:00", "21:00"]);
+    expect(cell(w, 0, 2).findAll('[data-part="line"]')).toHaveLength(0);
     expect(cell(w, 1, 2).get('[data-part="avail"]').text()).toBe("提");
   });
 
@@ -229,7 +231,7 @@ describe("ArShiftGrid", () => {
     expect(leaveRow.get('[data-part="detail-tag"]').text()).toBe("有");
     expect(leaveRow.get('[data-part="detail-tag"]').attributes("title")).toBe("有給");
     expect(leaveRow.text()).toBe("有13:00–18:00");
-    expect(cell(w, 0, 0).findAll('[data-kind="shift"]~[data-part="line"]').map((x) => x.text())).toEqual(["9:00–18:00"]);
+    expect(shiftLines(w, 0, 0)).toEqual(["9:00–18:00"]);
     await w.setProps({ show: { leave: false } });
     expect(cell(w, 0, 0).find('[data-part="leave-mark"]').exists()).toBe(false);
     await w.setProps({ show: { leave: true }, mode: "chart" });
@@ -249,6 +251,12 @@ describe("ArShiftGrid", () => {
     expect(w.get('[data-ar="shift-grid"]').attributes("data-fixed")).toBe("");
     await w.setProps({ show: { punches: false } });
     expect(cell(w, 0, 0).findAll('[data-part="detail"]').map((x) => x.text())).toEqual(["シ9:00–18:00", "休12:00–13:00"]);
+    // 時間帯が1種類（シフトだけ・勤怠だけ）なら札は出さない。
+    await w.setProps({ show: { breaks: false, punches: false } });
+    expect(cell(w, 0, 0).findAll('[data-part="detail"]').map((x) => x.text())).toEqual(["9:00–18:00"]);
+    expect(cell(w, 0, 0).find('[data-part="detail-tag"]').exists()).toBe(false);
+    await w.setProps({ show: { breaks: false, punches: true, times: false } });
+    expect(cell(w, 0, 0).findAll('[data-part="detail"]').map((x) => x.text())).toEqual(["9:02–18:05"]);
     await w.setProps({ show: { breaks: false, punches: false, times: false } });
     expect(cell(w, 0, 0).findAll('[data-part="detail"]')).toHaveLength(0);
     expect(cell(w, 0, 0).findAll('[data-kind="shift"]~[data-part="line"]')).toHaveLength(0);
@@ -271,26 +279,14 @@ describe("ArShiftGrid", () => {
     const font = (w: ReturnType<typeof mount>) => (w.get('[data-part="grid"]').element as HTMLElement).style.getPropertyValue("--sg-fs");
     const week = mount(ArShiftGrid, { props: { ...base, columnWidth: 120 } });
     expect(week.get('[data-ar="shift-grid"]').attributes("data-narrow")).toBeUndefined();
-    expect(cell(week, 0, 0).findAll('[data-kind="shift"]~[data-part="line"]').map((x) => x.text())).toEqual(["9:00–18:00"]);
+    expect(shiftLines(week, 0, 0)).toEqual(["9:00–18:00"]);
     expect(font(week)).toBe("13px");
-    // 64px は1行に入らないので2行。2行なら大きめの文字にできる（前は 9px で、休憩の行が切れていた）。
+    // 1行（札と「開始–終了」）に入らない幅になったら、改行して2行に詰めず、マスに文字を出さない（色だけ）。
     await week.setProps({ columnWidth: 64 });
     expect(week.get('[data-ar="shift-grid"]').attributes("data-narrow")).toBe("");
-    expect(cell(week, 0, 0).findAll('[data-kind="shift"]~[data-part="line"]').map((x) => x.text())).toEqual(["9:00", "18:00"]);
-    expect(font(week)).toBe("13px");
-    // 週・半月は狭くても文字を消さない。
-    await week.setProps({ columnWidth: 36 });
-    expect(cell(week, 0, 0).findAll('[data-kind="shift"]~[data-part="line"]')).toHaveLength(2);
-    const month = Array.from({ length: 30 }, (_, i): ArShiftGridDay => ({ date: `2026-11-${String(i + 1).padStart(2, "0")}` }));
-    const monthCells = { "1": { "2026-11-01": cells["1"]!["2026-10-18"]!, "2026-11-02": cells["1"]!["2026-10-20"]! } };
-    const m = mount(ArShiftGrid, { props: { ...base, days: month, cells: monthCells, today: "2026-11-20", columnWidth: 48 } });
-    expect(cell(m, 0, 0).findAll('[data-kind="shift"]~[data-part="line"]')).toHaveLength(2);
-    await m.setProps({ columnWidth: 36 });
-    for (const c of [0, 1]) {
-      expect(cell(m, 0, c).find('[data-part="shift"]').exists()).toBe(true);
-      expect(cell(m, 0, c).findAll('[data-part="line"]')).toHaveLength(0);
-      expect(cell(m, 0, c).findAll('[data-part="detail"]')).toHaveLength(0);
-    }
+    expect(cell(week, 0, 0).find('[data-part="shift"]').exists()).toBe(true);
+    expect(cell(week, 0, 0).findAll('[data-part="line"]')).toHaveLength(0);
+    expect(cell(week, 0, 0).findAll('[data-part="detail"]')).toHaveLength(0);
   });
 
   it("日付の下の状態の行は、ロック・非公開の日があるときだけ「状態」の見出しつきで出し、なければ行ごと出さない", async () => {

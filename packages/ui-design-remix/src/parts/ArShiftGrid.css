@@ -147,3 +147,9 @@
 [data-ar-design="remix"] [data-ar="shift-grid"] [data-part="cell"]>:is([data-part="shift"],[data-part="avail"]) [data-part="detail-tag"][data-tone="actual"]{background:#23935A;color:#fff;box-shadow:none}
 [data-ar-design="remix"] [data-ar="shift-grid"] [data-part="cell"]>:is([data-part="shift"],[data-part="avail"]) [data-part="detail-tag"][data-kind="leave"]{background:var(--ar-remix-leave-stripe);color:#3F4750;box-shadow:inset 0 0 0 1px #B9BFC6}
 [data-ar-design="remix"] [data-ar="shift-grid"] [data-part="cell"]>:is([data-part="shift"],[data-part="avail"]) [data-part="detail-tag"][data-kind="avail"]{background:var(--ar-remix-hope-line);color:#fff;box-shadow:none}
+/* 札のある行は、札を1つの列にそろえ、時刻は左端をそろえる（9:00 と 10:00 のように桁数が違っても札の位置がずれない） */
+[data-ar-design="remix"] [data-ar="shift-grid"] [data-part="cell"]>:is([data-part="shift"],[data-part="avail"]):has(>[data-part="detail"]>[data-part="detail-tag"]){display:grid;grid-template-columns:auto auto;justify-content:center;align-content:center;align-items:center;column-gap:3px;row-gap:1px}
+[data-ar-design="remix"] [data-ar="shift-grid"] [data-part="cell"]>:is([data-part="shift"],[data-part="avail"])>[data-part="detail"]:has(>[data-part="detail-tag"]){display:contents}
+[data-ar-design="remix"] [data-ar="shift-grid"] [data-part="cell"]>:is([data-part="shift"],[data-part="avail"])>[data-part="detail"]>[data-part="detail-tag"]{justify-self:center}
+[data-ar-design="remix"] [data-ar="shift-grid"] [data-part="cell"]>:is([data-part="shift"],[data-part="avail"])>[data-part="detail"]>[data-part="times"]{display:inline-flex;gap:0 4px;justify-self:start;white-space:nowrap}
+[data-ar-design="remix"] [data-ar="shift-grid"] [data-part="cell"]>:is([data-part="shift"],[data-part="avail"])>[data-part="detail"]>[data-part="times"]>[data-part="line"]{display:inline}
