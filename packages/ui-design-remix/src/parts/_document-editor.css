@@ -46,6 +46,9 @@
 /* 本文：枠と下の段の線を消し、本文はメールと同じ余白 14px 16px */
 [data-ar-design="remix"] .doc_editor .fr-box.fr-basic .fr-wrapper{border:0;border-radius:0;background:#fff}
 [data-ar-design="remix"] .doc_editor[data-disabled] .fr-box.fr-basic .fr-wrapper{background:var(--ar-color-surface-alt)}
-[data-ar-design="remix"] .doc_editor .fr-box.fr-basic .fr-element{min-height:240px;padding:14px 16px;color:var(--ar-color-text)}
+[data-ar-design="remix"] .doc_editor .fr-box.fr-basic .fr-element{min-height:240px;padding:14px 16px;color:var(--ar-color-text);font-family:var(--ar-font-family)}
+/* 段落の上下の余白（ブラウザの 1em）をなくす：行間が広がりすぎず、「ここに入力します」と入力の位置がそろう */
+[data-ar-design="remix"] .doc_editor .fr-element p{margin:0}
+[data-ar-design="remix"] .doc_editor .fr-wrapper .fr-placeholder{font-family:var(--ar-font-family)}
 [data-ar-design="remix"] .doc_editor .fr-wrapper .fr-placeholder{color:#9AA5B1}
 [data-ar-design="remix"] .doc_editor .fr-second-toolbar{display:none}
