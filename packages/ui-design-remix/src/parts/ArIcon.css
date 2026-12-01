@@ -1,3 +1,32 @@
 /* @covers ArIcon 1.1.0 */
 /* アイコンは線の太さだけを決める（大きさは構造の CSS）。 */
 [data-ar-design="remix"] [data-ar="icon"]{stroke-width:1.8}
+/* アイコンと横の文字の上下：部品ごとに、文字の字面（Noto Sans JP は行の箱の中心より少し下に出る）の中心へアイコンの線の中心を合わせる。
+   値は全ページの実測（2026-12-01、ovf/iconalign.js）。アイコンだけの部品には当てない */
+[data-ar-design="remix"] [data-ar="app-footer"] :is([data-part="support-icon"][data-ar="icon"],[data-part="support-icon"]>[data-ar="icon"],[data-part="support-icon"]>svg){translate:0 0.09em}
+[data-ar-design="remix"] [data-ar="app-header"] :is([data-part="account-arrow"][data-ar="icon"],[data-part="account-arrow"]>[data-ar="icon"],[data-part="account-arrow"]>svg){translate:0 0.045em}
+[data-ar-design="remix"] [data-ar="app-header"] :is([data-part="domain-switch-arrow"][data-ar="icon"],[data-part="domain-switch-arrow"]>[data-ar="icon"],[data-part="domain-switch-arrow"]>svg){translate:0 0.05em}
+[data-ar-design="remix"] [data-ar="catalog"] :is([data-part="band"][data-ar="icon"],[data-part="band"]>[data-ar="icon"],[data-part="band"]>svg){translate:0 0.047em}
+[data-ar-design="remix"] [data-ar="catalog"] :is([data-part="favorites-star"][data-ar="icon"],[data-part="favorites-star"]>[data-ar="icon"],[data-part="favorites-star"]>svg){translate:0 0.054em}
+[data-ar-design="remix"] [data-ar="catalog"] :is([data-part="format"][data-ar="icon"],[data-part="format"]>[data-ar="icon"],[data-part="format"]>svg){translate:0 0.05em}
+[data-ar-design="remix"] [data-ar="catalog"] :is([data-part="nav-item"][data-ar="icon"],[data-part="nav-item"]>[data-ar="icon"],[data-part="nav-item"]>svg){translate:0 0.061em}
+[data-ar-design="remix"] [data-ar="catalog"] :is([data-part="star"][data-ar="icon"],[data-part="star"]>[data-ar="icon"],[data-part="star"]>svg){translate:0 0.048em}
+[data-ar-design="remix"] [data-ar="collapse"] :is([data-part="arrow"][data-ar="icon"],[data-part="arrow"]>[data-ar="icon"],[data-part="arrow"]>svg){translate:0 0.057em}
+[data-ar-design="remix"] [data-ar="collapse"] :is([data-part="icon"][data-ar="icon"],[data-part="icon"]>[data-ar="icon"],[data-part="icon"]>svg){translate:0 0.057em}
+[data-ar-design="remix"] [data-ar="dropdown"] :is([data-part="caret"][data-ar="icon"],[data-part="caret"]>[data-ar="icon"],[data-part="caret"]>svg){translate:0 0.067em}
+[data-ar-design="remix"] [data-ar="dropdown"] :is([data-part="icon"][data-ar="icon"],[data-part="icon"]>[data-ar="icon"],[data-part="icon"]>svg){translate:0 0.104em}
+[data-ar-design="remix"] [data-ar="item"] :is([data-part="detail"][data-ar="icon"],[data-part="detail"]>[data-ar="icon"],[data-part="detail"]>svg){translate:0 0.056em}
+[data-ar-design="remix"] [data-ar="message"] :is([data-part="icon"][data-ar="icon"],[data-part="icon"]>[data-ar="icon"],[data-part="icon"]>svg){translate:0 0.056em}
+[data-ar-design="remix"] [data-ar="select"] :is([data-part="arrow"][data-ar="icon"],[data-part="arrow"]>[data-ar="icon"],[data-part="arrow"]>svg){translate:0 0.049em}
+[data-ar-design="remix"] [data-ar="shift-grid"] :is([data-part="pattern-edit"][data-ar="icon"],[data-part="pattern-edit"]>[data-ar="icon"],[data-part="pattern-edit"]>svg){translate:0 0.046em}
+[data-ar-design="remix"] [data-ar="shift-grid"] :is([data-part="pattern-hint"][data-ar="icon"],[data-part="pattern-hint"]>[data-ar="icon"],[data-part="pattern-hint"]>svg){translate:0 -0.078em}
+[data-ar-design="remix"] [data-ar="table-header"] :is([data-part="sort"][data-ar="icon"],[data-part="sort"]>[data-ar="icon"],[data-part="sort"]>svg){translate:0 0.242em}
+[data-ar-design="remix"] [data-ar="tabs"] :is([data-part="alert"][data-ar="icon"],[data-part="alert"]>[data-ar="icon"],[data-part="alert"]>svg){translate:0 0.067em}
+[data-ar-design="remix"] [data-ar="tabs"] :is([data-part="icon"][data-ar="icon"],[data-part="icon"]>[data-ar="icon"],[data-part="icon"]>svg){translate:0 0.067em}
+[data-ar-design="remix"] [data-ar="tag"] :is([data-part="icon"][data-ar="icon"],[data-part="icon"]>[data-ar="icon"],[data-part="icon"]>svg){translate:0 0.085em}
+[data-ar-design="remix"] [data-ar="tooltip"] :is([data-part="edited"][data-ar="icon"],[data-part="edited"]>[data-ar="icon"],[data-part="edited"]>svg){translate:0 0.146em}
+[data-ar-design="remix"] [data-ar="tree-select"] :is([data-part="icon"][data-ar="icon"],[data-part="icon"]>[data-ar="icon"],[data-part="icon"]>svg){translate:0 0.065em}
+[data-ar-design="remix"] [data-ar="variable-panel"] :is([data-part="caret"][data-ar="icon"],[data-part="caret"]>[data-ar="icon"],[data-part="caret"]>svg){translate:0 0.064em}
+[data-ar-design="remix"] [data-ar="variable-panel"] :is([data-part="trigger-mark"][data-ar="icon"],[data-part="trigger-mark"]>[data-ar="icon"],[data-part="trigger-mark"]>svg){translate:0 0.064em}
+[data-ar-design="remix"] [data-ar="view-options"] :is([data-part="caret"][data-ar="icon"],[data-part="caret"]>[data-ar="icon"],[data-part="caret"]>svg){translate:0 0.1em}
+[data-ar-design="remix"] [data-ar="view-options"] :is([data-part="icon"][data-ar="icon"],[data-part="icon"]>[data-ar="icon"],[data-part="icon"]>svg){translate:0 0.063em}

@@ -86,3 +86,6 @@
 [data-ar-design="remix"] [data-ar="card"][data-variant="band"]>[data-part="head"]:has(>[data-part="title-actions"]):has(>[data-part="actions"]:not(:empty)){grid-template-columns:auto minmax(0,1fr) auto}
 [data-ar-design="remix"] [data-ar="card"][data-variant="band"]>[data-part="head"]:has(>[data-part="title-actions"])>[data-part="title-actions"]{justify-self:start}
 @media(max-width:640px){[data-ar-design="remix"] [data-ar="card"][data-variant="band"]>[data-part="head"]:has(>[data-part="title-actions"])>[data-part="title"]{flex:0 1 auto}}
+
+/* 枠のある一覧（ArDescriptions bordered）だけを入れた見出しのない plain の箱は、箱の枠と一覧の枠が二重に囲って見えた（合計所得金額など）。箱の枠と余白を外して一覧の枠だけにする */
+[data-ar-design="remix"] [data-ar="card"][data-variant="plain"]:not(:has(>:not([data-part="body"]))):has(>[data-part="body"]>[data-ar="descriptions"][data-variant="bordered"]:only-child){padding:0;border:0;box-shadow:none;background:transparent}
