@@ -11,6 +11,8 @@ export type { ArDesign, ArDesignTone } from "./design";
 export { icons } from "./icons";
 export type { ArIconName } from "./icons";
 export { registerIconSet, loadIconSet } from "./iconSets";
+// 文章の入力の道具の線の絵（ArRichTextEditor と同じ絵を、外の編集部品の道具の段にも使う）
+export { richTextToolSvg } from "./internal/editorGlyphs";
 export type { ArSetIconName, ArIconSet } from "./iconSets";
 export { useArUi, captureArUiContext } from "./provider/context";
 export { componentMeta } from "./contracts";

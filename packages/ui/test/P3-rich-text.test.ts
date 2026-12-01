@@ -168,3 +168,14 @@ describe("ArVariablePanel", () => {
     w.unmount();
   });
 });
+
+describe("richTextToolSvg", () => {
+  it("道具の線の絵を、ほかの CSS の塗りに負けない SVG の文字にする（自作書類の Froala の道具の段に使う）", async () => {
+    const { richTextToolSvg } = await import("../src/index");
+    const svg = richTextToolSvg("bold", "fr-svg fr-ar-line");
+    expect(svg).toMatch(/^<svg class="fr-svg fr-ar-line" viewBox="0 0 24 24"/);
+    expect(svg).toContain('<path style="fill:none;stroke:currentColor;');
+    expect(richTextToolSvg("smile")).toContain('<circle style="fill:none;');
+    expect(richTextToolSvg("no-such-tool")).toBeUndefined();
+  });
+});

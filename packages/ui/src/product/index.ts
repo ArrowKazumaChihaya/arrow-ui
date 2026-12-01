@@ -98,6 +98,7 @@ export const UiWidgetColorpicker = createPart("colorpicker");
 export const UiWidgetColorviewer = createPart("colorviewer");
 export const UiWidgetDates = createPart("dates");
 export const UiWidgetDatetime = createPart("datetime");
+export const UiWidgetDocumentEditor = createPart("documentEditor");
 export const UiWidgetDownload = createPart("download");
 export const UiWidgetDropdown = createPart("dropdown");
 export const UiWidgetEllipsis = createPart("text");

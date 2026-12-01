@@ -32,6 +32,21 @@ export const lineGlyphs: Record<string, EditorGlyph> = {
   help: L("<circle cx=\"12\" cy=\"12\" r=\"9\"></circle><path d=\"M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.5-3 4M12 17h.01\"></path>"),
   variables: L("<path d=\"M8 4c-2 0-3 1-3 3v2c0 1.5-1 2.5-2 3 1 .5 2 1.5 2 3v2c0 2 1 3 3 3M16 4c2 0 3 1 3 3v2c0 1.5 1 2.5 2 3-1 .5-2 1.5-2 3v2c0 2-1 3-3 3\"></path>"),
   braces: L("<path d=\"M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5a2 2 0 0 0 2 2h1M16 3h1a2 2 0 0 1 2 2v5a2 2 0 0 0 2 2 2 2 0 0 0-2 2v5a2 2 0 0 1-2 2h-1\"></path>"),
+  strike: L("<path d=\"M16 4H9a3 3 0 0 0-2.83 4M14 12a4 4 0 0 1 0 8H6M4 12h16\"></path>"),
+  subscript: L("<path d=\"m4 5 8 8M12 5l-8 8M20 19h-4c0-1.5.44-2 1.5-2.5S20 15.33 20 14c0-.47-.17-.93-.48-1.29a2.11 2.11 0 0 0-2.62-.44c-.42.24-.74.62-.9 1.07\"></path>"),
+  superscript: L("<path d=\"m4 19 8-8M12 19l-8-8M20 12h-4c0-1.5.44-2 1.5-2.5S20 8.33 20 7c0-.47-.17-.93-.48-1.29a2.11 2.11 0 0 0-2.62-.44c-.42.24-.74.62-.9 1.07\"></path>"),
+  clearFormat: L("<path d=\"M4 7V4h16v3M5 20h6M13 4 8 20M15 15l5 5M20 15l-5 5\"></path>"),
+  highlight: L("<path d=\"m9 11-6 6v3h9l3-3M22 12l-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4\"></path>"),
+  listOrdered: L("<path d=\"M10 6h11M10 12h11M10 18h11M4 6h1v4M4 10h2M6 18H4c0-1 2-2 2-3s-1-1.5-2-1\"></path>"),
+  lineHeight: L("<path d=\"m3 7 3-3 3 3M3 17l3 3 3-3M6 4v16M13 6h8M13 12h8M13 18h8\"></path>"),
+  outdent: L("<path d=\"M21 6H11M21 12H11M21 18H11M7 8l-4 4 4 4\"></path>"),
+  indent: L("<path d=\"M21 6H11M21 12H11M21 18H11M3 8l4 4-4 4\"></path>"),
+  quote: L("<path d=\"M17 6H3M21 12H8M21 18H8M3 12v6\"></path>"),
+  symbols: L("<path d=\"M3 20h4.5a.5.5 0 0 0 .5-.5v-.28a.52.52 0 0 0-.25-.44 8 8 0 1 1 8.5 0 .52.52 0 0 0-.25.44v.28a.5.5 0 0 0 .5.5H21\"></path>"),
+  rule: L("<path d=\"M3 12h18M8 8l4-4 4 4M16 16l-4 4-4-4\"></path>"),
+  smile: L("<circle cx=\"12\" cy=\"12\" r=\"9\"></circle><path d=\"M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01\"></path>"),
+  code: L("<path d=\"m16 18 6-6-6-6M8 6l-6 6 6 6\"></path>"),
+  more: L("<path d=\"M12 5h.01M12 12h.01M12 19h.01\"></path>"),
   caret: L("<path d=\"m6 9 6 6 6-6\"></path>"),
   chevron: L("<path d=\"m9 18 6-6-6-6\"></path>"),
 };
@@ -58,3 +73,16 @@ export const froalaGlyphs: Record<string, EditorGlyph> = {
   chevron: lineGlyphs.chevron!,
   braces: lineGlyphs.braces!,
 };
+
+/**
+ * 道具の線の絵を、そのまま差し込める SVG の文字にする（ArRichTextEditor を使わない文章の入力の道具の段を、同じ絵にそろえるため。自作書類の Froala など）。
+ * 塗りの決まりがほかの CSS（例：Froala の「svg path に塗り」）に負けないよう、線と塗りなしは各要素の style に書く。無い名前は undefined。
+ */
+export function richTextToolSvg(name: string, className = ""): string | undefined {
+  const glyph = lineGlyphs[name];
+  if (!glyph) return undefined;
+  const paint = 'style="fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"';
+  const body = glyph.body.replace(/<(path|rect|circle)\b/g, `<$1 ${paint}`);
+  const cls = className ? ` class="${className}"` : "";
+  return `<svg${cls} viewBox="${glyph.viewBox}" focusable="false" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">${body}</svg>`;
+}

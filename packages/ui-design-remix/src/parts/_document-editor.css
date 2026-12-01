@@ -1,0 +1,49 @@
+/* 自作書類のエディタ（中身は Froala）を、メールテンプレートの ArRichTextEditor・ロジックのエディタと同じ枠と道具の段にそろえる。
+   .doc_editor：線 border・角丸12 の枠。.doc_editor_toolbar：#F8FAFC の段 6px 8px と下線（ARROW の印の変数メニュー｜Froala の道具｜右端に文字数）。画面を下げても段は上に残る。
+   道具：高さ30・角丸9・線の絵15px・灰色（乗せると #EEF2F6）。押している道具は白地と線。 */
+[data-ar-design="remix"] .doc_editor{border:1px solid var(--ar-color-border);border-radius:12px;background:#fff;overflow:clip;color:var(--ar-color-text);transition:border-color var(--ar-motion-fast),box-shadow var(--ar-motion-fast)}
+[data-ar-design="remix"] .doc_editor:has(.fr-element:focus){border-color:var(--ar-accent);box-shadow:0 0 0 3px var(--ar-accent-ring)}
+[data-ar-design="remix"] .doc_editor[data-disabled]{background:var(--ar-color-surface-alt)}
+[data-ar-design="remix"] .doc_editor_toolbar{position:sticky;top:0;z-index:5;display:flex;align-items:flex-start;gap:6px;padding:6px 8px;border-bottom:1px solid var(--ar-color-border-subtle);background:var(--ar-color-surface-alt);border-radius:11px 11px 0 0}
+[data-ar-design="remix"] .doc_editor_toolbar>[data-ar="variable-panel"]{flex:none}
+[data-ar-design="remix"] .doc_editor_toolbar>[data-ar="variable-panel"]>[data-part="trigger"]{height:30px;border-radius:9px}
+[data-ar-design="remix"] .doc_editor_tools{flex:1;min-width:0}
+[data-ar-design="remix"] .doc_editor_count{flex:none;align-self:center;padding:0 4px;font-size:calc(12px * var(--ar-font-scale, 1));line-height:18px;color:var(--ar-color-text-muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+/* Froala の道具の段（段の中に置く）：枠・地・角丸・浮きを消し、道具を横に並べる。「…」で開く続きの道具は次の行に出す */
+[data-ar-design="remix"] .doc_editor_tools .fr-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:2px 0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;color:var(--ar-color-text-muted);font-family:var(--ar-font-family)}
+[data-ar-design="remix"] .doc_editor_tools .fr-toolbar::after{content:none}
+[data-ar-design="remix"] .doc_editor_tools .fr-toolbar .fr-newline{display:none}
+[data-ar-design="remix"] .doc_editor_tools .fr-toolbar>.fr-btn-grp{display:flex;align-items:center;gap:2px;float:none;margin:0;padding:0 6px;border-left:1px solid var(--ar-color-border)}
+[data-ar-design="remix"] .doc_editor_tools .fr-toolbar>.fr-btn-grp:first-child{padding-left:4px}
+[data-ar-design="remix"] .doc_editor_tools .fr-toolbar>.fr-btn-grp.fr-float-right{margin-left:auto;padding-right:0}
+[data-ar-design="remix"] .doc_editor_tools .fr-toolbar .fr-btn-wrap{display:flex;float:none}
+[data-ar-design="remix"] .doc_editor_tools .fr-toolbar .fr-more-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:2px;float:none;flex-basis:100%;order:10;height:0;padding:0 4px;overflow:hidden;border-radius:9px;background:none;transition:none}
+[data-ar-design="remix"] .doc_editor_tools .fr-toolbar .fr-more-toolbar.fr-expanded{height:auto;padding:4px;margin-top:4px;background:#fff;box-shadow:inset 0 0 0 1px var(--ar-color-border-subtle)}
+[data-ar-design="remix"] .doc_editor_tools .fr-toolbar .fr-more-toolbar.fr-overflow-visible{overflow:visible}
+[data-ar-design="remix"] .doc_editor_tools .fr-toolbar .fr-command.fr-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;float:none;min-width:30px;height:30px;margin:0;padding:0 7px;border-radius:9px;background:none;color:var(--ar-color-text-muted);transition:background var(--ar-motion-fast),color var(--ar-motion-fast)}
+[data-ar-design="remix"] .doc_editor_tools .fr-toolbar .fr-command.fr-btn:not(.fr-disabled):hover,[data-ar-design="remix"] .doc_editor_tools .fr-toolbar .fr-command.fr-btn.fr-btn-hover{background:#EEF2F6;color:var(--ar-color-text)}
+[data-ar-design="remix"] .doc_editor_tools .fr-toolbar .fr-command.fr-btn:focus-visible{outline:0;box-shadow:0 0 0 3px var(--ar-accent-ring)}
+[data-ar-design="remix"] .doc_editor_tools .fr-toolbar .fr-command.fr-btn:is(.fr-active,.fr-open,.fr-expanded,.fr-btn-active-popup){margin:0;border-radius:9px;background:#fff;color:var(--ar-accent-ink);box-shadow:inset 0 0 0 1px var(--ar-color-border)}
+[data-ar-design="remix"] .doc_editor_tools .fr-toolbar .fr-command.fr-btn.fr-disabled{opacity:.45}
+[data-ar-design="remix"] .doc_editor_tools .fr-toolbar .fr-command.fr-btn>svg{display:block;width:15px;height:15px;margin:0}
+[data-ar-design="remix"] .doc_editor_tools .fr-toolbar .fr-command.fr-btn>svg.fr-svg path{fill:currentColor}
+[data-ar-design="remix"] .doc_editor_tools .fr-toolbar .fr-command.fr-btn>img{width:15px;height:15px;margin:0}
+[data-ar-design="remix"] .doc_editor_tools .fr-toolbar .fr-command.fr-btn>span:not(.fr-sr-only){float:none;min-width:0;height:auto;padding:0;font:700 calc(12.5px * var(--ar-font-scale, 1))/18px var(--ar-font-family)}
+[data-ar-design="remix"] .doc_editor_tools .fr-toolbar .fr-command.fr-btn.fr-dropdown{gap:4px;padding:0 18px 0 7px}
+[data-ar-design="remix"] .doc_editor_tools .fr-toolbar .fr-command.fr-btn.fr-dropdown>:is(svg,span,img){margin:0}
+[data-ar-design="remix"] .doc_editor_tools .fr-toolbar .fr-command.fr-btn.fr-dropdown::after{top:50%;right:6px;margin-top:-2px;border-top-color:currentColor}
+[data-ar-design="remix"] .doc_editor_tools .fr-toolbar .fr-command.fr-btn.fr-dropdown.fr-active::after{border-top:0;border-bottom:4px solid currentColor}
+/* 道具の浮かぶメニュー（文字の大きさ・揃え・段落など）：ほかのプルダウンと同じ白い板・角丸10・浅い影 */
+[data-ar-design="remix"] .doc_editor_tools .fr-command.fr-btn+.fr-dropdown-menu{border-radius:10px;box-shadow:0 8px 24px rgba(31,41,51,.16),0 0 0 1px var(--ar-color-border)}
+[data-ar-design="remix"] .doc_editor_tools .fr-command.fr-btn+.fr-dropdown-menu .fr-dropdown-wrapper .fr-dropdown-content ul.fr-dropdown-list{padding:6px}
+[data-ar-design="remix"] .doc_editor_tools .fr-command.fr-btn+.fr-dropdown-menu .fr-dropdown-wrapper .fr-dropdown-content ul.fr-dropdown-list li{font-size:calc(13px * var(--ar-font-scale, 1))}
+[data-ar-design="remix"] .doc_editor_tools .fr-command.fr-btn+.fr-dropdown-menu .fr-dropdown-wrapper .fr-dropdown-content ul.fr-dropdown-list li a{align-items:center;gap:6px;padding:0 10px;border-radius:6px;line-height:32px;color:var(--ar-color-text)}
+[data-ar-design="remix"] .doc_editor_tools .fr-command.fr-btn+.fr-dropdown-menu .fr-dropdown-wrapper .fr-dropdown-content ul.fr-dropdown-list li a:hover{background:var(--ar-accent-faint)}
+[data-ar-design="remix"] .doc_editor_tools .fr-command.fr-btn+.fr-dropdown-menu .fr-dropdown-wrapper .fr-dropdown-content ul.fr-dropdown-list li a.fr-active{background:var(--ar-accent-subtle);color:var(--ar-accent-ink)}
+[data-ar-design="remix"] .doc_editor_tools .fr-command.fr-btn+.fr-dropdown-menu .fr-dropdown-wrapper .fr-dropdown-content ul.fr-dropdown-list li a svg{width:15px;height:15px;margin:0}
+/* 本文：枠と下の段の線を消し、本文はメールと同じ余白 14px 16px */
+[data-ar-design="remix"] .doc_editor .fr-box.fr-basic .fr-wrapper{border:0;border-radius:0;background:#fff}
+[data-ar-design="remix"] .doc_editor[data-disabled] .fr-box.fr-basic .fr-wrapper{background:var(--ar-color-surface-alt)}
+[data-ar-design="remix"] .doc_editor .fr-box.fr-basic .fr-element{min-height:240px;padding:14px 16px;color:var(--ar-color-text)}
+[data-ar-design="remix"] .doc_editor .fr-wrapper .fr-placeholder{color:#9AA5B1}
+[data-ar-design="remix"] .doc_editor .fr-second-toolbar{display:none}
