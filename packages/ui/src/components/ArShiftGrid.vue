@@ -340,6 +340,8 @@ interface CellView {
   detail: TipRow[];
   avail?: NonNullable<ArShiftGridCell["avail"]>;
   availText: string;
+  /** 提出だけのマスの時刻（「提」の札の後ろに並べる）。 */
+  availLines: string[];
   tip: TipRow[];
   aria: string;
   locked: boolean;
@@ -427,13 +429,11 @@ const cellViews = computed<CellView[][]>(() => {
           detail = [];
         }
       }
-      const availText = !avail
-        ? ""
-        : fill
-          ? ""
-          : colW.value >= 44 || mode.value === "chart"
-            ? fmt(L.value.availWide, { t: spanShort({ start: avail.times[0]!.start, end: avail.times[avail.times.length - 1]!.end }) })
-            : L.value.availShort;
+      // 提出だけのマスは、シフトの行と同じ形（「提」の札と時刻）。狭い列は開始・終了を2行に分ける。とても狭い列は「提」だけ。
+      const availSpan = avail ? { start: avail.times[0]!.start, end: avail.times[avail.times.length - 1]!.end } : undefined;
+      const availWideText = !!availSpan && !fill && (colW.value >= 44 || mode.value === "chart");
+      const availText = !avail || fill || availWideText ? "" : L.value.availShort;
+      const availLines = availWideText && availSpan ? (cellText.value.narrow && mode.value !== "chart" ? [clockShort(availSpan.start), clockShort(availSpan.end)] : [spanShort(availSpan)]) : [];
       if (fill && avail && wide.value) detail = [{ label: "勤務可能", values: avail.times.map((t) => spanLong(t)) }];
       const leaveWithShift = show.value.leave && isLeave(c) && shift;
       return {
@@ -444,6 +444,7 @@ const cellViews = computed<CellView[][]>(() => {
         detail,
         avail,
         availText,
+        availLines,
         tip: tipRows,
         aria: (tipRows.length ? tipRows : tip).map((r) => [r.label, ...r.values].filter(Boolean).join(" ")).join("、") || `${m.name}　${dv.dateText}　${L.value.noShift}`,
         locked: dv.locked || !!dv.d.locked,
@@ -1158,6 +1159,7 @@ const dayOf = (dv: DayView) => dv.d;
                       @click="emit('avail', { ...spot(mv.r, c), avail: cv(mv.r, c).avail! })"
                     >
                       <template v-if="cv(mv.r, c).availText">{{ cv(mv.r, c).availText }}</template>
+                      <span v-else-if="cv(mv.r, c).availLines.length" data-part="detail"><b data-part="detail-tag" data-kind="avail" :title="L.avail">{{ L.availTag }}</b><span v-for="(v, j) in cv(mv.r, c).availLines" :key="j" data-part="line">{{ v }}</span></span>
                       <template v-else-if="cv(mv.r, c).detail.length">
                         <span v-for="(d, i) in cv(mv.r, c).detail" :key="'a' + i" data-part="detail"><b data-part="detail-label">{{ d.label }}</b><span v-for="(v, j) in d.values" :key="j" data-part="line">{{ v }}</span></span>
                       </template>

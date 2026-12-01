@@ -19000,6 +19000,12 @@ table
     min-width: 55px;
   }
 }
+/* 年末調整の一括編集：金額の入力は既定の幅（約156px）で月の列を押し広げていた。列の幅（130px）に合わせて縮める */
+td[data-v-ui981f0a996d1e] [data-ar="text-input"][data-block="true"] > input {
+  width: 0;
+  min-width: 0;
+  flex: 1 1 auto;
+}
 .table_wrap[data-v-ui981f0a996d1e] {
   margin-top: 10px;
 }

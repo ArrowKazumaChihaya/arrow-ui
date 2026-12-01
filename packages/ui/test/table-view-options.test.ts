@@ -95,3 +95,31 @@ it("reserves the two-tier header height while collapsible groups are closed", as
   expect(table.get("thead").attributes("data-tiers")).toBe("2");
   table.unmount();
 });
+
+it("最初は隠す列（viewHidden）は、種類がコード・氏名でも表示内容で外せる（電話番号・読みなど）", async () => {
+  const rows = [{ id: 1, code: "0001", name: "確認 太郎", tel: "0312345678" }];
+  const table = mount(ArTable<(typeof rows)[number]>, {
+    props: {
+      rows,
+      rowKey: "id",
+      caption: "社員",
+      viewOptions: true,
+      columns: [
+        { key: "code", title: "コード", kind: "code" as const },
+        { key: "name", title: "氏名", kind: "name" as const },
+        { key: "tel", title: "電話番号", kind: "code" as const, viewHidden: true },
+      ],
+    },
+  });
+  const vo = table.getComponent(ArViewOptions);
+  vo.vm.$emit("update:modelValue", ["column:tel"]);
+  await table.vm.$nextTick();
+  expect(table.findAll("thead th").map((cell) => cell.text())).toContain("電話番号");
+  vo.vm.$emit("update:modelValue", []);
+  await table.vm.$nextTick();
+  const heads = table.findAll("thead th").map((cell) => cell.text());
+  expect(heads).toContain("コード");
+  expect(heads).toContain("氏名");
+  expect(heads).not.toContain("電話番号");
+  table.unmount();
+});

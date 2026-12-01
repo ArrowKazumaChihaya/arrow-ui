@@ -124,8 +124,11 @@ watch(
     if (hide.length) hiddenViewKeys.value = [...hiddenViewKeys.value, ...hide];
   },
 );
-/** だれの行か分かる列（コード・氏名・写真のある列）。表示内容で外せず、並べ替えでも動かさない。 */
-const isIdentityCol = (c: ArTableColumn<Row>) => c.kind === "code" || c.kind === "name" || !!c.avatar;
+/**
+ * だれの行か分かる列（コード・氏名・写真のある列）。表示内容で外せず、並べ替えでも動かさない。
+ * 最初は隠す列（viewHidden：電話番号・読みなどの追加の列）は、種類がコード・氏名でも、だれの行かを示す列ではないので外せる。
+ */
+const isIdentityCol = (c: ArTableColumn<Row>) => !c.viewHidden && (c.kind === "code" || c.kind === "name" || !!c.avatar);
 const requiredViewKeys = computed(
   () =>
     new Set(

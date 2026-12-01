@@ -51,7 +51,8 @@ describe("ArShiftGrid", () => {
     expect(cell(w, 0, 2).findAll('[data-part="line"]').map((x) => x.text())).toEqual(["9:00–12:00", "17:00–21:00"]);
     expect(cell(w, 1, 0).get('[data-part="shift"]').attributes("data-leave")).toBe("");
     const av = cell(w, 1, 2).get('[data-part="avail"]');
-    expect(av.text()).toBe("提出 10:00–15:00");
+    expect(av.text()).toBe("提10:00–15:00");
+    expect(av.get('[data-part="detail-tag"]').attributes("data-kind")).toBe("avail");
     await av.trigger("click");
     expect(w.emitted("avail")![0]![0]).toMatchObject({ member: 2, date: "2026-10-20", row: 1, col: 2 });
     // 狭い列でも文字は消さず、開始・終了を2行に分ける。
