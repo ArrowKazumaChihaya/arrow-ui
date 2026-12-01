@@ -256,3 +256,6 @@
 [data-ar-design="remix"] [data-ar="table"][data-variant="board"] tr[data-part="row"][data-line]>td[data-col="actions"][rowspan]:has(>[data-part="actions"][data-kind="edit"]){padding-top:3px}
 /* 1行の行は、［キャンセル］［確定］を入力と同じく上下の真ん中に置く */
 [data-ar-design="remix"] [data-ar="table"] td[data-col="actions"]:not([rowspan]):has(>[data-part="actions"][data-kind="edit"]){vertical-align:middle;padding-top:0}
+/* 画面側で欄の中に入力を置いて編集する表（シフト詳細の勤務メンバーなど data-editing の付かない欄）も、入力の入った欄は同じく上下を詰めて行の高さを変えない */
+[data-ar-design="remix"] [data-ar="table"] tbody td[data-part="cell"]:has(:is(input:not([type="checkbox"]):not([type="radio"]),select,textarea)){padding-top:3px;padding-bottom:3px}
+[data-ar-design="remix"] [data-ar="table"] tr[data-part="row"][data-line]>td[data-part="cell"][data-line-cell]:has(:is(input:not([type="checkbox"]):not([type="radio"]),select,textarea)){padding-top:3px;padding-bottom:3px}
