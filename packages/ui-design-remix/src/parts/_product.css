@@ -626,3 +626,6 @@
 [data-ar-design="remix"] table[data-ui-part="table"] tbody td>*:not([data-ui-fixed], [data-ui-fixed] *){vertical-align:middle}
 /* 幅を決めた表（data-sized）は、詰めた表の入力の最小幅88pxがマスの中身より広いと右へはみ出していた（労働保険の年次改定）。マスの中に収める */
 [data-ar-design="remix"] [data-ar="table"][data-sized][data-density="compact"] td [data-ar="text-input"][data-block]:not([data-ui-fixed], [data-ui-fixed] *){min-width:0;max-width:min(132px,100%)}
+/* 表の上の操作欄（非表示の項目を表示など）は、角丸で切り取る表の枠の隅に付くと角が欠けていた（勤務形態・手当控除）。枠の内側へ4px寄せる */
+[data-ar-design="remix"] .table_component>[data-ui-part="actions"]:not([data-ui-fixed], [data-ui-fixed] *){padding:4px 4px 0}
+[data-ar-design="remix"] .table_component>.pagination_wrap:not([data-ui-fixed], [data-ui-fixed] *){padding:0 4px 4px}

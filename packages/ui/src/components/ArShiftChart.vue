@@ -493,6 +493,8 @@ const spanCells = (list: readonly ArShiftChartNeed[]) =>
     s,
     style: place(s),
     join: i > 0 && a[i - 1]!.end === s.start,
+    // 右どなりとつながる帯は右の角を丸めない（つながった帯の境目で角丸と角張った角が混ざらないように）。
+    joinNext: i < a.length - 1 && a[i + 1]!.start === s.end,
     text: s.end - s.start >= 60 && s.count ? fill(L.value.people, { n: s.count }) : "",
     short: s.end - s.start >= 30 && s.count ? String(s.count) : "",
   }));
@@ -670,7 +672,7 @@ const keysId = `${uid}-keys`;
         <div v-if="shortRow && hasShort" data-part="counts" data-kind="short">
           <div data-part="count-name">{{ L.short }}</div>
           <div data-part="count-track">
-            <span v-for="(c, i) in shortSpanCells" :key="i" data-part="span" data-tone="short" :data-join="c.join || undefined" :style="c.style" :data-tip="`${clock(c.s.start)}〜${clock(c.s.end)} ${L.people.replace('{n}', String(c.s.count))}`" :aria-label="`${clock(c.s.start)}〜${clock(c.s.end)} ${L.people.replace('{n}', String(c.s.count))}`">{{ c.text || c.short }}</span>
+            <span v-for="(c, i) in shortSpanCells" :key="i" data-part="span" data-tone="short" :data-join="c.join || undefined" :data-join-next="c.joinNext || undefined" :style="c.style" :data-tip="`${clock(c.s.start)}〜${clock(c.s.end)} ${L.people.replace('{n}', String(c.s.count))}`" :aria-label="`${clock(c.s.start)}〜${clock(c.s.end)} ${L.people.replace('{n}', String(c.s.count))}`">{{ c.text || c.short }}</span>
           </div>
         </div>
       </template>
@@ -684,13 +686,13 @@ const keysId = `${uid}-keys`;
         <div v-if="needs.length" data-part="counts" data-kind="need">
           <div data-part="count-name">{{ L.need }}</div>
           <div data-part="count-track">
-            <span v-for="(c, i) in needSpans" :key="i" data-part="span" :data-join="c.join || undefined" :style="c.style" :data-tip="`${clock(c.s.start)}〜${clock(c.s.end)} ${L.people.replace('{n}', String(c.s.count))}`"><span>{{ c.text }}</span></span>
+            <span v-for="(c, i) in needSpans" :key="i" data-part="span" :data-join="c.join || undefined" :data-join-next="c.joinNext || undefined" :style="c.style" :data-tip="`${clock(c.s.start)}〜${clock(c.s.end)} ${L.people.replace('{n}', String(c.s.count))}`"><span>{{ c.text }}</span></span>
           </div>
         </div>
         <div v-if="shortRow && hasShort" data-part="counts" data-kind="short">
           <div data-part="count-name">{{ L.short }}</div>
           <div data-part="count-track">
-            <span v-for="(c, i) in shortSpanCells" :key="i" data-part="span" :data-join="c.join || undefined" :style="c.style" :data-tip="`${clock(c.s.start)}〜${clock(c.s.end)} ${L.people.replace('{n}', String(c.s.count))}`"><span>{{ c.text }}</span></span>
+            <span v-for="(c, i) in shortSpanCells" :key="i" data-part="span" :data-join="c.join || undefined" :data-join-next="c.joinNext || undefined" :style="c.style" :data-tip="`${clock(c.s.start)}〜${clock(c.s.end)} ${L.people.replace('{n}', String(c.s.count))}`"><span>{{ c.text }}</span></span>
           </div>
         </div>
       </template>

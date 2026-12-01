@@ -70,7 +70,8 @@
 [data-ar-design="remix"] [data-ar="table"] td[data-part="empty"]{padding:4px 12px}
 [data-ar-design="remix"] [data-ar="table"] tbody[data-part="before-rows"]>tr>td{padding:10px 12px;border-bottom:1px solid var(--ar-color-border)}
 [data-ar-design="remix"] [data-ar="table"][data-variant="box"] tbody[data-part="before-rows"]>tr>td{padding:8px 12px;border-bottom:1px solid var(--ar-color-border-subtle)}
-[data-ar-design="remix"] [data-ar="table"]>[data-part="below"]{margin-top:8px}
+/* 表の下の操作（表示内容・ページ送り）は、角丸で切り取る枠の隅に付くと角が欠けていた（シフト詳細の表示内容）。枠の内側へ4px寄せる */
+[data-ar-design="remix"] [data-ar="table"]>[data-part="below"]{margin-top:8px;padding:0 4px 4px}
 [data-ar-design="remix"] [data-ar="table"][data-variant="board"]>[data-part="below"]{margin-top:20px}
 
 /* 左に固定した列 */
@@ -264,8 +265,9 @@
 [data-ar-design="remix"] [data-ar="table"] td[data-part="cell"][data-align="end"] :is([data-ar="date-input"],[data-ar="time-input"]){margin-left:auto}
 [data-ar-design="remix"] [data-ar="table"] td[data-part="cell"][data-align="center"] :is([data-ar="date-input"],[data-ar="time-input"]){margin-inline:auto}
 
-/* 表のマスの日付入力は、マスより広いと右へはみ出していた（年・月・日・曜日で約230px）。マスの幅に収め、足りない時は曜日などを次の行へ折り返す */
-[data-ar-design="remix"] td :is([data-ar="date-input"],[data-ar="time-input"]){max-width:100%;flex-wrap:wrap;row-gap:4px}
+/* 表のマスの日付入力は、マスより広いと右へはみ出していた（年・月・日・曜日で約230px）。マスの幅に収め、足りない時は曜日などを次の行へ折り返す。
+   時刻入力（当日・前日の札と時刻の1つの枠）は折り返すと枠が崩れる（勤怠の出勤）ので対象にしない */
+[data-ar-design="remix"] td [data-ar="date-input"]{max-width:100%;flex-wrap:wrap;row-gap:4px}
 
 /* 表のマスの中の入力欄は、ページごとに「小（30px・13px）」と「中（36px・14px）」が混ざっていた。
    表の中ではどのページも小の大きさにそろえる（編集にしても行の高さが変わりにくい）。大きさを指定しない入力（中）も小として描く */
