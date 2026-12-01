@@ -216,7 +216,7 @@
 
 /* board：2行目以降の行（時刻が複数ある人）は低くする。1行 50px のまま行数分だけ高くならないように */
 [data-ar-design="remix"] [data-ar="table"][data-variant="board"] tbody[data-part="body"]>tr[data-part="row"][data-line]:not([data-line="0"][data-line-last]){height:36px}
-[data-ar-design="remix"] [data-ar="table"][data-variant="board"] tbody[data-part="body"]>tr[data-part="row"][data-line][data-state~="editing"]:not([data-line="0"][data-line-last]){height:40px}
+[data-ar-design="remix"] [data-ar="table"][data-variant="board"] tbody[data-part="body"]>tr[data-part="row"][data-line][data-state~="editing"]:not([data-line="0"][data-line-last]){height:36px}
 /* 見出しは文節で折り返す（「会社負／担」のように語の途中で切れないように）。列に入らない長い語だけは途中で折る。 */
 [data-ar-design="remix"] [data-ar="table"] thead th{word-break:auto-phrase;overflow-wrap:anywhere;text-wrap:pretty}
 /* board（シフトの勤務メンバーなど）：PC 幅で表が横にはみ出しても、操作の列（編集・削除・入力中の ✓）は右端に止めて、横へ送らなくても押せるようにする。スマホでは時刻の入力欄を覆うので止めない。 */
@@ -246,3 +246,13 @@
 /* 行で入力する表（input-rows）：入力欄はそのままの大きさで、普段の行を入力欄が収まる高さにしておく（編集にしても行の高さが変わらない）。
    2段の入力（手当の単価と回数、シフトの時間帯など）は段の数だけ伸びるのは仕方ない。 */
 [data-ar-design="remix"] [data-ar="table"][data-input-rows]:not([data-variant="board"]) tbody[data-part="body"]>tr[data-part="row"]{height:calc(var(--ar-size-control-md, 36px) + 10px)}
+/* 編集・追加しても行の高さを変えない：入力（30px）の欄は上下の余白を詰めて、表示中の行（複数行は1行36px、compact は36px）に収める */
+[data-ar-design="remix"] [data-ar="table"] td[data-part="cell"][data-editing]{padding-top:3px;padding-bottom:3px}
+[data-ar-design="remix"] [data-ar="table"] tr[data-part="row"][data-line]>td[data-line-cell][data-editing]{padding-top:3px;padding-bottom:3px}
+/* 複数行の行の2行目以降は、名前の欄が上の行から続くので最初の時間の欄が行の先頭になる。1行目と同じ左右の余白にする（右に寄らない） */
+[data-ar-design="remix"] [data-ar="table"][data-variant="board"] tbody[data-part="body"]>tr[data-part="row"][data-line]:not([data-line="0"])>td[data-part="cell"][data-line-cell]{padding-left:4px;padding-right:4px}
+/* 複数行の行の［キャンセル］［確定］は、1行目の入力と同じ高さに置く（上寄せの余白を入力の欄と同じに） */
+[data-ar-design="remix"] [data-ar="table"] tr[data-part="row"][data-line]>td[data-col="actions"][rowspan]:has(>[data-part="actions"][data-kind="edit"]){padding-top:4px}
+[data-ar-design="remix"] [data-ar="table"][data-variant="board"] tr[data-part="row"][data-line]>td[data-col="actions"][rowspan]:has(>[data-part="actions"][data-kind="edit"]){padding-top:3px}
+/* 1行の行は、［キャンセル］［確定］を入力と同じく上下の真ん中に置く */
+[data-ar-design="remix"] [data-ar="table"] td[data-col="actions"]:not([rowspan]):has(>[data-part="actions"][data-kind="edit"]){vertical-align:middle;padding-top:0}

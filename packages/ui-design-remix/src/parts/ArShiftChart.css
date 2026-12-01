@@ -53,7 +53,10 @@
 [data-ar-design="remix"] [data-ar="shift-chart"]>[data-part="grid"]>[data-part="counts"]>[data-part="count-track"]>[data-part="cell"][data-tone="short"]>b{color:var(--ar-remix-short)}
 [data-ar-design="remix"] [data-ar="shift-chart"]>[data-part="grid"]>[data-part="counts"][data-kind="short"]>*{min-height:38px;background:#FFF8F7}
 [data-ar-design="remix"] [data-ar="shift-chart"]>[data-part="grid"]>[data-part="counts"][data-kind="short"]>[data-part="count-name"]{justify-content:center;color:var(--ar-remix-short)}
-[data-ar-design="remix"] [data-ar="shift-chart"]>[data-part="grid"]>[data-part="counts"][data-kind="short"]>[data-part="count-track"]>[data-part="cell"]{top:5px;bottom:5px;color:var(--ar-remix-short);font-size:calc(11px * var(--ar-font-scale, 1));font-weight:700}
+[data-ar-design="remix"] [data-ar="shift-chart"]>[data-part="grid"]>[data-part="counts"][data-kind="short"]>[data-part="count-track"]>:is([data-part="cell"],[data-part="span"]){top:5px;bottom:5px;color:var(--ar-remix-short);font-size:calc(11px * var(--ar-font-scale, 1));font-weight:700}
+/* 不足の帯（分単位の境目）：薄い赤の地と線。続く帯の境目は細い線で区切る */
+[data-ar-design="remix"] [data-ar="shift-chart"]>[data-part="grid"]>[data-part="counts"][data-kind="short"]>[data-part="count-track"]>[data-part="span"]{border-radius:6px;background:var(--ar-remix-short-subtle);box-shadow:inset 0 0 0 1px var(--ar-remix-short-line)}
+[data-ar-design="remix"] [data-ar="shift-chart"]>[data-part="grid"]>[data-part="counts"][data-kind="short"]>[data-part="count-track"]>[data-part="span"][data-join]{border-top-left-radius:0;border-bottom-left-radius:0}
 [data-ar-design="remix"] [data-ar="shift-chart"]>[data-part="legend"]{gap:8px 14px;color:var(--ar-color-text-secondary);font-size:calc(11.5px * var(--ar-font-scale, 1));line-height:1.5}
 [data-ar-design="remix"] [data-ar="shift-chart"]>[data-part="legend"]>[data-ar]:first-child{margin-right:4px}
 [data-ar-design="remix"] [data-ar="shift-chart"]>[data-part="legend"]>[data-part="legend-item"]{gap:6px}

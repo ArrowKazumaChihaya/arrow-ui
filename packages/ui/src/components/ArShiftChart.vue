@@ -466,19 +466,24 @@ const members = computed(() =>
 );
 const hasNeeds = computed(() => props.needs.length > 0 || (props.shortages?.length ?? 0) > 0);
 const perHour = computed(() => hourly(members.value, props.needs, range.value));
+/** その1時間に少しでも重なる時間帯のうち、いちばん多い人数（分単位の境目を、時間の真ん中だけで判定しない）。 */
+const maxInHour = (list: readonly ArShiftChartNeed[], start: number) =>
+  list.reduce((n, s) => (s.start < start + 60 && start < s.end ? Math.max(n, s.count) : n), 0);
 const hourCells = computed(() =>
   perHour.value.map((h) => {
-    const short = props.shortages ? props.shortages.reduce((n, s) => (s.start <= h.start + 30 && h.start + 30 < s.end ? Math.max(n, s.count) : n), 0) : h.short;
+    const short = maxInHour(shortList.value, h.start);
+    const need = props.needs.length ? maxInHour(props.needs, h.start) : h.need;
     return {
       ...h,
+      need,
       short,
       style: { left: `calc(${P(h.start)}% + 2px)`, width: `calc(${100 / hours.value.length}% - 4px)` },
       plainStyle: place({ start: h.start, end: h.start + 60 }),
-      tip: fill(L.value.hourTip, { h: Math.floor(h.start / 60), n: h.count, need: h.need }) + (short ? fill(L.value.shortTip, { n: short }) : ""),
+      tip: fill(L.value.hourTip, { h: Math.floor(h.start / 60), n: h.count, need }) + (short ? fill(L.value.shortTip, { n: short }) : ""),
     };
   }),
 );
-const shortList = computed<ArShiftChartNeed[]>(() => props.shortages ? [...props.shortages] : shortSpans(members.value, props.needs, range.value, 15));
+const shortList = computed<ArShiftChartNeed[]>(() => props.shortages ? [...props.shortages] : shortSpans(members.value, props.needs, range.value, 5));
 const shortMinutes = computed(() =>
   shortList.value.reduce((n, s) => n + Math.max(0, Math.min(s.end, range.value[1]) - Math.max(s.start, range.value[0])), 0),
 );
@@ -489,6 +494,7 @@ const spanCells = (list: readonly ArShiftChartNeed[]) =>
     style: place(s),
     join: i > 0 && a[i - 1]!.end === s.start,
     text: s.end - s.start >= 60 && s.count ? fill(L.value.people, { n: s.count }) : "",
+    short: s.end - s.start >= 30 && s.count ? String(s.count) : "",
   }));
 const needSpans = computed(() => spanCells(props.needs));
 const shortSpanCells = computed(() => spanCells(shortList.value));
@@ -660,12 +666,11 @@ const keysId = `${uid}-keys`;
             </span>
           </div>
         </div>
+        <!-- 不足は1時間ごとに丸めず、分単位の境目の帯で出す（9:30〜10:15 の不足はその幅で。人数が変わるところで区切る）。 -->
         <div v-if="shortRow && hasShort" data-part="counts" data-kind="short">
           <div data-part="count-name">{{ L.short }}</div>
           <div data-part="count-track">
-            <template v-for="c in hourCells" :key="c.start">
-              <span v-if="c.short" data-part="cell" data-tone="short" :style="c.style" :data-tip="c.tip">{{ L.people.replace("{n}", String(c.short)) }}</span>
-            </template>
+            <span v-for="(c, i) in shortSpanCells" :key="i" data-part="span" data-tone="short" :data-join="c.join || undefined" :style="c.style" :data-tip="`${clock(c.s.start)}〜${clock(c.s.end)} ${L.people.replace('{n}', String(c.s.count))}`" :aria-label="`${clock(c.s.start)}〜${clock(c.s.end)} ${L.people.replace('{n}', String(c.s.count))}`">{{ c.text || c.short }}</span>
           </div>
         </div>
       </template>

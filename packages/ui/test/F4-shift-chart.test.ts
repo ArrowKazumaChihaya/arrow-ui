@@ -121,6 +121,23 @@ describe("ArShiftChart", () => {
     expect(w.find('[data-part="summary"]').attributes("data-tone")).toBe("danger");
     expect(w.find('[data-part="summary-status"]').text()).toBe("募集より少ない時間 3時間");
   });
+  it("不足は1時間に丸めず、分単位の境目の帯で出す（時間の札は重なる不足のいちばん多い人数）", () => {
+    const w = mount(ArShiftChart, {
+      props: {
+        rows: rows(),
+        range: [H(9), H(12)] as [number, number],
+        needs: [{ start: H(9), end: H(12), count: 2 }],
+        shortages: [{ start: H(9, 40), end: H(10, 20), count: 2 }, { start: H(10, 20), end: H(11), count: 1 }],
+      },
+    });
+    const spans = w.findAll('[data-kind="short"] [data-part="span"]');
+    expect(spans).toHaveLength(2);
+    expect(spans[0]!.attributes("data-tip")).toBe("09:40〜10:20 2人");
+    expect(spans[1]!.attributes("data-join")).toBeDefined();
+    const cells = w.findAll('[data-kind="count"] [data-part="cell"]');
+    // 9時台は 9:40 からの不足があるので不足（真ん中の 9:30 だけを見ない）。11時台は不足なし。
+    expect(cells.map((c) => c.attributes("data-tone"))).toEqual(["short", "short", "ok"]);
+  });
   it("シフトに合わせる・表示の範囲・間隔を返す", async () => {
     const w = mount(ArShiftChart, { props: { rows: rows() } });
     const fit = w.findAll("button").find((b) => b.text() === "シフトに合わせる")!;
