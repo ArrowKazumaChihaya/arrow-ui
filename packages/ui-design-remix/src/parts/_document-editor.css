@@ -10,7 +10,7 @@
 [data-ar-design="remix"] .doc_editor_tools{flex:1;min-width:0}
 [data-ar-design="remix"] .doc_editor_count{flex:none;align-self:center;padding:0 4px;font-size:calc(12px * var(--ar-font-scale, 1));line-height:18px;color:var(--ar-color-text-muted);font-variant-numeric:tabular-nums;white-space:nowrap}
 /* Froala の道具の段（段の中に置く）：枠・地・角丸・浮きを消し、道具を横に並べる。「…」で開く続きの道具は次の行に出す */
-[data-ar-design="remix"] .doc_editor_tools .fr-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:2px 0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;color:var(--ar-color-text-muted);font-family:var(--ar-font-family)}
+[data-ar-design="remix"] .doc_editor_tools .fr-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;color:var(--ar-color-text-muted);font-family:var(--ar-font-family)}
 [data-ar-design="remix"] .doc_editor_tools .fr-toolbar::after{content:none}
 [data-ar-design="remix"] .doc_editor_tools .fr-toolbar .fr-newline{display:none}
 [data-ar-design="remix"] .doc_editor_tools .fr-toolbar>.fr-btn-grp{display:flex;align-items:center;gap:2px;float:none;margin:0;padding:0 6px;border-left:1px solid var(--ar-color-border)}
@@ -34,7 +34,9 @@
 [data-ar-design="remix"] .doc_editor_tools .fr-toolbar .fr-command.fr-btn.fr-dropdown::after{top:50%;right:6px;margin-top:-2px;border-top-color:currentColor}
 [data-ar-design="remix"] .doc_editor_tools .fr-toolbar .fr-command.fr-btn.fr-dropdown.fr-active::after{border-top:0;border-bottom:4px solid currentColor}
 /* 道具の浮かぶメニュー（文字の大きさ・揃え・段落など）：ほかのプルダウンと同じ白い板・角丸10・浅い影 */
-[data-ar-design="remix"] .doc_editor_tools .fr-command.fr-btn+.fr-dropdown-menu{border-radius:10px;box-shadow:0 8px 24px rgba(31,41,51,.16),0 0 0 1px var(--ar-color-border)}
+[data-ar-design="remix"] .doc_editor_tools .fr-command.fr-btn+.fr-dropdown-menu{border-radius:10px}
+/* 影と線は開いているときだけ（閉じたメニューは高さ0で残るので、線を付けると道具に横線が引かれて見える） */
+[data-ar-design="remix"] .doc_editor_tools .fr-command.fr-btn.fr-active+.fr-dropdown-menu{box-shadow:0 8px 24px rgba(31,41,51,.16),0 0 0 1px var(--ar-color-border)}
 [data-ar-design="remix"] .doc_editor_tools .fr-command.fr-btn+.fr-dropdown-menu .fr-dropdown-wrapper .fr-dropdown-content ul.fr-dropdown-list{padding:6px}
 [data-ar-design="remix"] .doc_editor_tools .fr-command.fr-btn+.fr-dropdown-menu .fr-dropdown-wrapper .fr-dropdown-content ul.fr-dropdown-list li{font-size:calc(13px * var(--ar-font-scale, 1))}
 [data-ar-design="remix"] .doc_editor_tools .fr-command.fr-btn+.fr-dropdown-menu .fr-dropdown-wrapper .fr-dropdown-content ul.fr-dropdown-list li a{align-items:center;gap:6px;padding:0 10px;border-radius:6px;line-height:32px;color:var(--ar-color-text)}
