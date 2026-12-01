@@ -259,3 +259,10 @@
 /* 画面側で欄の中に入力を置いて編集する表（シフト詳細の勤務メンバーなど data-editing の付かない欄）も、入力の入った欄は同じく上下を詰めて行の高さを変えない */
 [data-ar-design="remix"] [data-ar="table"] tbody td[data-part="cell"]:has(:is(input:not([type="checkbox"]):not([type="radio"]),select,textarea)){padding-top:3px;padding-bottom:3px}
 [data-ar-design="remix"] [data-ar="table"] tr[data-part="row"][data-line]>td[data-part="cell"][data-line-cell]:has(:is(input:not([type="checkbox"]):not([type="radio"]),select,textarea)){padding-top:3px;padding-bottom:3px}
+/* 右寄せ（金額・日付など）の列の入力は、表示と同じく右に寄せる（入力にすると左に寄って見えた）。中央寄せの列は中央に置く */
+[data-ar-design="remix"] [data-ar="table"] td[data-part="cell"][data-align="end"] [data-ar="text-input"] input{text-align:right}
+[data-ar-design="remix"] [data-ar="table"] td[data-part="cell"][data-align="end"] :is([data-ar="date-input"],[data-ar="time-input"]){margin-left:auto}
+[data-ar-design="remix"] [data-ar="table"] td[data-part="cell"][data-align="center"] :is([data-ar="date-input"],[data-ar="time-input"]){margin-inline:auto}
+
+/* 表のマスの日付入力は、マスより広いと右へはみ出していた（年・月・日・曜日で約230px）。マスの幅に収め、足りない時は曜日などを次の行へ折り返す */
+[data-ar-design="remix"] td :is([data-ar="date-input"],[data-ar="time-input"]){max-width:100%;flex-wrap:wrap;row-gap:4px}

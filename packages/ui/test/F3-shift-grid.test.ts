@@ -51,13 +51,13 @@ describe("ArShiftGrid", () => {
     expect(cell(w, 0, 2).findAll('[data-part="line"]').map((x) => x.text())).toEqual(["9:00–12:00", "17:00–21:00"]);
     expect(cell(w, 1, 0).get('[data-part="shift"]').attributes("data-leave")).toBe("");
     const av = cell(w, 1, 2).get('[data-part="avail"]');
-    expect(av.text()).toBe("希望 10:00–15:00");
+    expect(av.text()).toBe("提出 10:00–15:00");
     await av.trigger("click");
     expect(w.emitted("avail")![0]![0]).toMatchObject({ member: 2, date: "2026-10-20", row: 1, col: 2 });
     // 狭い列でも文字は消さず、開始・終了を2行に分ける。
     await w.setProps({ columnWidth: 32 });
-    expect(cell(w, 0, 2).findAll('[data-part="shift"]>[data-part="line"]').map((x) => x.text())).toEqual(["9:00", "12:00", "17:00", "21:00"]);
-    expect(cell(w, 1, 2).get('[data-part="avail"]').text()).toBe("希");
+    expect(cell(w, 0, 2).findAll('[data-kind="shift"]~[data-part="line"]').map((x) => x.text())).toEqual(["9:00", "12:00", "17:00", "21:00"]);
+    expect(cell(w, 1, 2).get('[data-part="avail"]').text()).toBe("提");
   });
 
   it("キーボード：矢印で選び、Shift で広げ、コピー・貼り付け・削除・元に戻す・やり直す", async () => {
@@ -228,7 +228,7 @@ describe("ArShiftGrid", () => {
     expect(leaveRow.get('[data-part="detail-tag"]').text()).toBe("有");
     expect(leaveRow.get('[data-part="detail-tag"]').attributes("title")).toBe("有給");
     expect(leaveRow.text()).toBe("有13:00–18:00");
-    expect(cell(w, 0, 0).findAll('[data-part="shift"]>[data-part="line"]').map((x) => x.text())).toEqual(["9:00–18:00"]);
+    expect(cell(w, 0, 0).findAll('[data-kind="shift"]~[data-part="line"]').map((x) => x.text())).toEqual(["9:00–18:00"]);
     await w.setProps({ show: { leave: false } });
     expect(cell(w, 0, 0).find('[data-part="leave-mark"]').exists()).toBe(false);
     await w.setProps({ show: { leave: true }, mode: "chart" });
@@ -239,22 +239,26 @@ describe("ArShiftGrid", () => {
     const withPunch = { ...cells, "1": { ...cells["1"], "2026-10-18": { ...cells["1"]!["2026-10-18"], punches: [{ start: 542, end: 1085 }] } } };
     const w = mount(ArShiftGrid, { props: { ...base, cells: withPunch, columnWidth: 120 } });
     // 時刻の前は1文字の札（休・勤）。札の title に名前（休憩・勤怠）。
-    expect(cell(w, 0, 0).findAll('[data-part="detail"]').map((x) => x.text())).toEqual(["休12:00–13:00", "勤9:02–18:05"]);
-    expect(cell(w, 0, 0).findAll('[data-part="detail-tag"]').map((x) => x.attributes("title"))).toEqual(["休憩", "勤怠"]);
+    expect(cell(w, 0, 0).findAll('[data-part="detail"]').map((x) => x.text())).toEqual(["シ9:00–18:00", "休12:00–13:00", "勤9:02–18:05"]);
+    expect(cell(w, 0, 0).findAll('[data-part="detail-tag"]').map((x) => x.attributes("title"))).toEqual(["シフト", "休憩", "勤怠"]);
+    // 札の色は tagTones で種類ごとに（省くと色なし）。
+    expect(cell(w, 0, 0).findAll('[data-part="detail-tag"]').map((x) => x.attributes("data-tone"))).toEqual([undefined, undefined, undefined]);
+    await w.setProps({ tagTones: { shift: "plan", break: "plan", punch: "actual" } });
+    expect(cell(w, 0, 0).findAll('[data-part="detail-tag"]').map((x) => x.attributes("data-tone"))).toEqual(["plan", "plan", "actual"]);
     expect(w.get('[data-ar="shift-grid"]').attributes("data-fixed")).toBe("");
     await w.setProps({ show: { punches: false } });
-    expect(cell(w, 0, 0).findAll('[data-part="detail"]').map((x) => x.text())).toEqual(["休12:00–13:00"]);
+    expect(cell(w, 0, 0).findAll('[data-part="detail"]').map((x) => x.text())).toEqual(["シ9:00–18:00", "休12:00–13:00"]);
     await w.setProps({ show: { breaks: false, punches: false, times: false } });
     expect(cell(w, 0, 0).findAll('[data-part="detail"]')).toHaveLength(0);
-    expect(cell(w, 0, 0).findAll('[data-part="shift"]>[data-part="line"]')).toHaveLength(0);
+    expect(cell(w, 0, 0).findAll('[data-kind="shift"]~[data-part="line"]')).toHaveLength(0);
     const auto = mount(ArShiftGrid, { props: { ...base, cells: withPunch } });
     expect(auto.get('[data-ar="shift-grid"]').attributes("data-fixed")).toBeUndefined();
   });
 
-  it("シフトがある日も、提出があれば右上に印を出し、狭い列では休憩・勤怠を縦に並べる", async () => {
+  it("シフトがある日の提出はマスに印を出さず（吹き出しだけ）、狭い列では休憩・勤怠を縦に並べる", async () => {
     const both = { ...cells, "1": { ...cells["1"], "2026-10-18": { ...cells["1"]!["2026-10-18"], avail: { times: [{ start: 540, end: 1080 }] } } } };
     const w = mount(ArShiftGrid, { props: { ...base, cells: both, columnWidth: 120 } });
-    expect(cell(w, 0, 0).find('[data-part="avail-mark"]').exists()).toBe(true);
+    expect(cell(w, 0, 0).find('[data-part="avail-mark"]').exists()).toBe(false);
     expect(cell(w, 0, 0).find('[data-part="avail"]').exists()).toBe(false);
     await w.setProps({ show: { avail: false } });
     expect(cell(w, 0, 0).find('[data-part="avail-mark"]').exists()).toBe(false);
@@ -266,20 +270,20 @@ describe("ArShiftGrid", () => {
     const font = (w: ReturnType<typeof mount>) => (w.get('[data-part="grid"]').element as HTMLElement).style.getPropertyValue("--sg-fs");
     const week = mount(ArShiftGrid, { props: { ...base, columnWidth: 120 } });
     expect(week.get('[data-ar="shift-grid"]').attributes("data-narrow")).toBeUndefined();
-    expect(cell(week, 0, 0).findAll('[data-part="shift"]>[data-part="line"]').map((x) => x.text())).toEqual(["9:00–18:00"]);
+    expect(cell(week, 0, 0).findAll('[data-kind="shift"]~[data-part="line"]').map((x) => x.text())).toEqual(["9:00–18:00"]);
     expect(font(week)).toBe("13px");
     // 64px は1行に入らないので2行。2行なら大きめの文字にできる（前は 9px で、休憩の行が切れていた）。
     await week.setProps({ columnWidth: 64 });
     expect(week.get('[data-ar="shift-grid"]').attributes("data-narrow")).toBe("");
-    expect(cell(week, 0, 0).findAll('[data-part="shift"]>[data-part="line"]').map((x) => x.text())).toEqual(["9:00", "18:00"]);
+    expect(cell(week, 0, 0).findAll('[data-kind="shift"]~[data-part="line"]').map((x) => x.text())).toEqual(["9:00", "18:00"]);
     expect(font(week)).toBe("13px");
     // 週・半月は狭くても文字を消さない。
     await week.setProps({ columnWidth: 36 });
-    expect(cell(week, 0, 0).findAll('[data-part="shift"]>[data-part="line"]')).toHaveLength(2);
+    expect(cell(week, 0, 0).findAll('[data-kind="shift"]~[data-part="line"]')).toHaveLength(2);
     const month = Array.from({ length: 30 }, (_, i): ArShiftGridDay => ({ date: `2026-11-${String(i + 1).padStart(2, "0")}` }));
     const monthCells = { "1": { "2026-11-01": cells["1"]!["2026-10-18"]!, "2026-11-02": cells["1"]!["2026-10-20"]! } };
     const m = mount(ArShiftGrid, { props: { ...base, days: month, cells: monthCells, today: "2026-11-20", columnWidth: 48 } });
-    expect(cell(m, 0, 0).findAll('[data-part="shift"]>[data-part="line"]')).toHaveLength(2);
+    expect(cell(m, 0, 0).findAll('[data-kind="shift"]~[data-part="line"]')).toHaveLength(2);
     await m.setProps({ columnWidth: 36 });
     for (const c of [0, 1]) {
       expect(cell(m, 0, c).find('[data-part="shift"]').exists()).toBe(true);

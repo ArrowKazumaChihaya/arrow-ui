@@ -220,7 +220,15 @@ export interface ArShiftGridProps {
   label?: string;
   /** 画面の文字。 */
   labels?: Partial<ArShiftGridLabels>;
+  /**
+   * マスの中の札（シ・休・勤など）の色。種類ごとに "plan"（シフトの側・青）か "actual"（勤怠の側・緑）。
+   * 省いた種類は色のない札。シフト休憩を分けて持つ設定で、シフトの札と勤怠の札を色で分けるのに使う。
+   */
+  tagTones?: Partial<Record<ArShiftGridTagKind, "plan" | "actual">>;
 }
+
+/** マスの中で時刻の前に置く札の種類。 */
+export type ArShiftGridTagKind = "shift" | "break" | "planBreak" | "punch" | "leave" | "avail";
 
 export interface ArShiftGridLabels {
   name: string;
@@ -249,7 +257,8 @@ export interface ArShiftGridLabels {
   break: string;
   punch: string;
   planBreak: string;
-  /** マスの中の時刻の前の1文字の札（休憩・シフト休憩・勤怠・有給・提出）。 */
+  /** マスの中の時刻の前の1文字の札（シフト・休憩・シフト休憩・勤怠・有給・提出）。 */
+  shiftTag: string;
   breakTag: string;
   planBreakTag: string;
   punchTag: string;

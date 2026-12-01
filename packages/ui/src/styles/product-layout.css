@@ -14180,13 +14180,14 @@ table
   height: 22px;
   line-height: 16px;
 }
+/* カスタム情報：列の幅の合計を設定の枠（約1070px）に収める（横に動かさないと右の列が見えなかった） */
 table
   th.name[data-v-ui570e39e3e85e],
 table
   td.name[data-v-ui570e39e3e85e] {
-  width: 200px;
-  min-width: 200px;
-  max-width: 200px;
+  width: 170px;
+  min-width: 170px;
+  max-width: 170px;
 }
 table
   th.code[data-v-ui570e39e3e85e],
@@ -14200,33 +14201,33 @@ table
   th.type[data-v-ui570e39e3e85e],
 table
   td.type[data-v-ui570e39e3e85e] {
-  width: 200px;
-  min-width: 200px;
-  max-width: 200px;
+  width: 190px;
+  min-width: 190px;
+  max-width: 190px;
 }
 table
   th.is_join[data-v-ui570e39e3e85e],
 table
   td.is_join[data-v-ui570e39e3e85e] {
-  width: 200px;
-  min-width: 200px;
-  max-width: 200px;
+  width: 140px;
+  min-width: 140px;
+  max-width: 140px;
 }
 table
   th.is_employee[data-v-ui570e39e3e85e],
 table
   td.is_employee[data-v-ui570e39e3e85e] {
-  width: 150px;
-  min-width: 150px;
-  max-width: 150px;
+  width: 130px;
+  min-width: 130px;
+  max-width: 130px;
 }
 table
   th.is_branch[data-v-ui570e39e3e85e],
 table
   td.is_branch[data-v-ui570e39e3e85e] {
-  width: 150px;
-  min-width: 150px;
-  max-width: 150px;
+  width: 130px;
+  min-width: 130px;
+  max-width: 130px;
 }
 table
   th.is_need[data-v-ui570e39e3e85e],

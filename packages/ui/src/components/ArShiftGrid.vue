@@ -69,6 +69,7 @@ const props = withDefaults(defineProps<ArShiftGridProps>(), {
   platform: undefined,
   label: "シフトのテーブル",
   labels: () => ({}),
+  tagTones: () => ({}),
 });
 
 const emit = defineEmits<{
@@ -111,18 +112,19 @@ const L = computed<ArShiftGridLabels>(() => ({
   leave: "有給",
   leaveAll: "有給全日",
   avail: "提出",
-  availShort: "希",
-  availWide: "希望 {t}",
+  availShort: "提",
+  availWide: "提出 {t}",
   availHint: "押すとシフトにできます",
   shift: "シフト",
   break: "休憩",
   punch: "勤怠",
   planBreak: "シフト休憩",
+  shiftTag: "シ",
   breakTag: "休",
   planBreakTag: "予",
   punchTag: "勤",
   leaveTag: "有",
-  availTag: "希",
+  availTag: "提",
   noShift: "シフトなし",
   noPattern: "パターンなし",
   weekdays: ["日", "月", "火", "水", "木", "金", "土"],
@@ -363,7 +365,7 @@ const cellViews = computed<CellView[][]>(() => {
       const times = [...(c?.times ?? [])];
       const breaks = [...(c?.breaks ?? [])];
       const avail = show.value.avail && !shift && !leave && c?.avail?.times.length ? c.avail : undefined;
-      // シフトがある日も、提出（勤務可能）があれば、マスの右上に小さな印を出す（時間は吹き出し）。
+      // シフトがある日の提出（勤務可能）は、マスに印を出さず吹き出しだけに出す（表示内容で選べばマスの中の「提」の行）。
       const availMark = show.value.avail && shift && c?.avail?.times.length ? c.avail : undefined;
       const leaveTime = typeof c?.leave === "object" ? c.leave.time : undefined;
       const leaveLabel = (typeof c?.leave === "object" && c.leave.label) || L.value.leave;
@@ -406,11 +408,12 @@ const cellViews = computed<CellView[][]>(() => {
         // 狭い列は「開始」「終了」を2行に分けて、文字の大きさ（--sg-fs）を列の幅に合わせる（cellText）。
         const narrow = cellText.value.narrow;
         const spans = (list: readonly ArShiftGridTime[]) => (narrow ? list.flatMap((t) => [clockShort(t.start), clockShort(t.end)]) : list.map(spanShort));
-        if (show.value.times) lines = spans(times);
+        // シフトの時刻も、休憩・勤怠と同じ形の1行（シの札と時刻）にして、文字の大きさをそろえる。
+        if (show.value.times && times.length) detail.push({ label: L.value.shift, tag: L.value.shiftTag, kind: "shift", values: spans(times) });
         // シフト・休憩・シフト休憩・勤怠（打刻）は、表示内容でそれぞれ出す・出さないを選ぶ。
         const planBreaks = [...(c?.planBreaks ?? [])];
         const punches = [...(c?.punches ?? [])];
-        // 時刻の前に1文字の札（休・予・勤）を置いて、どの時刻か分かるようにする（狭い列でも札は消さない）。
+        // 時刻の前に1文字の札（シ・休・予・勤）を置いて、どの時刻か分かるようにする（狭い列でも札は消さない）。
         if (show.value.breaks && breaks.length) detail.push({ label: L.value.break, tag: L.value.breakTag, kind: "break", values: spans(breaks) });
         if (show.value.planBreaks && planBreaks.length) detail.push({ label: L.value.planBreak, tag: L.value.planBreakTag, kind: "planBreak", values: spans(planBreaks) });
         if (show.value.punches && punches.length) detail.push({ label: L.value.punch, tag: L.value.punchTag, kind: "punch", values: spans(punches) });
@@ -452,7 +455,7 @@ const cellViews = computed<CellView[][]>(() => {
         // 有給はマスの中の行（有の札）で出すので、時刻の下の札は使わない（leaveMark は旧来の利用のために空で残す）。
         leaveMark: "",
         leaveTime: leaveWithShift ? leaveTime : undefined,
-        availMark: !!availMark && !show.value.availTimes,
+        availMark: false,
         style,
       };
     }),
@@ -1142,7 +1145,7 @@ const dayOf = (dv: DayView) => dv.d;
                       <span v-for="(l, i) in cv(mv.r, c).lines" :key="i" data-part="line">{{ l }}</span>
                       <span v-if="cv(mv.r, c).leaveMark" data-part="leave-mark">{{ cv(mv.r, c).leaveMark }}</span>
                       <span v-for="(d, i) in cv(mv.r, c).detail" :key="'d' + i" data-part="detail">
-                        <b v-if="d.tag" data-part="detail-tag" :data-kind="d.kind" :title="d.label">{{ d.tag }}</b><b v-else data-part="detail-label">{{ d.label }}</b><span v-for="(v, j) in d.values" :key="j" data-part="line">{{ v }}</span>
+                        <b v-if="d.tag" data-part="detail-tag" :data-kind="d.kind" :data-tone="d.kind ? tagTones[d.kind] : undefined" :title="d.label">{{ d.tag }}</b><b v-else data-part="detail-label">{{ d.label }}</b><span v-for="(v, j) in d.values" :key="j" data-part="line">{{ v }}</span>
                       </span>
                     </span>
                     <button

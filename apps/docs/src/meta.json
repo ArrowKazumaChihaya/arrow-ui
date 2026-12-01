@@ -529,7 +529,7 @@
  },
  {
   "name": "ArButton",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "ボタン。種類（tone）・大きさ・形・アイコン・読み込み中・押せない・幅いっぱい。\nhref を渡すとリンク（a 要素）として出す。\n後ろのアイコン（iconEnd：開く∨など）はいつも線で描く（今の ARROW のボタンには後ろのアイコンが無く、開く印は antd の∨のため）。",
   "props": [
    {
@@ -561,13 +561,13 @@
    },
    {
     "name": "icon",
-    "type": "'cal' | 'brief' | 'calc' | 'files' | 'mega' | 'bld' | 'users' | 'gear' | 'todo' | 'bell' | 'cd' | 'cl' | 'cr' | 'plus' | 'x' | 'pen' | 'trash' | 'more' | 'lock' | 'clock' | 'layers' | 'upload' | 'sheet' | 'print' | 'chart' | 'gantt' | 'check' | 'pin' | 'yen' | 'minus' | 'info' | 'alert' | 'moon' | 'play' | 'store' | 'grid' | 'eye' | 'note' | 'repeat' | 'menu' | 'user' | 'coffee' | 'grip' | 'undo' | 'redo' | 'layout' | 'panel' | 'search' | 'out' | 'eyeoff' | 'hand' | 'filter' | 'swap' | 'inbox' | 'help' | 'sort' | 'phone' | 'mail' | 'bug' | 'speaker' | 'hand2' | 'dl' | 'send' | 'xls' | 'star' | 'copy' | 'image' | 'folder' | 'file' | 'home' | 'up' | 'down' | 'zoom' | 'reload' | 'qmark' | 'smile' | 'drag' | 'camera' | 'unlock' | 'pointer' | 'movie' | 'money' | 'checkcircle' | 'exclaim' | 'list' | 'schedule' | 'shift' | 'comment' | 'notice' | 'cut' | 'paste' | 'save' | 'return' | 'zoomout' | 'zoomreset' | 'silhouette' | 'twoperson' | 'manager' | 'card' | 'nocard' | 'keyboard' | 'punchin' | 'punchout' | 'bank' | 'hierarchy' | 'status' | 'chevrons' | 'apply' | 'umbrella' | 'contract' | 'switch-user' | 'globe' | 'walk' | 'payment' | 'gift' | 'briefcase' | 'calcheck' | 'logout' | 'apps'",
+    "type": "ArIconName",
     "required": false,
     "description": "文字の前のアイコン。"
    },
    {
     "name": "iconEnd",
-    "type": "'cal' | 'brief' | 'calc' | 'files' | 'mega' | 'bld' | 'users' | 'gear' | 'todo' | 'bell' | 'cd' | 'cl' | 'cr' | 'plus' | 'x' | 'pen' | 'trash' | 'more' | 'lock' | 'clock' | 'layers' | 'upload' | 'sheet' | 'print' | 'chart' | 'gantt' | 'check' | 'pin' | 'yen' | 'minus' | 'info' | 'alert' | 'moon' | 'play' | 'store' | 'grid' | 'eye' | 'note' | 'repeat' | 'menu' | 'user' | 'coffee' | 'grip' | 'undo' | 'redo' | 'layout' | 'panel' | 'search' | 'out' | 'eyeoff' | 'hand' | 'filter' | 'swap' | 'inbox' | 'help' | 'sort' | 'phone' | 'mail' | 'bug' | 'speaker' | 'hand2' | 'dl' | 'send' | 'xls' | 'star' | 'copy' | 'image' | 'folder' | 'file' | 'home' | 'up' | 'down' | 'zoom' | 'reload' | 'qmark' | 'smile' | 'drag' | 'camera' | 'unlock' | 'pointer' | 'movie' | 'money' | 'checkcircle' | 'exclaim' | 'list' | 'schedule' | 'shift' | 'comment' | 'notice' | 'cut' | 'paste' | 'save' | 'return' | 'zoomout' | 'zoomreset' | 'silhouette' | 'twoperson' | 'manager' | 'card' | 'nocard' | 'keyboard' | 'punchin' | 'punchout' | 'bank' | 'hierarchy' | 'status' | 'chevrons' | 'apply' | 'umbrella' | 'contract' | 'switch-user' | 'globe' | 'walk' | 'payment' | 'gift' | 'briefcase' | 'calcheck' | 'logout' | 'apps'",
+    "type": "ArIconName",
     "required": false,
     "description": "文字の後ろのアイコン（メニューを開くボタンの cd など）。"
    },
@@ -658,7 +658,7 @@
   "props": [
    {
     "name": "icon",
-    "type": "'cal' | 'brief' | 'calc' | 'files' | 'mega' | 'bld' | 'users' | 'gear' | 'todo' | 'bell' | 'cd' | 'cl' | 'cr' | 'plus' | 'x' | 'pen' | 'trash' | 'more' | 'lock' | 'clock' | 'layers' | 'upload' | 'sheet' | 'print' | 'chart' | 'gantt' | 'check' | 'pin' | 'yen' | 'minus' | 'info' | 'alert' | 'moon' | 'play' | 'store' | 'grid' | 'eye' | 'note' | 'repeat' | 'menu' | 'user' | 'coffee' | 'grip' | 'undo' | 'redo' | 'layout' | 'panel' | 'search' | 'out' | 'eyeoff' | 'hand' | 'filter' | 'swap' | 'inbox' | 'help' | 'sort' | 'phone' | 'mail' | 'bug' | 'speaker' | 'hand2' | 'dl' | 'send' | 'xls' | 'star' | 'copy' | 'image' | 'folder' | 'file' | 'home' | 'up' | 'down' | 'zoom' | 'reload' | 'qmark' | 'smile' | 'drag' | 'camera' | 'unlock' | 'pointer' | 'movie' | 'money' | 'checkcircle' | 'exclaim' | 'list' | 'schedule' | 'shift' | 'comment' | 'notice' | 'cut' | 'paste' | 'save' | 'return' | 'zoomout' | 'zoomreset' | 'silhouette' | 'twoperson' | 'manager' | 'card' | 'nocard' | 'keyboard' | 'punchin' | 'punchout' | 'bank' | 'hierarchy' | 'status' | 'chevrons' | 'apply' | 'umbrella' | 'contract' | 'switch-user' | 'globe' | 'walk' | 'payment' | 'gift' | 'briefcase' | 'calcheck' | 'logout' | 'apps'",
+    "type": "ArIconName",
     "required": false,
     "description": "アイコン（backTop のときは up を使う）。"
    },
@@ -738,12 +738,12 @@
  },
  {
   "name": "ArIcon",
-  "version": "1.0.0",
-  "description": "ARROW のアイコン。ふだんはライブラリの線のアイコン。\nデザインがその名前の絵（ArDesign.icons）を持っていれば、その絵を描く（例：classic は今の ARROW の塗りの絵）。\n部品の中の印（開閉の∨・閉じる×・チェックの✓・ページ送りの‹› など）は line を付けて、いつも線で描く\n（classic でも今の ARROW はそこに antd の印を使っていて、ARROW の塗りの絵ではないため）。\nlabel を渡すと読み上げられる画像、渡さなければ飾り（aria-hidden）。",
+  "version": "1.1.0",
+  "description": "ARROW のアイコン。ふだんはライブラリの線のアイコン。\n「組の名前:アイコンの名前」（例 lucide:arrow-up）は、アプリが registerIconSet で足した組の線の絵を描く。\nデザインがその名前の絵（ArDesign.icons）を持っていれば、その絵を描く（例：classic は今の ARROW の塗りの絵）。\n部品の中の印（開閉の∨・閉じる×・チェックの✓・ページ送りの‹› など）は line を付けて、いつも線で描く\n（classic でも今の ARROW はそこに antd の印を使っていて、ARROW の塗りの絵ではないため）。\nlabel を渡すと読み上げられる画像、渡さなければ飾り（aria-hidden）。",
   "props": [
    {
     "name": "name",
-    "type": "'cal' | 'brief' | 'calc' | 'files' | 'mega' | 'bld' | 'users' | 'gear' | 'todo' | 'bell' | 'cd' | 'cl' | 'cr' | 'plus' | 'x' | 'pen' | 'trash' | 'more' | 'lock' | 'clock' | 'layers' | 'upload' | 'sheet' | 'print' | 'chart' | 'gantt' | 'check' | 'pin' | 'yen' | 'minus' | 'info' | 'alert' | 'moon' | 'play' | 'store' | 'grid' | 'eye' | 'note' | 'repeat' | 'menu' | 'user' | 'coffee' | 'grip' | 'undo' | 'redo' | 'layout' | 'panel' | 'search' | 'out' | 'eyeoff' | 'hand' | 'filter' | 'swap' | 'inbox' | 'help' | 'sort' | 'phone' | 'mail' | 'bug' | 'speaker' | 'hand2' | 'dl' | 'send' | 'xls' | 'star' | 'copy' | 'image' | 'folder' | 'file' | 'home' | 'up' | 'down' | 'zoom' | 'reload' | 'qmark' | 'smile' | 'drag' | 'camera' | 'unlock' | 'pointer' | 'movie' | 'money' | 'checkcircle' | 'exclaim' | 'list' | 'schedule' | 'shift' | 'comment' | 'notice' | 'cut' | 'paste' | 'save' | 'return' | 'zoomout' | 'zoomreset' | 'silhouette' | 'twoperson' | 'manager' | 'card' | 'nocard' | 'keyboard' | 'punchin' | 'punchout' | 'bank' | 'hierarchy' | 'status' | 'chevrons' | 'apply' | 'umbrella' | 'contract' | 'switch-user' | 'globe' | 'walk' | 'payment' | 'gift' | 'briefcase' | 'calcheck' | 'logout' | 'apps'",
+    "type": "ArIconName",
     "required": true,
     "description": ""
    },
@@ -805,7 +805,7 @@
    },
    {
     "name": "icon",
-    "type": "'cal' | 'brief' | 'calc' | 'files' | 'mega' | 'bld' | 'users' | 'gear' | 'todo' | 'bell' | 'cd' | 'cl' | 'cr' | 'plus' | 'x' | 'pen' | 'trash' | 'more' | 'lock' | 'clock' | 'layers' | 'upload' | 'sheet' | 'print' | 'chart' | 'gantt' | 'check' | 'pin' | 'yen' | 'minus' | 'info' | 'alert' | 'moon' | 'play' | 'store' | 'grid' | 'eye' | 'note' | 'repeat' | 'menu' | 'user' | 'coffee' | 'grip' | 'undo' | 'redo' | 'layout' | 'panel' | 'search' | 'out' | 'eyeoff' | 'hand' | 'filter' | 'swap' | 'inbox' | 'help' | 'sort' | 'phone' | 'mail' | 'bug' | 'speaker' | 'hand2' | 'dl' | 'send' | 'xls' | 'star' | 'copy' | 'image' | 'folder' | 'file' | 'home' | 'up' | 'down' | 'zoom' | 'reload' | 'qmark' | 'smile' | 'drag' | 'camera' | 'unlock' | 'pointer' | 'movie' | 'money' | 'checkcircle' | 'exclaim' | 'list' | 'schedule' | 'shift' | 'comment' | 'notice' | 'cut' | 'paste' | 'save' | 'return' | 'zoomout' | 'zoomreset' | 'silhouette' | 'twoperson' | 'manager' | 'card' | 'nocard' | 'keyboard' | 'punchin' | 'punchout' | 'bank' | 'hierarchy' | 'status' | 'chevrons' | 'apply' | 'umbrella' | 'contract' | 'switch-user' | 'globe' | 'walk' | 'payment' | 'gift' | 'briefcase' | 'calcheck' | 'logout' | 'apps'",
+    "type": "ArIconName",
     "required": false,
     "description": "文字の前のアイコン。"
    },
@@ -1271,7 +1271,7 @@
    },
    {
     "name": "icon",
-    "type": "'cal' | 'brief' | 'calc' | 'files' | 'mega' | 'bld' | 'users' | 'gear' | 'todo' | 'bell' | 'cd' | 'cl' | 'cr' | 'plus' | 'x' | 'pen' | 'trash' | 'more' | 'lock' | 'clock' | 'layers' | 'upload' | 'sheet' | 'print' | 'chart' | 'gantt' | 'check' | 'pin' | 'yen' | 'minus' | 'info' | 'alert' | 'moon' | 'play' | 'store' | 'grid' | 'eye' | 'note' | 'repeat' | 'menu' | 'user' | 'coffee' | 'grip' | 'undo' | 'redo' | 'layout' | 'panel' | 'search' | 'out' | 'eyeoff' | 'hand' | 'filter' | 'swap' | 'inbox' | 'help' | 'sort' | 'phone' | 'mail' | 'bug' | 'speaker' | 'hand2' | 'dl' | 'send' | 'xls' | 'star' | 'copy' | 'image' | 'folder' | 'file' | 'home' | 'up' | 'down' | 'zoom' | 'reload' | 'qmark' | 'smile' | 'drag' | 'camera' | 'unlock' | 'pointer' | 'movie' | 'money' | 'checkcircle' | 'exclaim' | 'list' | 'schedule' | 'shift' | 'comment' | 'notice' | 'cut' | 'paste' | 'save' | 'return' | 'zoomout' | 'zoomreset' | 'silhouette' | 'twoperson' | 'manager' | 'card' | 'nocard' | 'keyboard' | 'punchin' | 'punchout' | 'bank' | 'hierarchy' | 'status' | 'chevrons' | 'apply' | 'umbrella' | 'contract' | 'switch-user' | 'globe' | 'walk' | 'payment' | 'gift' | 'briefcase' | 'calcheck' | 'logout' | 'apps'",
+    "type": "ArIconName",
     "required": false,
     "description": "押すボタンの頭のアイコン。"
    },
@@ -1570,7 +1570,7 @@
    },
    {
     "name": "icon",
-    "type": "'cal' | 'brief' | 'calc' | 'files' | 'mega' | 'bld' | 'users' | 'gear' | 'todo' | 'bell' | 'cd' | 'cl' | 'cr' | 'plus' | 'x' | 'pen' | 'trash' | 'more' | 'lock' | 'clock' | 'layers' | 'upload' | 'sheet' | 'print' | 'chart' | 'gantt' | 'check' | 'pin' | 'yen' | 'minus' | 'info' | 'alert' | 'moon' | 'play' | 'store' | 'grid' | 'eye' | 'note' | 'repeat' | 'menu' | 'user' | 'coffee' | 'grip' | 'undo' | 'redo' | 'layout' | 'panel' | 'search' | 'out' | 'eyeoff' | 'hand' | 'filter' | 'swap' | 'inbox' | 'help' | 'sort' | 'phone' | 'mail' | 'bug' | 'speaker' | 'hand2' | 'dl' | 'send' | 'xls' | 'star' | 'copy' | 'image' | 'folder' | 'file' | 'home' | 'up' | 'down' | 'zoom' | 'reload' | 'qmark' | 'smile' | 'drag' | 'camera' | 'unlock' | 'pointer' | 'movie' | 'money' | 'checkcircle' | 'exclaim' | 'list' | 'schedule' | 'shift' | 'comment' | 'notice' | 'cut' | 'paste' | 'save' | 'return' | 'zoomout' | 'zoomreset' | 'silhouette' | 'twoperson' | 'manager' | 'card' | 'nocard' | 'keyboard' | 'punchin' | 'punchout' | 'bank' | 'hierarchy' | 'status' | 'chevrons' | 'apply' | 'umbrella' | 'contract' | 'switch-user' | 'globe' | 'walk' | 'payment' | 'gift' | 'briefcase' | 'calcheck' | 'logout' | 'apps'",
+    "type": "ArIconName",
     "required": false,
     "description": ""
    },
@@ -1700,6 +1700,12 @@
     "required": false,
     "description": "読み上げの名前。",
     "default": "\"手順\""
+   },
+   {
+    "name": "statusLabels",
+    "type": "Partial<Record<ArStepStatus, string>>",
+    "required": false,
+    "description": "手順の状態を読み上げる言葉（既定は日本語：「これから」「いまの手順」「済み」「エラー」）。\n日本語以外の画面では、使う側が言語に合わせて渡す。渡した状態だけが置き換わる。"
    },
    {
     "name": "responsive",
@@ -1937,7 +1943,7 @@
    },
    {
     "name": "labels",
-    "type": "{ steps: string; prev: string; next: string; nextStep?: string | undefined; }",
+    "type": "{ steps: string; prev: string; next: string; nextStep?: string | undefined; status?: Partial<Record<'process' | 'error' | 'wait' | 'finish', string>> | undefined; }",
     "required": false,
     "description": "nextStep may contain {step}; an explicit option.nextText still takes precedence.",
     "default": "()=>({steps:'手順',prev:'戻る',next:'次へ'})"
@@ -2006,7 +2012,7 @@
    },
    {
     "name": "icon",
-    "type": "'cal' | 'brief' | 'calc' | 'files' | 'mega' | 'bld' | 'users' | 'gear' | 'todo' | 'bell' | 'cd' | 'cl' | 'cr' | 'plus' | 'x' | 'pen' | 'trash' | 'more' | 'lock' | 'clock' | 'layers' | 'upload' | 'sheet' | 'print' | 'chart' | 'gantt' | 'check' | 'pin' | 'yen' | 'minus' | 'info' | 'alert' | 'moon' | 'play' | 'store' | 'grid' | 'eye' | 'note' | 'repeat' | 'menu' | 'user' | 'coffee' | 'grip' | 'undo' | 'redo' | 'layout' | 'panel' | 'search' | 'out' | 'eyeoff' | 'hand' | 'filter' | 'swap' | 'inbox' | 'help' | 'sort' | 'phone' | 'mail' | 'bug' | 'speaker' | 'hand2' | 'dl' | 'send' | 'xls' | 'star' | 'copy' | 'image' | 'folder' | 'file' | 'home' | 'up' | 'down' | 'zoom' | 'reload' | 'qmark' | 'smile' | 'drag' | 'camera' | 'unlock' | 'pointer' | 'movie' | 'money' | 'checkcircle' | 'exclaim' | 'list' | 'schedule' | 'shift' | 'comment' | 'notice' | 'cut' | 'paste' | 'save' | 'return' | 'zoomout' | 'zoomreset' | 'silhouette' | 'twoperson' | 'manager' | 'card' | 'nocard' | 'keyboard' | 'punchin' | 'punchout' | 'bank' | 'hierarchy' | 'status' | 'chevrons' | 'apply' | 'umbrella' | 'contract' | 'switch-user' | 'globe' | 'walk' | 'payment' | 'gift' | 'briefcase' | 'calcheck' | 'logout' | 'apps'",
+    "type": "ArIconName",
     "required": false,
     "description": "入力の頭のアイコン（例：search）。"
    },
@@ -2148,7 +2154,7 @@
    },
    {
     "name": "icon",
-    "type": "'cal' | 'brief' | 'calc' | 'files' | 'mega' | 'bld' | 'users' | 'gear' | 'todo' | 'bell' | 'cd' | 'cl' | 'cr' | 'plus' | 'x' | 'pen' | 'trash' | 'more' | 'lock' | 'clock' | 'layers' | 'upload' | 'sheet' | 'print' | 'chart' | 'gantt' | 'check' | 'pin' | 'yen' | 'minus' | 'info' | 'alert' | 'moon' | 'play' | 'store' | 'grid' | 'eye' | 'note' | 'repeat' | 'menu' | 'user' | 'coffee' | 'grip' | 'undo' | 'redo' | 'layout' | 'panel' | 'search' | 'out' | 'eyeoff' | 'hand' | 'filter' | 'swap' | 'inbox' | 'help' | 'sort' | 'phone' | 'mail' | 'bug' | 'speaker' | 'hand2' | 'dl' | 'send' | 'xls' | 'star' | 'copy' | 'image' | 'folder' | 'file' | 'home' | 'up' | 'down' | 'zoom' | 'reload' | 'qmark' | 'smile' | 'drag' | 'camera' | 'unlock' | 'pointer' | 'movie' | 'money' | 'checkcircle' | 'exclaim' | 'list' | 'schedule' | 'shift' | 'comment' | 'notice' | 'cut' | 'paste' | 'save' | 'return' | 'zoomout' | 'zoomreset' | 'silhouette' | 'twoperson' | 'manager' | 'card' | 'nocard' | 'keyboard' | 'punchin' | 'punchout' | 'bank' | 'hierarchy' | 'status' | 'chevrons' | 'apply' | 'umbrella' | 'contract' | 'switch-user' | 'globe' | 'walk' | 'payment' | 'gift' | 'briefcase' | 'calcheck' | 'logout' | 'apps'",
+    "type": "ArIconName",
     "required": false,
     "description": "頭に出すアイコン（例：store）。"
    },
@@ -2442,7 +2448,7 @@
    },
    {
     "name": "icon",
-    "type": "'cal' | 'brief' | 'calc' | 'files' | 'mega' | 'bld' | 'users' | 'gear' | 'todo' | 'bell' | 'cd' | 'cl' | 'cr' | 'plus' | 'x' | 'pen' | 'trash' | 'more' | 'lock' | 'clock' | 'layers' | 'upload' | 'sheet' | 'print' | 'chart' | 'gantt' | 'check' | 'pin' | 'yen' | 'minus' | 'info' | 'alert' | 'moon' | 'play' | 'store' | 'grid' | 'eye' | 'note' | 'repeat' | 'menu' | 'user' | 'coffee' | 'grip' | 'undo' | 'redo' | 'layout' | 'panel' | 'search' | 'out' | 'eyeoff' | 'hand' | 'filter' | 'swap' | 'inbox' | 'help' | 'sort' | 'phone' | 'mail' | 'bug' | 'speaker' | 'hand2' | 'dl' | 'send' | 'xls' | 'star' | 'copy' | 'image' | 'folder' | 'file' | 'home' | 'up' | 'down' | 'zoom' | 'reload' | 'qmark' | 'smile' | 'drag' | 'camera' | 'unlock' | 'pointer' | 'movie' | 'money' | 'checkcircle' | 'exclaim' | 'list' | 'schedule' | 'shift' | 'comment' | 'notice' | 'cut' | 'paste' | 'save' | 'return' | 'zoomout' | 'zoomreset' | 'silhouette' | 'twoperson' | 'manager' | 'card' | 'nocard' | 'keyboard' | 'punchin' | 'punchout' | 'bank' | 'hierarchy' | 'status' | 'chevrons' | 'apply' | 'umbrella' | 'contract' | 'switch-user' | 'globe' | 'walk' | 'payment' | 'gift' | 'briefcase' | 'calcheck' | 'logout' | 'apps'",
+    "type": "ArIconName",
     "required": false,
     "description": "アイコン。card は名前の上、option はテーマ色の四角、tile は淡い四角。radio は使わない。"
    },
@@ -2548,7 +2554,7 @@
  },
  {
   "name": "ArColorPicker",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "色を選ぶ（イベント・パターンの色）。ふだんは決まった色の丸（ArColorSwatches）から選び、\n自由な色は「詳細」で色の面・色相の帯・HEX から選ぶ。選ぶたびにすぐ値が変わる。\nキーボード：色の面は←→で鮮やかさ・↑↓で明るさ、色相の帯は←→、HEX は打って Enter。",
   "props": [
    {
@@ -2605,9 +2611,9 @@
    },
    {
     "name": "labels",
-    "type": "{ detail: string; hide: string; hex: string; saturation: string; hue: string; empty: string; title?: string | undefined; }",
+    "type": "{ detail: string; hide: string; hex: string; saturation: string; hue: string; empty: string; title?: string | undefined; custom?: string | undefined; }",
     "required": false,
-    "description": "",
+    "description": "custom（1.2）：決まった色にない色のときに見本の横に出す名前（既定「自由な色」）。",
     "default": "{ detail: \"自由な色を選ぶ\", hide: \"決まった色だけにする\", hex: \"HEX\", saturation: \"鮮やかさと明るさ\", hue: \"色相\", empty: \"未選択\" }"
    }
   ],
@@ -3666,8 +3672,7 @@
     "name": "titleWidth",
     "type": "string",
     "required": false,
-    "description": "項目名の幅（CSS の長さ）。長い項目名（「シフトテーブルに勤務時間と日数を表示」など）は 230px・236px などに広げる。",
-    "default": "\"200px\""
+    "description": "項目名の幅（CSS の長さ）。省くと行（row）は幅の25%（200〜280px）、それ以外は 200px。"
    },
    {
     "name": "id",
@@ -4385,9 +4390,9 @@
    },
    {
     "name": "variablesPlacement",
-    "type": "'menu' | 'inline'",
+    "type": "'menu' | 'inline' | 'arrow'",
     "required": false,
-    "description": "変数の選び方。省くとデザインの形（forms.ArRichTextEditor.variables）。"
+    "description": "変数の選び方。省くとデザインの形（forms.ArRichTextEditor.variables）。\n\"arrow\"：ARROW の印のボタン（ArVariablePanel の menu）。押すとまとまりが横に並び、まとまりを押すと変数の一覧（自作書類の「ARROWの変数」と同じ選び方。探す欄もある）。"
    },
    {
     "name": "variablesOpen",
@@ -4644,7 +4649,7 @@
    },
    {
     "name": "icon",
-    "type": "'cal' | 'brief' | 'calc' | 'files' | 'mega' | 'bld' | 'users' | 'gear' | 'todo' | 'bell' | 'cd' | 'cl' | 'cr' | 'plus' | 'x' | 'pen' | 'trash' | 'more' | 'lock' | 'clock' | 'layers' | 'upload' | 'sheet' | 'print' | 'chart' | 'gantt' | 'check' | 'pin' | 'yen' | 'minus' | 'info' | 'alert' | 'moon' | 'play' | 'store' | 'grid' | 'eye' | 'note' | 'repeat' | 'menu' | 'user' | 'coffee' | 'grip' | 'undo' | 'redo' | 'layout' | 'panel' | 'search' | 'out' | 'eyeoff' | 'hand' | 'filter' | 'swap' | 'inbox' | 'help' | 'sort' | 'phone' | 'mail' | 'bug' | 'speaker' | 'hand2' | 'dl' | 'send' | 'xls' | 'star' | 'copy' | 'image' | 'folder' | 'file' | 'home' | 'up' | 'down' | 'zoom' | 'reload' | 'qmark' | 'smile' | 'drag' | 'camera' | 'unlock' | 'pointer' | 'movie' | 'money' | 'checkcircle' | 'exclaim' | 'list' | 'schedule' | 'shift' | 'comment' | 'notice' | 'cut' | 'paste' | 'save' | 'return' | 'zoomout' | 'zoomreset' | 'silhouette' | 'twoperson' | 'manager' | 'card' | 'nocard' | 'keyboard' | 'punchin' | 'punchout' | 'bank' | 'hierarchy' | 'status' | 'chevrons' | 'apply' | 'umbrella' | 'contract' | 'switch-user' | 'globe' | 'walk' | 'payment' | 'gift' | 'briefcase' | 'calcheck' | 'logout' | 'apps'",
+    "type": "ArIconName",
     "required": false,
     "description": "頭に出すアイコン（selbox の store・bld など）。"
    },
@@ -4694,7 +4699,7 @@
     "type": "string",
     "required": false,
     "description": "探す欄の薄い文字。",
-    "default": "\"探す\""
+    "default": "\"検索\""
    },
    {
     "name": "emptyText",
@@ -5367,7 +5372,7 @@
    },
    {
     "name": "icon",
-    "type": "'cal' | 'brief' | 'calc' | 'files' | 'mega' | 'bld' | 'users' | 'gear' | 'todo' | 'bell' | 'cd' | 'cl' | 'cr' | 'plus' | 'x' | 'pen' | 'trash' | 'more' | 'lock' | 'clock' | 'layers' | 'upload' | 'sheet' | 'print' | 'chart' | 'gantt' | 'check' | 'pin' | 'yen' | 'minus' | 'info' | 'alert' | 'moon' | 'play' | 'store' | 'grid' | 'eye' | 'note' | 'repeat' | 'menu' | 'user' | 'coffee' | 'grip' | 'undo' | 'redo' | 'layout' | 'panel' | 'search' | 'out' | 'eyeoff' | 'hand' | 'filter' | 'swap' | 'inbox' | 'help' | 'sort' | 'phone' | 'mail' | 'bug' | 'speaker' | 'hand2' | 'dl' | 'send' | 'xls' | 'star' | 'copy' | 'image' | 'folder' | 'file' | 'home' | 'up' | 'down' | 'zoom' | 'reload' | 'qmark' | 'smile' | 'drag' | 'camera' | 'unlock' | 'pointer' | 'movie' | 'money' | 'checkcircle' | 'exclaim' | 'list' | 'schedule' | 'shift' | 'comment' | 'notice' | 'cut' | 'paste' | 'save' | 'return' | 'zoomout' | 'zoomreset' | 'silhouette' | 'twoperson' | 'manager' | 'card' | 'nocard' | 'keyboard' | 'punchin' | 'punchout' | 'bank' | 'hierarchy' | 'status' | 'chevrons' | 'apply' | 'umbrella' | 'contract' | 'switch-user' | 'globe' | 'walk' | 'payment' | 'gift' | 'briefcase' | 'calcheck' | 'logout' | 'apps'",
+    "type": "ArIconName",
     "required": false,
     "description": "入力の頭に出すアイコン（例：search・user・lock）。"
    },
@@ -5397,7 +5402,7 @@
    },
    {
     "name": "suffixIcon",
-    "type": "'cal' | 'brief' | 'calc' | 'files' | 'mega' | 'bld' | 'users' | 'gear' | 'todo' | 'bell' | 'cd' | 'cl' | 'cr' | 'plus' | 'x' | 'pen' | 'trash' | 'more' | 'lock' | 'clock' | 'layers' | 'upload' | 'sheet' | 'print' | 'chart' | 'gantt' | 'check' | 'pin' | 'yen' | 'minus' | 'info' | 'alert' | 'moon' | 'play' | 'store' | 'grid' | 'eye' | 'note' | 'repeat' | 'menu' | 'user' | 'coffee' | 'grip' | 'undo' | 'redo' | 'layout' | 'panel' | 'search' | 'out' | 'eyeoff' | 'hand' | 'filter' | 'swap' | 'inbox' | 'help' | 'sort' | 'phone' | 'mail' | 'bug' | 'speaker' | 'hand2' | 'dl' | 'send' | 'xls' | 'star' | 'copy' | 'image' | 'folder' | 'file' | 'home' | 'up' | 'down' | 'zoom' | 'reload' | 'qmark' | 'smile' | 'drag' | 'camera' | 'unlock' | 'pointer' | 'movie' | 'money' | 'checkcircle' | 'exclaim' | 'list' | 'schedule' | 'shift' | 'comment' | 'notice' | 'cut' | 'paste' | 'save' | 'return' | 'zoomout' | 'zoomreset' | 'silhouette' | 'twoperson' | 'manager' | 'card' | 'nocard' | 'keyboard' | 'punchin' | 'punchout' | 'bank' | 'hierarchy' | 'status' | 'chevrons' | 'apply' | 'umbrella' | 'contract' | 'switch-user' | 'globe' | 'walk' | 'payment' | 'gift' | 'briefcase' | 'calcheck' | 'logout' | 'apps'",
+    "type": "ArIconName",
     "required": false,
     "description": "入力の後ろに出すアイコン（例：info）。"
    },
@@ -5919,7 +5924,7 @@
  },
  {
   "name": "ArTransfer",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "左右の一覧の間で項目を移す（シフト募集の相手・権限の割り当て）。\n両方の一覧でチェックした項目を、間の ＞ ＜ で移す。見出しのチェックは「見えている分をすべて」。\n人数が多いときは表から選ぶ（Excel登録の従業員選択と同じ）方を優先する。",
   "props": [
    {
@@ -5973,7 +5978,7 @@
     "type": "{ search: string; toRight: string; toLeft: string; empty: string; }",
     "required": false,
     "description": "",
-    "default": "{ search: \"探す\", toRight: \"右へ移す\", toLeft: \"左へ移す\", empty: \"ありません\" }"
+    "default": "{ search: \"検索\", toRight: \"右へ移す\", toLeft: \"左へ移す\", empty: \"ありません\" }"
    }
   ],
   "emits": [
@@ -6062,7 +6067,7 @@
     "type": "string",
     "required": false,
     "description": "",
-    "default": "\"探す\""
+    "default": "\"検索\""
    },
    {
     "name": "placeholder",
@@ -6080,7 +6085,7 @@
    },
    {
     "name": "icon",
-    "type": "'cal' | 'brief' | 'calc' | 'files' | 'mega' | 'bld' | 'users' | 'gear' | 'todo' | 'bell' | 'cd' | 'cl' | 'cr' | 'plus' | 'x' | 'pen' | 'trash' | 'more' | 'lock' | 'clock' | 'layers' | 'upload' | 'sheet' | 'print' | 'chart' | 'gantt' | 'check' | 'pin' | 'yen' | 'minus' | 'info' | 'alert' | 'moon' | 'play' | 'store' | 'grid' | 'eye' | 'note' | 'repeat' | 'menu' | 'user' | 'coffee' | 'grip' | 'undo' | 'redo' | 'layout' | 'panel' | 'search' | 'out' | 'eyeoff' | 'hand' | 'filter' | 'swap' | 'inbox' | 'help' | 'sort' | 'phone' | 'mail' | 'bug' | 'speaker' | 'hand2' | 'dl' | 'send' | 'xls' | 'star' | 'copy' | 'image' | 'folder' | 'file' | 'home' | 'up' | 'down' | 'zoom' | 'reload' | 'qmark' | 'smile' | 'drag' | 'camera' | 'unlock' | 'pointer' | 'movie' | 'money' | 'checkcircle' | 'exclaim' | 'list' | 'schedule' | 'shift' | 'comment' | 'notice' | 'cut' | 'paste' | 'save' | 'return' | 'zoomout' | 'zoomreset' | 'silhouette' | 'twoperson' | 'manager' | 'card' | 'nocard' | 'keyboard' | 'punchin' | 'punchout' | 'bank' | 'hierarchy' | 'status' | 'chevrons' | 'apply' | 'umbrella' | 'contract' | 'switch-user' | 'globe' | 'walk' | 'payment' | 'gift' | 'briefcase' | 'calcheck' | 'logout' | 'apps'",
+    "type": "ArIconName",
     "required": false,
     "description": "頭に出すアイコン（例：bld）。"
    },
@@ -6302,7 +6307,7 @@
    },
    {
     "name": "buttonIcon",
-    "type": "'cal' | 'brief' | 'calc' | 'files' | 'mega' | 'bld' | 'users' | 'gear' | 'todo' | 'bell' | 'cd' | 'cl' | 'cr' | 'plus' | 'x' | 'pen' | 'trash' | 'more' | 'lock' | 'clock' | 'layers' | 'upload' | 'sheet' | 'print' | 'chart' | 'gantt' | 'check' | 'pin' | 'yen' | 'minus' | 'info' | 'alert' | 'moon' | 'play' | 'store' | 'grid' | 'eye' | 'note' | 'repeat' | 'menu' | 'user' | 'coffee' | 'grip' | 'undo' | 'redo' | 'layout' | 'panel' | 'search' | 'out' | 'eyeoff' | 'hand' | 'filter' | 'swap' | 'inbox' | 'help' | 'sort' | 'phone' | 'mail' | 'bug' | 'speaker' | 'hand2' | 'dl' | 'send' | 'xls' | 'star' | 'copy' | 'image' | 'folder' | 'file' | 'home' | 'up' | 'down' | 'zoom' | 'reload' | 'qmark' | 'smile' | 'drag' | 'camera' | 'unlock' | 'pointer' | 'movie' | 'money' | 'checkcircle' | 'exclaim' | 'list' | 'schedule' | 'shift' | 'comment' | 'notice' | 'cut' | 'paste' | 'save' | 'return' | 'zoomout' | 'zoomreset' | 'silhouette' | 'twoperson' | 'manager' | 'card' | 'nocard' | 'keyboard' | 'punchin' | 'punchout' | 'bank' | 'hierarchy' | 'status' | 'chevrons' | 'apply' | 'umbrella' | 'contract' | 'switch-user' | 'globe' | 'walk' | 'payment' | 'gift' | 'briefcase' | 'calcheck' | 'logout' | 'apps' | null",
+    "type": "ArIconName | null",
     "required": false,
     "description": "trigger=\"button\" のときのボタンのアイコン（今の Upload の icon）。null で出さない。既定 upload。",
     "default": "\"upload\""
@@ -6399,16 +6404,16 @@
    },
    {
     "name": "layout",
-    "type": "'list' | 'chips'",
+    "type": "'menu' | 'list' | 'chips'",
     "required": false,
-    "description": "形。\nlist：まとまりの見出しの下に「＋ 名前」の行を並べる縦のパネル（書類集計の自作書類の右の「ARROWの変数」）。\nchips：上にまとまりのタブと探す欄、下に「＋ 名前」の札を並べる（通知のメールテンプレートの「ARROW 差し込み項目」）。",
+    "description": "形。\nlist：まとまりの見出しの下に「＋ 名前」の行を並べる縦のパネル（書類集計の自作書類の右の「ARROWの変数」）。\nchips：上にまとまりのタブと探す欄、下に「＋ 名前」の札を並べる（通知のメールテンプレートの「ARROW 差し込み項目」）。\nmenu：ARROW の印のボタンだけを置き、押すと浮かぶメニューにまとまり（会社情報・社員情報…）を横に並べ、まとまりを押すとその変数の一覧を出す\n  （自作書類の Froala の「ARROWの変数」と同じ選び方）。選ぶと入れてメニューを閉じる。探す欄に入れると全部のまとまりから探す。",
     "default": "\"list\""
    },
    {
     "name": "title",
     "type": "string",
     "required": false,
-    "description": "上の題（list の「ARROWの変数」）。chips では出さない。"
+    "description": "上の題（list の「ARROWの変数」）。chips では出さない。menu ではボタンの名前（印の右の文字と読み上げ）。"
    },
    {
     "name": "description",
@@ -6474,28 +6479,36 @@
    }
   ],
   "slots": [
-   "head",
-   "note"
+   "note",
+   "head"
   ],
   "parts": [
    "root",
-   "head",
-   "title",
-   "description",
+   "trigger",
+   "trigger-mark",
+   "trigger-label",
+   "caret",
+   "menu",
+   "groups",
+   "group-button",
    "search",
    "search-icon",
    "search-input",
+   "items",
+   "group-label",
+   "item",
+   "item-label",
+   "empty",
+   "note",
+   "head",
+   "title",
+   "description",
    "tabs",
    "tab",
    "tab-count",
    "body",
    "group",
-   "group-label",
-   "item",
-   "item-icon",
-   "item-label",
-   "empty",
-   "note"
+   "item-icon"
   ],
   "dataAr": "variable-panel"
  },
@@ -6674,7 +6687,7 @@
    },
    {
     "name": "icon",
-    "type": "'cal' | 'brief' | 'calc' | 'files' | 'mega' | 'bld' | 'users' | 'gear' | 'todo' | 'bell' | 'cd' | 'cl' | 'cr' | 'plus' | 'x' | 'pen' | 'trash' | 'more' | 'lock' | 'clock' | 'layers' | 'upload' | 'sheet' | 'print' | 'chart' | 'gantt' | 'check' | 'pin' | 'yen' | 'minus' | 'info' | 'alert' | 'moon' | 'play' | 'store' | 'grid' | 'eye' | 'note' | 'repeat' | 'menu' | 'user' | 'coffee' | 'grip' | 'undo' | 'redo' | 'layout' | 'panel' | 'search' | 'out' | 'eyeoff' | 'hand' | 'filter' | 'swap' | 'inbox' | 'help' | 'sort' | 'phone' | 'mail' | 'bug' | 'speaker' | 'hand2' | 'dl' | 'send' | 'xls' | 'star' | 'copy' | 'image' | 'folder' | 'file' | 'home' | 'up' | 'down' | 'zoom' | 'reload' | 'qmark' | 'smile' | 'drag' | 'camera' | 'unlock' | 'pointer' | 'movie' | 'money' | 'checkcircle' | 'exclaim' | 'list' | 'schedule' | 'shift' | 'comment' | 'notice' | 'cut' | 'paste' | 'save' | 'return' | 'zoomout' | 'zoomreset' | 'silhouette' | 'twoperson' | 'manager' | 'card' | 'nocard' | 'keyboard' | 'punchin' | 'punchout' | 'bank' | 'hierarchy' | 'status' | 'chevrons' | 'apply' | 'umbrella' | 'contract' | 'switch-user' | 'globe' | 'walk' | 'payment' | 'gift' | 'briefcase' | 'calcheck' | 'logout' | 'apps'",
+    "type": "ArIconName",
     "required": false,
     "description": "文字の代わりのアイコン（人の印など）。"
    },
@@ -7052,7 +7065,7 @@
  {
   "name": "ArCard",
   "version": "1.1.0",
-  "description": "ひとまとまりの入れ物。\nband はページの大きなまとまり（テーマ色の帯の見出し・帯のすぐ下にタブの帯）。\nelevated・outlined・plain は中の小さなまとまり（影・線・小さな線の箱）。\nslot：default（本文）、actions（見出しの右）、tabs（帯の下のタブ）、cover（上の絵）、footer（下のアイコンの操作）。",
+  "description": "ひとまとまりの入れ物。\nband はページの大きなまとまり（テーマ色の帯の見出し・帯のすぐ下にタブの帯）。\nelevated・outlined・plain は中の小さなまとまり（影・線・小さな線の箱）。\nslot：default（本文）、actions（見出しの右）、title-actions（見出しの文字のすぐ右。前後への切り替えなど）、tabs（帯の下のタブ）、cover（上の絵）、footer（下のアイコンの操作）。",
   "props": [
    {
     "name": "title",
@@ -7062,7 +7075,7 @@
    },
    {
     "name": "icon",
-    "type": "'cal' | 'brief' | 'calc' | 'files' | 'mega' | 'bld' | 'users' | 'gear' | 'todo' | 'bell' | 'cd' | 'cl' | 'cr' | 'plus' | 'x' | 'pen' | 'trash' | 'more' | 'lock' | 'clock' | 'layers' | 'upload' | 'sheet' | 'print' | 'chart' | 'gantt' | 'check' | 'pin' | 'yen' | 'minus' | 'info' | 'alert' | 'moon' | 'play' | 'store' | 'grid' | 'eye' | 'note' | 'repeat' | 'menu' | 'user' | 'coffee' | 'grip' | 'undo' | 'redo' | 'layout' | 'panel' | 'search' | 'out' | 'eyeoff' | 'hand' | 'filter' | 'swap' | 'inbox' | 'help' | 'sort' | 'phone' | 'mail' | 'bug' | 'speaker' | 'hand2' | 'dl' | 'send' | 'xls' | 'star' | 'copy' | 'image' | 'folder' | 'file' | 'home' | 'up' | 'down' | 'zoom' | 'reload' | 'qmark' | 'smile' | 'drag' | 'camera' | 'unlock' | 'pointer' | 'movie' | 'money' | 'checkcircle' | 'exclaim' | 'list' | 'schedule' | 'shift' | 'comment' | 'notice' | 'cut' | 'paste' | 'save' | 'return' | 'zoomout' | 'zoomreset' | 'silhouette' | 'twoperson' | 'manager' | 'card' | 'nocard' | 'keyboard' | 'punchin' | 'punchout' | 'bank' | 'hierarchy' | 'status' | 'chevrons' | 'apply' | 'umbrella' | 'contract' | 'switch-user' | 'globe' | 'walk' | 'payment' | 'gift' | 'briefcase' | 'calcheck' | 'logout' | 'apps'",
+    "type": "ArIconName",
     "required": false,
     "description": "見出しの前の線のアイコン。"
    },
@@ -7099,6 +7112,7 @@
   "slots": [
    "cover",
    "title",
+   "title-actions",
    "actions",
    "tabs",
    "default",
@@ -7110,6 +7124,7 @@
    "head",
    "title",
    "icon",
+   "title-actions",
    "actions",
    "tabs",
    "body",
@@ -7402,7 +7417,7 @@
    },
    {
     "name": "icon",
-    "type": "'cal' | 'brief' | 'calc' | 'files' | 'mega' | 'bld' | 'users' | 'gear' | 'todo' | 'bell' | 'cd' | 'cl' | 'cr' | 'plus' | 'x' | 'pen' | 'trash' | 'more' | 'lock' | 'clock' | 'layers' | 'upload' | 'sheet' | 'print' | 'chart' | 'gantt' | 'check' | 'pin' | 'yen' | 'minus' | 'info' | 'alert' | 'moon' | 'play' | 'store' | 'grid' | 'eye' | 'note' | 'repeat' | 'menu' | 'user' | 'coffee' | 'grip' | 'undo' | 'redo' | 'layout' | 'panel' | 'search' | 'out' | 'eyeoff' | 'hand' | 'filter' | 'swap' | 'inbox' | 'help' | 'sort' | 'phone' | 'mail' | 'bug' | 'speaker' | 'hand2' | 'dl' | 'send' | 'xls' | 'star' | 'copy' | 'image' | 'folder' | 'file' | 'home' | 'up' | 'down' | 'zoom' | 'reload' | 'qmark' | 'smile' | 'drag' | 'camera' | 'unlock' | 'pointer' | 'movie' | 'money' | 'checkcircle' | 'exclaim' | 'list' | 'schedule' | 'shift' | 'comment' | 'notice' | 'cut' | 'paste' | 'save' | 'return' | 'zoomout' | 'zoomreset' | 'silhouette' | 'twoperson' | 'manager' | 'card' | 'nocard' | 'keyboard' | 'punchin' | 'punchout' | 'bank' | 'hierarchy' | 'status' | 'chevrons' | 'apply' | 'umbrella' | 'contract' | 'switch-user' | 'globe' | 'walk' | 'payment' | 'gift' | 'briefcase' | 'calcheck' | 'logout' | 'apps'",
+    "type": "ArIconName",
     "required": false,
     "description": "線のアイコン（inbox・search など）。絵は使わない。省くと文字だけ。"
    },
@@ -8159,6 +8174,8 @@
    }
   ],
   "slots": [
+   "title-actions",
+   "head-actions",
    "photo-actions",
    "actions",
    "footer"
@@ -8170,6 +8187,9 @@
    "identity",
    "photo",
    "photo-button",
+   "names",
+   "name-block",
+   "kana",
    "name",
    "actions",
    "footer"
@@ -8299,7 +8319,7 @@
    },
    {
     "name": "titleIcon",
-    "type": "'cal' | 'brief' | 'calc' | 'files' | 'mega' | 'bld' | 'users' | 'gear' | 'todo' | 'bell' | 'cd' | 'cl' | 'cr' | 'plus' | 'x' | 'pen' | 'trash' | 'more' | 'lock' | 'clock' | 'layers' | 'upload' | 'sheet' | 'print' | 'chart' | 'gantt' | 'check' | 'pin' | 'yen' | 'minus' | 'info' | 'alert' | 'moon' | 'play' | 'store' | 'grid' | 'eye' | 'note' | 'repeat' | 'menu' | 'user' | 'coffee' | 'grip' | 'undo' | 'redo' | 'layout' | 'panel' | 'search' | 'out' | 'eyeoff' | 'hand' | 'filter' | 'swap' | 'inbox' | 'help' | 'sort' | 'phone' | 'mail' | 'bug' | 'speaker' | 'hand2' | 'dl' | 'send' | 'xls' | 'star' | 'copy' | 'image' | 'folder' | 'file' | 'home' | 'up' | 'down' | 'zoom' | 'reload' | 'qmark' | 'smile' | 'drag' | 'camera' | 'unlock' | 'pointer' | 'movie' | 'money' | 'checkcircle' | 'exclaim' | 'list' | 'schedule' | 'shift' | 'comment' | 'notice' | 'cut' | 'paste' | 'save' | 'return' | 'zoomout' | 'zoomreset' | 'silhouette' | 'twoperson' | 'manager' | 'card' | 'nocard' | 'keyboard' | 'punchin' | 'punchout' | 'bank' | 'hierarchy' | 'status' | 'chevrons' | 'apply' | 'umbrella' | 'contract' | 'switch-user' | 'globe' | 'walk' | 'payment' | 'gift' | 'briefcase' | 'calcheck' | 'logout' | 'apps'",
+    "type": "ArIconName",
     "required": false,
     "description": "見出しの後ろのアイコン（説明があることを示す info など）。"
    },
@@ -8393,8 +8413,8 @@
  },
  {
   "name": "ArTable",
-  "version": "1.7.0",
-  "description": "表。\nbox（外枠の中の一覧）と board（シフト画面の「勤務メンバー」「勤務可能な人」）の2つの形。\n見出しの固定・左の列の固定・選ぶ・開く・合計の行・名前の列（頭文字の丸）・行の右端の操作を部品として持つ。\n並べ替えの印を押すと update:sort を出すだけで、データの並べ替えは製品が行う。\nページ送りは #below に ArPagination を置く。\nsortableRows で行をドラッグ（つまみ）か Alt+↑↓ で並べ替え、update:rows と reorder を出す。\n1.1：右に止める列・2段の見出し（押すとまとまりが開く）・行をまたぐセル・表の中の小さな金額の入力・3段の金額・数字の下の差の行。\n1.4：横につなぐセル（列の colSpan）・行ぜんぶを1つのセル（fullRow と #full-row）。\n1.3：入力の行（editing・commit・cancel）・時間の組の段（editor=\"time-range\"）。\n1.2：スロットの引数 Default（既定の表示）・段に分ける列（lines。段の高さを列をまたいで揃える）・入力の種類（文字・時刻・選ぶ）。",
+  "version": "1.10.0",
+  "description": "表。右に続きがあるときの印は押すと右へ送る。\nbox（外枠の中の一覧）と board（シフト画面の「勤務メンバー」「勤務可能な人」）の2つの形。\n見出しの固定・左の列の固定・選ぶ・開く・合計の行・名前の列（頭文字の丸）・行の右端の操作を部品として持つ。\n並べ替えの印を押すと update:sort を出すだけで、データの並べ替えは製品が行う。\nページ送りは #below に ArPagination を置く。\nsortableRows で行をドラッグ（つまみ）か Alt+↑↓ で並べ替え、update:rows と reorder を出す。\n1.1：右に止める列・2段の見出し（押すとまとまりが開く）・行をまたぐセル・表の中の小さな金額の入力・3段の金額・数字の下の差の行。\n1.4：横につなぐセル（列の colSpan）・行ぜんぶを1つのセル（fullRow と #full-row）。\n1.3：入力の行（editing・commit・cancel）・時間の組の段（editor=\"time-range\"）。\n1.2：スロットの引数 Default（既定の表示）・段に分ける列（lines。段の高さを列をまたいで揃える）・入力の種類（文字・時刻・選ぶ）。",
   "props": [
    {
     "name": "fit",
@@ -8420,6 +8440,13 @@
     "type": "boolean",
     "required": false,
     "description": "列・サムネイルの表示を ArViewOptions で切り替える。先頭列と操作列は常に表示する。",
+    "default": "false"
+   },
+   {
+    "name": "inputRows",
+    "type": "boolean",
+    "required": false,
+    "description": "行の中で入力する表。普段の行も入力欄が収まる高さにして、編集にしても行の高さを変えない（入力できる列・editing のある表は自動）。",
     "default": "false"
    },
    {
@@ -8526,7 +8553,7 @@
    },
    {
     "name": "emptyIcon",
-    "type": "'cal' | 'brief' | 'calc' | 'files' | 'mega' | 'bld' | 'users' | 'gear' | 'todo' | 'bell' | 'cd' | 'cl' | 'cr' | 'plus' | 'x' | 'pen' | 'trash' | 'more' | 'lock' | 'clock' | 'layers' | 'upload' | 'sheet' | 'print' | 'chart' | 'gantt' | 'check' | 'pin' | 'yen' | 'minus' | 'info' | 'alert' | 'moon' | 'play' | 'store' | 'grid' | 'eye' | 'note' | 'repeat' | 'menu' | 'user' | 'coffee' | 'grip' | 'undo' | 'redo' | 'layout' | 'panel' | 'search' | 'out' | 'eyeoff' | 'hand' | 'filter' | 'swap' | 'inbox' | 'help' | 'sort' | 'phone' | 'mail' | 'bug' | 'speaker' | 'hand2' | 'dl' | 'send' | 'xls' | 'star' | 'copy' | 'image' | 'folder' | 'file' | 'home' | 'up' | 'down' | 'zoom' | 'reload' | 'qmark' | 'smile' | 'drag' | 'camera' | 'unlock' | 'pointer' | 'movie' | 'money' | 'checkcircle' | 'exclaim' | 'list' | 'schedule' | 'shift' | 'comment' | 'notice' | 'cut' | 'paste' | 'save' | 'return' | 'zoomout' | 'zoomreset' | 'silhouette' | 'twoperson' | 'manager' | 'card' | 'nocard' | 'keyboard' | 'punchin' | 'punchout' | 'bank' | 'hierarchy' | 'status' | 'chevrons' | 'apply' | 'umbrella' | 'contract' | 'switch-user' | 'globe' | 'walk' | 'payment' | 'gift' | 'briefcase' | 'calcheck' | 'logout' | 'apps'",
+    "type": "ArIconName",
     "required": false,
     "description": "行がないときの線のアイコン。"
    },
@@ -8554,8 +8581,7 @@
     "name": "sortableRows",
     "type": "boolean",
     "required": false,
-    "description": "行をドラッグで並べ替えられるようにする（今の ARROW の SortableTable）。つまみは左の列か1列目の頭（デザインが選ぶ）。\nマウスはつまみをつかんで上下へ、キーボードはつまみで Alt+↑↓。並べた行は update:rows（v-model:rows）と reorder で渡す。",
-    "default": "false"
+    "description": "行をドラッグで並べ替えられるようにする（今の ARROW の SortableTable）。つまみは左の列か1列目の頭（デザインが選ぶ）。\nマウスはつまみをつかんで上下へ、キーボードはつまみで Alt+↑↓。並べた行は update:rows（v-model:rows）と reorder で渡す。"
    },
    {
     "name": "columnGroups",
@@ -8652,6 +8678,7 @@
    }
   ],
   "slots": [
+   "toolbar",
    "`head-<key>`",
    "before-rows",
    "empty",
@@ -8665,6 +8692,7 @@
   ],
   "parts": [
    "root",
+   "toolbar",
    "viewport",
    "table",
    "head",
@@ -8674,7 +8702,6 @@
    "select",
    "check-box",
    "group-toggle",
-   "toggle-hint",
    "sort",
    "sort-icon",
    "before-rows",
@@ -8689,6 +8716,7 @@
    "foot",
    "foot-label",
    "foot-value",
+   "scroll-shade",
    "below",
    "status"
   ],
@@ -8722,7 +8750,7 @@
    },
    {
     "name": "icon",
-    "type": "'cal' | 'brief' | 'calc' | 'files' | 'mega' | 'bld' | 'users' | 'gear' | 'todo' | 'bell' | 'cd' | 'cl' | 'cr' | 'plus' | 'x' | 'pen' | 'trash' | 'more' | 'lock' | 'clock' | 'layers' | 'upload' | 'sheet' | 'print' | 'chart' | 'gantt' | 'check' | 'pin' | 'yen' | 'minus' | 'info' | 'alert' | 'moon' | 'play' | 'store' | 'grid' | 'eye' | 'note' | 'repeat' | 'menu' | 'user' | 'coffee' | 'grip' | 'undo' | 'redo' | 'layout' | 'panel' | 'search' | 'out' | 'eyeoff' | 'hand' | 'filter' | 'swap' | 'inbox' | 'help' | 'sort' | 'phone' | 'mail' | 'bug' | 'speaker' | 'hand2' | 'dl' | 'send' | 'xls' | 'star' | 'copy' | 'image' | 'folder' | 'file' | 'home' | 'up' | 'down' | 'zoom' | 'reload' | 'qmark' | 'smile' | 'drag' | 'camera' | 'unlock' | 'pointer' | 'movie' | 'money' | 'checkcircle' | 'exclaim' | 'list' | 'schedule' | 'shift' | 'comment' | 'notice' | 'cut' | 'paste' | 'save' | 'return' | 'zoomout' | 'zoomreset' | 'silhouette' | 'twoperson' | 'manager' | 'card' | 'nocard' | 'keyboard' | 'punchin' | 'punchout' | 'bank' | 'hierarchy' | 'status' | 'chevrons' | 'apply' | 'umbrella' | 'contract' | 'switch-user' | 'globe' | 'walk' | 'payment' | 'gift' | 'briefcase' | 'calcheck' | 'logout' | 'apps'",
+    "type": "ArIconName",
     "required": false,
     "description": "文字の前の線のアイコン。"
    },
@@ -9380,7 +9408,7 @@
    },
    {
     "name": "icon",
-    "type": "'cal' | 'brief' | 'calc' | 'files' | 'mega' | 'bld' | 'users' | 'gear' | 'todo' | 'bell' | 'cd' | 'cl' | 'cr' | 'plus' | 'x' | 'pen' | 'trash' | 'more' | 'lock' | 'clock' | 'layers' | 'upload' | 'sheet' | 'print' | 'chart' | 'gantt' | 'check' | 'pin' | 'yen' | 'minus' | 'info' | 'alert' | 'moon' | 'play' | 'store' | 'grid' | 'eye' | 'note' | 'repeat' | 'menu' | 'user' | 'coffee' | 'grip' | 'undo' | 'redo' | 'layout' | 'panel' | 'search' | 'out' | 'eyeoff' | 'hand' | 'filter' | 'swap' | 'inbox' | 'help' | 'sort' | 'phone' | 'mail' | 'bug' | 'speaker' | 'hand2' | 'dl' | 'send' | 'xls' | 'star' | 'copy' | 'image' | 'folder' | 'file' | 'home' | 'up' | 'down' | 'zoom' | 'reload' | 'qmark' | 'smile' | 'drag' | 'camera' | 'unlock' | 'pointer' | 'movie' | 'money' | 'checkcircle' | 'exclaim' | 'list' | 'schedule' | 'shift' | 'comment' | 'notice' | 'cut' | 'paste' | 'save' | 'return' | 'zoomout' | 'zoomreset' | 'silhouette' | 'twoperson' | 'manager' | 'card' | 'nocard' | 'keyboard' | 'punchin' | 'punchout' | 'bank' | 'hierarchy' | 'status' | 'chevrons' | 'apply' | 'umbrella' | 'contract' | 'switch-user' | 'globe' | 'walk' | 'payment' | 'gift' | 'briefcase' | 'calcheck' | 'logout' | 'apps'",
+    "type": "ArIconName",
     "required": false,
     "description": "題の左のアイコン（人なら user など）。"
    },
@@ -9632,7 +9660,7 @@
    },
    {
     "name": "icon",
-    "type": "'cal' | 'brief' | 'calc' | 'files' | 'mega' | 'bld' | 'users' | 'gear' | 'todo' | 'bell' | 'cd' | 'cl' | 'cr' | 'plus' | 'x' | 'pen' | 'trash' | 'more' | 'lock' | 'clock' | 'layers' | 'upload' | 'sheet' | 'print' | 'chart' | 'gantt' | 'check' | 'pin' | 'yen' | 'minus' | 'info' | 'alert' | 'moon' | 'play' | 'store' | 'grid' | 'eye' | 'note' | 'repeat' | 'menu' | 'user' | 'coffee' | 'grip' | 'undo' | 'redo' | 'layout' | 'panel' | 'search' | 'out' | 'eyeoff' | 'hand' | 'filter' | 'swap' | 'inbox' | 'help' | 'sort' | 'phone' | 'mail' | 'bug' | 'speaker' | 'hand2' | 'dl' | 'send' | 'xls' | 'star' | 'copy' | 'image' | 'folder' | 'file' | 'home' | 'up' | 'down' | 'zoom' | 'reload' | 'qmark' | 'smile' | 'drag' | 'camera' | 'unlock' | 'pointer' | 'movie' | 'money' | 'checkcircle' | 'exclaim' | 'list' | 'schedule' | 'shift' | 'comment' | 'notice' | 'cut' | 'paste' | 'save' | 'return' | 'zoomout' | 'zoomreset' | 'silhouette' | 'twoperson' | 'manager' | 'card' | 'nocard' | 'keyboard' | 'punchin' | 'punchout' | 'bank' | 'hierarchy' | 'status' | 'chevrons' | 'apply' | 'umbrella' | 'contract' | 'switch-user' | 'globe' | 'walk' | 'payment' | 'gift' | 'briefcase' | 'calcheck' | 'logout' | 'apps'",
+    "type": "ArIconName",
     "required": false,
     "description": "題に添える印（confirm の既定は alert）。位置はテーマが決める。"
    },
@@ -9670,7 +9698,7 @@
    },
    {
     "name": "okIcon",
-    "type": "'cal' | 'brief' | 'calc' | 'files' | 'mega' | 'bld' | 'users' | 'gear' | 'todo' | 'bell' | 'cd' | 'cl' | 'cr' | 'plus' | 'x' | 'pen' | 'trash' | 'more' | 'lock' | 'clock' | 'layers' | 'upload' | 'sheet' | 'print' | 'chart' | 'gantt' | 'check' | 'pin' | 'yen' | 'minus' | 'info' | 'alert' | 'moon' | 'play' | 'store' | 'grid' | 'eye' | 'note' | 'repeat' | 'menu' | 'user' | 'coffee' | 'grip' | 'undo' | 'redo' | 'layout' | 'panel' | 'search' | 'out' | 'eyeoff' | 'hand' | 'filter' | 'swap' | 'inbox' | 'help' | 'sort' | 'phone' | 'mail' | 'bug' | 'speaker' | 'hand2' | 'dl' | 'send' | 'xls' | 'star' | 'copy' | 'image' | 'folder' | 'file' | 'home' | 'up' | 'down' | 'zoom' | 'reload' | 'qmark' | 'smile' | 'drag' | 'camera' | 'unlock' | 'pointer' | 'movie' | 'money' | 'checkcircle' | 'exclaim' | 'list' | 'schedule' | 'shift' | 'comment' | 'notice' | 'cut' | 'paste' | 'save' | 'return' | 'zoomout' | 'zoomreset' | 'silhouette' | 'twoperson' | 'manager' | 'card' | 'nocard' | 'keyboard' | 'punchin' | 'punchout' | 'bank' | 'hierarchy' | 'status' | 'chevrons' | 'apply' | 'umbrella' | 'contract' | 'switch-user' | 'globe' | 'walk' | 'payment' | 'gift' | 'briefcase' | 'calcheck' | 'logout' | 'apps'",
+    "type": "ArIconName",
     "required": false,
     "description": ""
    },
@@ -9798,7 +9826,7 @@
    },
    {
     "name": "icon",
-    "type": "'cal' | 'brief' | 'calc' | 'files' | 'mega' | 'bld' | 'users' | 'gear' | 'todo' | 'bell' | 'cd' | 'cl' | 'cr' | 'plus' | 'x' | 'pen' | 'trash' | 'more' | 'lock' | 'clock' | 'layers' | 'upload' | 'sheet' | 'print' | 'chart' | 'gantt' | 'check' | 'pin' | 'yen' | 'minus' | 'info' | 'alert' | 'moon' | 'play' | 'store' | 'grid' | 'eye' | 'note' | 'repeat' | 'menu' | 'user' | 'coffee' | 'grip' | 'undo' | 'redo' | 'layout' | 'panel' | 'search' | 'out' | 'eyeoff' | 'hand' | 'filter' | 'swap' | 'inbox' | 'help' | 'sort' | 'phone' | 'mail' | 'bug' | 'speaker' | 'hand2' | 'dl' | 'send' | 'xls' | 'star' | 'copy' | 'image' | 'folder' | 'file' | 'home' | 'up' | 'down' | 'zoom' | 'reload' | 'qmark' | 'smile' | 'drag' | 'camera' | 'unlock' | 'pointer' | 'movie' | 'money' | 'checkcircle' | 'exclaim' | 'list' | 'schedule' | 'shift' | 'comment' | 'notice' | 'cut' | 'paste' | 'save' | 'return' | 'zoomout' | 'zoomreset' | 'silhouette' | 'twoperson' | 'manager' | 'card' | 'nocard' | 'keyboard' | 'punchin' | 'punchout' | 'bank' | 'hierarchy' | 'status' | 'chevrons' | 'apply' | 'umbrella' | 'contract' | 'switch-user' | 'globe' | 'walk' | 'payment' | 'gift' | 'briefcase' | 'calcheck' | 'logout' | 'apps'",
+    "type": "ArIconName",
     "required": false,
     "description": "印。既定は種類ごと（info・ok は info・check、warn・danger は alert）。提出などのお知らせは bell。"
    },
@@ -9931,7 +9959,7 @@
    },
    {
     "name": "icon",
-    "type": "'cal' | 'brief' | 'calc' | 'files' | 'mega' | 'bld' | 'users' | 'gear' | 'todo' | 'bell' | 'cd' | 'cl' | 'cr' | 'plus' | 'x' | 'pen' | 'trash' | 'more' | 'lock' | 'clock' | 'layers' | 'upload' | 'sheet' | 'print' | 'chart' | 'gantt' | 'check' | 'pin' | 'yen' | 'minus' | 'info' | 'alert' | 'moon' | 'play' | 'store' | 'grid' | 'eye' | 'note' | 'repeat' | 'menu' | 'user' | 'coffee' | 'grip' | 'undo' | 'redo' | 'layout' | 'panel' | 'search' | 'out' | 'eyeoff' | 'hand' | 'filter' | 'swap' | 'inbox' | 'help' | 'sort' | 'phone' | 'mail' | 'bug' | 'speaker' | 'hand2' | 'dl' | 'send' | 'xls' | 'star' | 'copy' | 'image' | 'folder' | 'file' | 'home' | 'up' | 'down' | 'zoom' | 'reload' | 'qmark' | 'smile' | 'drag' | 'camera' | 'unlock' | 'pointer' | 'movie' | 'money' | 'checkcircle' | 'exclaim' | 'list' | 'schedule' | 'shift' | 'comment' | 'notice' | 'cut' | 'paste' | 'save' | 'return' | 'zoomout' | 'zoomreset' | 'silhouette' | 'twoperson' | 'manager' | 'card' | 'nocard' | 'keyboard' | 'punchin' | 'punchout' | 'bank' | 'hierarchy' | 'status' | 'chevrons' | 'apply' | 'umbrella' | 'contract' | 'switch-user' | 'globe' | 'walk' | 'payment' | 'gift' | 'briefcase' | 'calcheck' | 'logout' | 'apps'",
+    "type": "ArIconName",
     "required": false,
     "description": "問いの左の印。",
     "default": "\"alert\""
@@ -10092,7 +10120,7 @@
    },
    {
     "name": "icon",
-    "type": "'cal' | 'brief' | 'calc' | 'files' | 'mega' | 'bld' | 'users' | 'gear' | 'todo' | 'bell' | 'cd' | 'cl' | 'cr' | 'plus' | 'x' | 'pen' | 'trash' | 'more' | 'lock' | 'clock' | 'layers' | 'upload' | 'sheet' | 'print' | 'chart' | 'gantt' | 'check' | 'pin' | 'yen' | 'minus' | 'info' | 'alert' | 'moon' | 'play' | 'store' | 'grid' | 'eye' | 'note' | 'repeat' | 'menu' | 'user' | 'coffee' | 'grip' | 'undo' | 'redo' | 'layout' | 'panel' | 'search' | 'out' | 'eyeoff' | 'hand' | 'filter' | 'swap' | 'inbox' | 'help' | 'sort' | 'phone' | 'mail' | 'bug' | 'speaker' | 'hand2' | 'dl' | 'send' | 'xls' | 'star' | 'copy' | 'image' | 'folder' | 'file' | 'home' | 'up' | 'down' | 'zoom' | 'reload' | 'qmark' | 'smile' | 'drag' | 'camera' | 'unlock' | 'pointer' | 'movie' | 'money' | 'checkcircle' | 'exclaim' | 'list' | 'schedule' | 'shift' | 'comment' | 'notice' | 'cut' | 'paste' | 'save' | 'return' | 'zoomout' | 'zoomreset' | 'silhouette' | 'twoperson' | 'manager' | 'card' | 'nocard' | 'keyboard' | 'punchin' | 'punchout' | 'bank' | 'hierarchy' | 'status' | 'chevrons' | 'apply' | 'umbrella' | 'contract' | 'switch-user' | 'globe' | 'walk' | 'payment' | 'gift' | 'briefcase' | 'calcheck' | 'logout' | 'apps'",
+    "type": "ArIconName",
     "required": false,
     "description": "丸の中の印を変える。"
    }
@@ -10377,8 +10405,8 @@
  },
  {
   "name": "ArAppHeader",
-  "version": "1.2.0",
-  "description": "PC の画面の頭（2段）。\n1段目：ロゴ（slot）・お知らせとやることのピル（件数の丸。押す・指すと下に一覧）・右端に管理ページ（押すとメニュー）。\n2段目：メニュー（今いるものをテーマ色で塗る。子のメニューは真下に出す）。下端にページのテーマ色の線。項目はすべて props で渡す。\nピルの一覧と子のメニューは、指す・フォーカス・押す・↓ キーで開き、↑↓ Home End で移り、Escape で閉じて元へ戻る。\nピルの一覧（お知らせ・やること）は ArFloat に載せる（Provider の出す先に出し、画面からはみ出さないよう置く。data-ar=\"app-pill-list\"）。",
+  "version": "1.3.0",
+  "description": "PC の画面の頭（2段）。1.3：押して出した一覧は、フォーカスがどこにあっても Escape で閉じる。\n1段目：ロゴ（slot）・お知らせとやることのピル（件数の丸。押す・指すと下に一覧）・右端に管理ページ（押すとメニュー）。\n2段目：メニュー（今いるものをテーマ色で塗る。子のメニューは真下に出す）。下端にページのテーマ色の線。項目はすべて props で渡す。\nピルの一覧と子のメニューは、指す・フォーカス・押す・↓ キーで開き、↑↓ Home End で移り、Escape で閉じて元へ戻る。\nピルの一覧（お知らせ・やること）は ArFloat に載せる（Provider の出す先に出し、画面からはみ出さないよう置く。data-ar=\"app-pill-list\"）。",
   "props": [
    {
     "name": "menus",
@@ -10447,7 +10475,7 @@
    },
    {
     "name": "help",
-    "type": "{ label: string; icon?: 'cal' | 'brief' | 'calc' | 'files' | 'mega' | 'bld' | 'users' | 'gear' | 'todo' | 'bell' | 'cd' | 'cl' | 'cr' | 'plus' | 'x' | 'pen' | 'trash' | 'more' | 'lock' | 'clock' | 'layers' | 'upload' | 'sheet' | 'print' | 'chart' | 'gantt' | 'check' | 'pin' | 'yen' | 'minus' | 'info' | 'alert' | 'moon' | 'play' | 'store' | 'grid' | 'eye' | 'note' | 'repeat' | 'menu' | 'user' | 'coffee' | 'grip' | 'undo' | 'redo' | 'layout' | 'panel' | 'search' | 'out' | 'eyeoff' | 'hand' | 'filter' | 'swap' | 'inbox' | 'help' | 'sort' | 'phone' | 'mail' | 'bug' | 'speaker' | 'hand2' | 'dl' | 'send' | 'xls' | 'star' | 'copy' | 'image' | 'folder' | 'file' | 'home' | 'up' | 'down' | 'zoom' | 'reload' | 'qmark' | 'smile' | 'drag' | 'camera' | 'unlock' | 'pointer' | 'movie' | 'money' | 'checkcircle' | 'exclaim' | 'list' | 'schedule' | 'shift' | 'comment' | 'notice' | 'cut' | 'paste' | 'save' | 'return' | 'zoomout' | 'zoomreset' | 'silhouette' | 'twoperson' | 'manager' | 'card' | 'nocard' | 'keyboard' | 'punchin' | 'punchout' | 'bank' | 'hierarchy' | 'status' | 'chevrons' | 'apply' | 'umbrella' | 'contract' | 'switch-user' | 'globe' | 'walk' | 'payment' | 'gift' | 'briefcase' | 'calcheck' | 'logout' | 'apps' | undefined; }",
+    "type": "{ label: string; icon?: ArIconName | undefined; }",
     "required": false,
     "description": "お知らせ・やることの右に出すヘルプのボタン（押すと help を出す）。スマホ幅では出さない。"
    },
@@ -10607,7 +10635,7 @@
    },
    {
     "name": "startIcon",
-    "type": "'cal' | 'brief' | 'calc' | 'files' | 'mega' | 'bld' | 'users' | 'gear' | 'todo' | 'bell' | 'cd' | 'cl' | 'cr' | 'plus' | 'x' | 'pen' | 'trash' | 'more' | 'lock' | 'clock' | 'layers' | 'upload' | 'sheet' | 'print' | 'chart' | 'gantt' | 'check' | 'pin' | 'yen' | 'minus' | 'info' | 'alert' | 'moon' | 'play' | 'store' | 'grid' | 'eye' | 'note' | 'repeat' | 'menu' | 'user' | 'coffee' | 'grip' | 'undo' | 'redo' | 'layout' | 'panel' | 'search' | 'out' | 'eyeoff' | 'hand' | 'filter' | 'swap' | 'inbox' | 'help' | 'sort' | 'phone' | 'mail' | 'bug' | 'speaker' | 'hand2' | 'dl' | 'send' | 'xls' | 'star' | 'copy' | 'image' | 'folder' | 'file' | 'home' | 'up' | 'down' | 'zoom' | 'reload' | 'qmark' | 'smile' | 'drag' | 'camera' | 'unlock' | 'pointer' | 'movie' | 'money' | 'checkcircle' | 'exclaim' | 'list' | 'schedule' | 'shift' | 'comment' | 'notice' | 'cut' | 'paste' | 'save' | 'return' | 'zoomout' | 'zoomreset' | 'silhouette' | 'twoperson' | 'manager' | 'card' | 'nocard' | 'keyboard' | 'punchin' | 'punchout' | 'bank' | 'hierarchy' | 'status' | 'chevrons' | 'apply' | 'umbrella' | 'contract' | 'switch-user' | 'globe' | 'walk' | 'payment' | 'gift' | 'briefcase' | 'calcheck' | 'logout' | 'apps'",
+    "type": "ArIconName",
     "required": false,
     "description": "先頭の札のアイコン。",
     "default": "\"note\""
@@ -10695,8 +10723,8 @@
  },
  {
   "name": "ArBottomNav",
-  "version": "1.3.0",
-  "description": "スマホの下に固定するメニュー。アイコンと小さな名前を等分に並べ、今いるものをテーマ色で示す。\n子のある項目を押すと、メニューの上に子の段を出す（今の ARROW のスマホのフッター）。↑ キーで子の段へ、Escape で閉じる。\n並べきれない項目は右端の「メニュー」に入れ、押すと下から一覧（ArDrawer placement=\"bottom\"）を出す。",
+  "version": "1.4.0",
+  "description": "スマホの下に固定するメニュー。アイコンと小さな名前を等分に並べ、今いるものをテーマ色で示す。\n子のある項目を押すと、メニューの上に子の段を出す（今の ARROW のスマホのフッター）。↑ キーで子の段へ、Escape で閉じる。\n子の段を出している間は後ろを暗くして動かさず、押した項目だけを選んだ色にする（幕を押すと閉じる）。\n並べきれない項目は右端の「メニュー」に入れ、押すと下から一覧（ArDrawer placement=\"bottom\"）を出す。",
   "props": [
    {
     "name": "items",
@@ -10740,7 +10768,7 @@
    },
    {
     "name": "moreIcon",
-    "type": "'cal' | 'brief' | 'calc' | 'files' | 'mega' | 'bld' | 'users' | 'gear' | 'todo' | 'bell' | 'cd' | 'cl' | 'cr' | 'plus' | 'x' | 'pen' | 'trash' | 'more' | 'lock' | 'clock' | 'layers' | 'upload' | 'sheet' | 'print' | 'chart' | 'gantt' | 'check' | 'pin' | 'yen' | 'minus' | 'info' | 'alert' | 'moon' | 'play' | 'store' | 'grid' | 'eye' | 'note' | 'repeat' | 'menu' | 'user' | 'coffee' | 'grip' | 'undo' | 'redo' | 'layout' | 'panel' | 'search' | 'out' | 'eyeoff' | 'hand' | 'filter' | 'swap' | 'inbox' | 'help' | 'sort' | 'phone' | 'mail' | 'bug' | 'speaker' | 'hand2' | 'dl' | 'send' | 'xls' | 'star' | 'copy' | 'image' | 'folder' | 'file' | 'home' | 'up' | 'down' | 'zoom' | 'reload' | 'qmark' | 'smile' | 'drag' | 'camera' | 'unlock' | 'pointer' | 'movie' | 'money' | 'checkcircle' | 'exclaim' | 'list' | 'schedule' | 'shift' | 'comment' | 'notice' | 'cut' | 'paste' | 'save' | 'return' | 'zoomout' | 'zoomreset' | 'silhouette' | 'twoperson' | 'manager' | 'card' | 'nocard' | 'keyboard' | 'punchin' | 'punchout' | 'bank' | 'hierarchy' | 'status' | 'chevrons' | 'apply' | 'umbrella' | 'contract' | 'switch-user' | 'globe' | 'walk' | 'payment' | 'gift' | 'briefcase' | 'calcheck' | 'logout' | 'apps'",
+    "type": "ArIconName",
     "required": false,
     "description": "「メニュー」のアイコン（既定 menu）。",
     "default": "\"menu\""
@@ -11255,7 +11283,7 @@
    },
    {
     "name": "resultIcon",
-    "type": "'cal' | 'brief' | 'calc' | 'files' | 'mega' | 'bld' | 'users' | 'gear' | 'todo' | 'bell' | 'cd' | 'cl' | 'cr' | 'plus' | 'x' | 'pen' | 'trash' | 'more' | 'lock' | 'clock' | 'layers' | 'upload' | 'sheet' | 'print' | 'chart' | 'gantt' | 'check' | 'pin' | 'yen' | 'minus' | 'info' | 'alert' | 'moon' | 'play' | 'store' | 'grid' | 'eye' | 'note' | 'repeat' | 'menu' | 'user' | 'coffee' | 'grip' | 'undo' | 'redo' | 'layout' | 'panel' | 'search' | 'out' | 'eyeoff' | 'hand' | 'filter' | 'swap' | 'inbox' | 'help' | 'sort' | 'phone' | 'mail' | 'bug' | 'speaker' | 'hand2' | 'dl' | 'send' | 'xls' | 'star' | 'copy' | 'image' | 'folder' | 'file' | 'home' | 'up' | 'down' | 'zoom' | 'reload' | 'qmark' | 'smile' | 'drag' | 'camera' | 'unlock' | 'pointer' | 'movie' | 'money' | 'checkcircle' | 'exclaim' | 'list' | 'schedule' | 'shift' | 'comment' | 'notice' | 'cut' | 'paste' | 'save' | 'return' | 'zoomout' | 'zoomreset' | 'silhouette' | 'twoperson' | 'manager' | 'card' | 'nocard' | 'keyboard' | 'punchin' | 'punchout' | 'bank' | 'hierarchy' | 'status' | 'chevrons' | 'apply' | 'umbrella' | 'contract' | 'switch-user' | 'globe' | 'walk' | 'payment' | 'gift' | 'briefcase' | 'calcheck' | 'logout' | 'apps'",
+    "type": "ArIconName",
     "required": false,
     "description": "結果の札の頭のアイコン。"
    },
@@ -11734,7 +11762,7 @@
    },
    {
     "name": "icon",
-    "type": "'cal' | 'brief' | 'calc' | 'files' | 'mega' | 'bld' | 'users' | 'gear' | 'todo' | 'bell' | 'cd' | 'cl' | 'cr' | 'plus' | 'x' | 'pen' | 'trash' | 'more' | 'lock' | 'clock' | 'layers' | 'upload' | 'sheet' | 'print' | 'chart' | 'gantt' | 'check' | 'pin' | 'yen' | 'minus' | 'info' | 'alert' | 'moon' | 'play' | 'store' | 'grid' | 'eye' | 'note' | 'repeat' | 'menu' | 'user' | 'coffee' | 'grip' | 'undo' | 'redo' | 'layout' | 'panel' | 'search' | 'out' | 'eyeoff' | 'hand' | 'filter' | 'swap' | 'inbox' | 'help' | 'sort' | 'phone' | 'mail' | 'bug' | 'speaker' | 'hand2' | 'dl' | 'send' | 'xls' | 'star' | 'copy' | 'image' | 'folder' | 'file' | 'home' | 'up' | 'down' | 'zoom' | 'reload' | 'qmark' | 'smile' | 'drag' | 'camera' | 'unlock' | 'pointer' | 'movie' | 'money' | 'checkcircle' | 'exclaim' | 'list' | 'schedule' | 'shift' | 'comment' | 'notice' | 'cut' | 'paste' | 'save' | 'return' | 'zoomout' | 'zoomreset' | 'silhouette' | 'twoperson' | 'manager' | 'card' | 'nocard' | 'keyboard' | 'punchin' | 'punchout' | 'bank' | 'hierarchy' | 'status' | 'chevrons' | 'apply' | 'umbrella' | 'contract' | 'switch-user' | 'globe' | 'walk' | 'payment' | 'gift' | 'briefcase' | 'calcheck' | 'logout' | 'apps'",
+    "type": "ArIconName",
     "required": true,
     "description": "四角の中のアイコン。classic は今の ARROW のメニューの絵（白い地に灰色の線）を描く。"
    },
@@ -11822,7 +11850,7 @@
    },
    {
     "name": "icon",
-    "type": "'cal' | 'brief' | 'calc' | 'files' | 'mega' | 'bld' | 'users' | 'gear' | 'todo' | 'bell' | 'cd' | 'cl' | 'cr' | 'plus' | 'x' | 'pen' | 'trash' | 'more' | 'lock' | 'clock' | 'layers' | 'upload' | 'sheet' | 'print' | 'chart' | 'gantt' | 'check' | 'pin' | 'yen' | 'minus' | 'info' | 'alert' | 'moon' | 'play' | 'store' | 'grid' | 'eye' | 'note' | 'repeat' | 'menu' | 'user' | 'coffee' | 'grip' | 'undo' | 'redo' | 'layout' | 'panel' | 'search' | 'out' | 'eyeoff' | 'hand' | 'filter' | 'swap' | 'inbox' | 'help' | 'sort' | 'phone' | 'mail' | 'bug' | 'speaker' | 'hand2' | 'dl' | 'send' | 'xls' | 'star' | 'copy' | 'image' | 'folder' | 'file' | 'home' | 'up' | 'down' | 'zoom' | 'reload' | 'qmark' | 'smile' | 'drag' | 'camera' | 'unlock' | 'pointer' | 'movie' | 'money' | 'checkcircle' | 'exclaim' | 'list' | 'schedule' | 'shift' | 'comment' | 'notice' | 'cut' | 'paste' | 'save' | 'return' | 'zoomout' | 'zoomreset' | 'silhouette' | 'twoperson' | 'manager' | 'card' | 'nocard' | 'keyboard' | 'punchin' | 'punchout' | 'bank' | 'hierarchy' | 'status' | 'chevrons' | 'apply' | 'umbrella' | 'contract' | 'switch-user' | 'globe' | 'walk' | 'payment' | 'gift' | 'briefcase' | 'calcheck' | 'logout' | 'apps'",
+    "type": "ArIconName",
     "required": false,
     "description": "ベルのアイコン。既定は speaker。",
     "default": "\"speaker\""
@@ -12245,8 +12273,8 @@
  },
  {
   "name": "ArPeriodBox",
-  "version": "1.0.0",
-  "description": "期間の箱。1か月／半月／カスタムの切り替えと期間、中に決まり（スロット）、下に「適用」。\n期間は \"YYYY-MM-DD\" の start・end で受け渡し、1か月・半月を選ぶと月の初め〜末日、1〜15日／16日〜末日にそろえる。\n日付を直して1か月・半月に合わなくなったら「カスタム」に変える。形（range／nav）はデザインが選ぶ。",
+  "version": "1.1.0",
+  "description": "期間の箱。1か月／半月／カスタムの切り替えと期間、中に決まり（スロット）、下に「適用」。\n期間は \"YYYY-MM-DD\" の start・end で受け渡し、1か月・半月を選ぶと月の初め〜末日、1〜15日／16日〜末日にそろえる。\n日付を直して1か月・半月に合わなくなったら「カスタム」に変える。形（range／nav）はデザインが選ぶ。\n1.1：modes にカスタムがないときは、日付を打つ欄を出さず、月の切り替え（半月は前半・後半）と期間の文字（曜日・日数つき）を出す。",
   "props": [
    {
     "name": "modelValue",
@@ -12258,7 +12286,7 @@
     "name": "modes",
     "type": "readonly ArPeriodMode[]",
     "required": false,
-    "description": "出す切り替え（既定は 1か月・半月・カスタム。layout=\"nav\" ではカスタムを出さない）。",
+    "description": "出す切り替え（既定は 1か月・半月・カスタム。layout=\"nav\" ではカスタムを出さない）。\n1.1：カスタムを含まないときは、日付を打つ欄を出さず、月の切り替えと前半・後半で決める（打った日が使われないのに見えてしまうため）。",
     "default": "[\"month\", \"half\", \"custom\"]"
    },
    {
@@ -12335,6 +12363,12 @@
    "nav",
    "modes",
    "hint",
+   "fixed",
+   "period",
+   "tilde",
+   "date",
+   "weekday",
+   "days",
    "range",
    "body",
    "actions",
@@ -12509,7 +12543,7 @@
    },
    {
     "name": "icon",
-    "type": "'cal' | 'brief' | 'calc' | 'files' | 'mega' | 'bld' | 'users' | 'gear' | 'todo' | 'bell' | 'cd' | 'cl' | 'cr' | 'plus' | 'x' | 'pen' | 'trash' | 'more' | 'lock' | 'clock' | 'layers' | 'upload' | 'sheet' | 'print' | 'chart' | 'gantt' | 'check' | 'pin' | 'yen' | 'minus' | 'info' | 'alert' | 'moon' | 'play' | 'store' | 'grid' | 'eye' | 'note' | 'repeat' | 'menu' | 'user' | 'coffee' | 'grip' | 'undo' | 'redo' | 'layout' | 'panel' | 'search' | 'out' | 'eyeoff' | 'hand' | 'filter' | 'swap' | 'inbox' | 'help' | 'sort' | 'phone' | 'mail' | 'bug' | 'speaker' | 'hand2' | 'dl' | 'send' | 'xls' | 'star' | 'copy' | 'image' | 'folder' | 'file' | 'home' | 'up' | 'down' | 'zoom' | 'reload' | 'qmark' | 'smile' | 'drag' | 'camera' | 'unlock' | 'pointer' | 'movie' | 'money' | 'checkcircle' | 'exclaim' | 'list' | 'schedule' | 'shift' | 'comment' | 'notice' | 'cut' | 'paste' | 'save' | 'return' | 'zoomout' | 'zoomreset' | 'silhouette' | 'twoperson' | 'manager' | 'card' | 'nocard' | 'keyboard' | 'punchin' | 'punchout' | 'bank' | 'hierarchy' | 'status' | 'chevrons' | 'apply' | 'umbrella' | 'contract' | 'switch-user' | 'globe' | 'walk' | 'payment' | 'gift' | 'briefcase' | 'calcheck' | 'logout' | 'apps'",
+    "type": "ArIconName",
     "required": false,
     "description": "アイコン。省くと kind のアイコン（remix：出勤＝walk・退勤＝out・休憩開始＝coffee・休憩終了＝check）。"
    },
@@ -12594,7 +12628,7 @@
    },
    {
     "name": "icon",
-    "type": "'cal' | 'brief' | 'calc' | 'files' | 'mega' | 'bld' | 'users' | 'gear' | 'todo' | 'bell' | 'cd' | 'cl' | 'cr' | 'plus' | 'x' | 'pen' | 'trash' | 'more' | 'lock' | 'clock' | 'layers' | 'upload' | 'sheet' | 'print' | 'chart' | 'gantt' | 'check' | 'pin' | 'yen' | 'minus' | 'info' | 'alert' | 'moon' | 'play' | 'store' | 'grid' | 'eye' | 'note' | 'repeat' | 'menu' | 'user' | 'coffee' | 'grip' | 'undo' | 'redo' | 'layout' | 'panel' | 'search' | 'out' | 'eyeoff' | 'hand' | 'filter' | 'swap' | 'inbox' | 'help' | 'sort' | 'phone' | 'mail' | 'bug' | 'speaker' | 'hand2' | 'dl' | 'send' | 'xls' | 'star' | 'copy' | 'image' | 'folder' | 'file' | 'home' | 'up' | 'down' | 'zoom' | 'reload' | 'qmark' | 'smile' | 'drag' | 'camera' | 'unlock' | 'pointer' | 'movie' | 'money' | 'checkcircle' | 'exclaim' | 'list' | 'schedule' | 'shift' | 'comment' | 'notice' | 'cut' | 'paste' | 'save' | 'return' | 'zoomout' | 'zoomreset' | 'silhouette' | 'twoperson' | 'manager' | 'card' | 'nocard' | 'keyboard' | 'punchin' | 'punchout' | 'bank' | 'hierarchy' | 'status' | 'chevrons' | 'apply' | 'umbrella' | 'contract' | 'switch-user' | 'globe' | 'walk' | 'payment' | 'gift' | 'briefcase' | 'calcheck' | 'logout' | 'apps'",
+    "type": "ArIconName",
     "required": false,
     "description": "",
     "default": "\"clock\""
@@ -12741,7 +12775,7 @@
    },
    {
     "name": "icon",
-    "type": "'cal' | 'brief' | 'calc' | 'files' | 'mega' | 'bld' | 'users' | 'gear' | 'todo' | 'bell' | 'cd' | 'cl' | 'cr' | 'plus' | 'x' | 'pen' | 'trash' | 'more' | 'lock' | 'clock' | 'layers' | 'upload' | 'sheet' | 'print' | 'chart' | 'gantt' | 'check' | 'pin' | 'yen' | 'minus' | 'info' | 'alert' | 'moon' | 'play' | 'store' | 'grid' | 'eye' | 'note' | 'repeat' | 'menu' | 'user' | 'coffee' | 'grip' | 'undo' | 'redo' | 'layout' | 'panel' | 'search' | 'out' | 'eyeoff' | 'hand' | 'filter' | 'swap' | 'inbox' | 'help' | 'sort' | 'phone' | 'mail' | 'bug' | 'speaker' | 'hand2' | 'dl' | 'send' | 'xls' | 'star' | 'copy' | 'image' | 'folder' | 'file' | 'home' | 'up' | 'down' | 'zoom' | 'reload' | 'qmark' | 'smile' | 'drag' | 'camera' | 'unlock' | 'pointer' | 'movie' | 'money' | 'checkcircle' | 'exclaim' | 'list' | 'schedule' | 'shift' | 'comment' | 'notice' | 'cut' | 'paste' | 'save' | 'return' | 'zoomout' | 'zoomreset' | 'silhouette' | 'twoperson' | 'manager' | 'card' | 'nocard' | 'keyboard' | 'punchin' | 'punchout' | 'bank' | 'hierarchy' | 'status' | 'chevrons' | 'apply' | 'umbrella' | 'contract' | 'switch-user' | 'globe' | 'walk' | 'payment' | 'gift' | 'briefcase' | 'calcheck' | 'logout' | 'apps'",
+    "type": "ArIconName",
     "required": false,
     "description": "見出しの前の四角い箱のアイコン（淡いテーマ色の地）。"
    },
@@ -12804,7 +12838,7 @@
  },
  {
   "name": "ArShiftChart",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "description": "シフトのチャート。1行＝1人のバー（パターンの色・休憩は白い斜線）を、表示する時間の上に並べる。\nバーのドラッグで移動・両端で伸び縮み・休憩の移動と伸び縮み（ドラッグの間隔できざむ）、空いた行のドラッグで追加、提出（緑の点線の枠）からの追加。\n下に1時間ごとの人数・募集・不足の行。上に表示する時間・シフトに合わせる・ドラッグの間隔・印刷。読み取り専用・スマホ・印刷用の形を持つ。\nデータは製品の形（0:00 からの分）で受け取り、変えた結果はイベントで返す（保存は製品）。",
   "props": [
    {
@@ -13013,6 +13047,8 @@
    "toggle",
    "toolbar",
    "toolbar-label",
+   "range",
+   "fit",
    "toolbar-sep",
    "toolbar-space",
    "actions",
@@ -13194,7 +13230,7 @@
  },
  {
   "name": "ArShiftGrid",
-  "version": "1.1.0",
+  "version": "1.3.0",
   "description": "シフトのテーブル（日×人の格子）。シフトのテーブルタブの週・半月・月の表。\nマス（パターン色の淡い面と左の線。1日に2つのシフトは1行に1つずつ）とチャート（6時〜24時の帯。ドラッグで移動・伸縮・ほかの人／日へ移す・空いたマスで追加）。\n見出し（曜日の色・今日の印・鍵・目の印・押すと day-open）、イベントの行、人数と募集に対する不足の行、名前の列と見出しの固定、\n左のパターンの一覧（検索つき・マスへドラッグ）、列の幅の −／＋、ドラッグでの選択・オートフィル・右クリックの操作。\nキーボード：表にフォーカスして ↑↓←→（Shift で範囲）、⌘C／Ctrl+C コピー、⌘X 切り取り、⌘V 貼り付け、⌘Z 元に戻す、⌘⇧Z やり直す、Delete 削除、Enter 開く、Escape 解除。\n部品はデータを書き換えない。操作はすべてイベント（保存は製品）。マスは数百あるので、マスごとの部品は作らず、イベントは表でまとめて受ける。",
   "props": [
    {
@@ -13339,6 +13375,13 @@
     "type": "Partial<ArShiftGridLabels>",
     "required": false,
     "description": "画面の文字。",
+    "default": "{}"
+   },
+   {
+    "name": "tagTones",
+    "type": "Partial<Record<ArShiftGridTagKind, 'plan' | 'actual'>>",
+    "required": false,
+    "description": "マスの中の札（シ・休・勤など）の色。種類ごとに \"plan\"（シフトの側・青）か \"actual\"（勤怠の側・緑）。\n省いた種類は色のない札。シフト休憩を分けて持つ設定で、シフトの札と勤怠の札を色で分けるのに使う。",
     "default": "{}"
    }
   ],
@@ -13503,6 +13546,7 @@
    "line",
    "leave-mark",
    "detail",
+   "detail-tag",
    "detail-label",
    "avail",
    "track",
@@ -13530,7 +13574,7 @@
  },
  {
   "name": "ArShiftViewTable",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "シフトの閲覧タブの表（人×日。1日に複数の札・店舗名つき・凡例・今日の列・日ごとの合計の行）。\n名前の列と見出しは止まる。表の上に、説明・従業員の検索・列の幅（−／＋）・週／半月／月の切り替えを置ける。\nsize=\"sm\"（auto で幅 600px 未満）はスマホのカードの中の形：名前の列が細く、頭文字の丸を出さず、操作は縦に並ぶ。\nデータを並べるだけで API は呼ばない。期間・列の幅・検索の文字は v-model で受け渡す。",
   "props": [
    {
@@ -13979,7 +14023,7 @@
  },
  {
   "name": "ArTimeChart",
-  "version": "1.1.0",
+  "version": "1.3.0",
   "description": "時間の横棒のチャート。month は1日＝1行の1か月（勤怠の種類ごとの色の帯・上の線がシフト・下の線が深夜）、day は1日の内容ごとの行。\n帯に乗せると「種類・時間帯・時間数」の吹き出し。month の日付は押せる（select。その日の大きなチャートを開く）。\nキーボード：month の日付は Tab で移って Enter。行の読み上げに帯の中身（種類・時間帯）を含める。",
   "props": [
    {
@@ -14066,6 +14110,12 @@
     "required": false,
     "description": "month：1日の行の中を、stack と同じ積み上げで描く（tracks の順が下からの層。先頭が1段、2つ目から半段ずつ上に重ねる）。\nkind が shift の帯は下の細い線。表（日付の列・目盛り）はそのまま。",
     "default": "false"
+   },
+   {
+    "name": "columns",
+    "type": "readonly ArTimeChartColumn[]",
+    "required": false,
+    "description": "1.3：month の日付とチャートの間に並べる文字の列。行の cells から出す。\n画面が狭いとき（1200px 未満）は列を出さず、チャートだけにする（チャートが細くなりすぎないように）。"
    }
   ],
   "emits": [
@@ -14096,6 +14146,8 @@
    "grid",
    "head",
    "head-label",
+   "head-info",
+   "info-cell",
    "ticks",
    "tick",
    "row",
@@ -14103,6 +14155,7 @@
    "date",
    "weekday",
    "sub",
+   "info",
    "lane",
    "gridline",
    "bar",
@@ -14121,6 +14174,19 @@
     "type": "readonly string[]",
     "required": true,
     "description": "出すものの key の並び（v-model）。"
+   },
+   {
+    "name": "sortable",
+    "type": "boolean",
+    "required": false,
+    "description": "並べ替えできるようにする（1.2）。項目の左のつまみをドラッグ、または Alt+↑↓ で、同じまとまりの中で順番を入れ替え、update:order を出す。",
+    "default": "false"
+   },
+   {
+    "name": "order",
+    "type": "readonly string[]",
+    "required": false,
+    "description": "項目の順番（v-model:order。全部の key）。省くと groups の順。"
    },
    {
     "name": "groups",
@@ -14201,6 +14267,11 @@
     "description": ""
    },
    {
+    "name": "update:order",
+    "payload": "[keys: string[]]",
+    "description": ""
+   },
+   {
     "name": "apply",
     "payload": "[preset: ArViewOptionPreset]",
     "description": "保存した組み合わせを押した（update:modelValue も出す）。"
@@ -14238,6 +14309,7 @@
    "group",
    "group-title",
    "option",
+   "grip",
    "box",
    "text",
    "description",
@@ -14549,7 +14621,7 @@
    },
    {
     "name": "icon",
-    "type": "'cal' | 'brief' | 'calc' | 'files' | 'mega' | 'bld' | 'users' | 'gear' | 'todo' | 'bell' | 'cd' | 'cl' | 'cr' | 'plus' | 'x' | 'pen' | 'trash' | 'more' | 'lock' | 'clock' | 'layers' | 'upload' | 'sheet' | 'print' | 'chart' | 'gantt' | 'check' | 'pin' | 'yen' | 'minus' | 'info' | 'alert' | 'moon' | 'play' | 'store' | 'grid' | 'eye' | 'note' | 'repeat' | 'menu' | 'user' | 'coffee' | 'grip' | 'undo' | 'redo' | 'layout' | 'panel' | 'search' | 'out' | 'eyeoff' | 'hand' | 'filter' | 'swap' | 'inbox' | 'help' | 'sort' | 'phone' | 'mail' | 'bug' | 'speaker' | 'hand2' | 'dl' | 'send' | 'xls' | 'star' | 'copy' | 'image' | 'folder' | 'file' | 'home' | 'up' | 'down' | 'zoom' | 'reload' | 'qmark' | 'smile' | 'drag' | 'camera' | 'unlock' | 'pointer' | 'movie' | 'money' | 'checkcircle' | 'exclaim' | 'list' | 'schedule' | 'shift' | 'comment' | 'notice' | 'cut' | 'paste' | 'save' | 'return' | 'zoomout' | 'zoomreset' | 'silhouette' | 'twoperson' | 'manager' | 'card' | 'nocard' | 'keyboard' | 'punchin' | 'punchout' | 'bank' | 'hierarchy' | 'status' | 'chevrons' | 'apply' | 'umbrella' | 'contract' | 'switch-user' | 'globe' | 'walk' | 'payment' | 'gift' | 'briefcase' | 'calcheck' | 'logout' | 'apps'",
+    "type": "ArIconName",
     "required": false,
     "description": "",
     "default": "\"lock\""
@@ -14588,7 +14660,7 @@
    },
    {
     "name": "companyIcon",
-    "type": "'cal' | 'brief' | 'calc' | 'files' | 'mega' | 'bld' | 'users' | 'gear' | 'todo' | 'bell' | 'cd' | 'cl' | 'cr' | 'plus' | 'x' | 'pen' | 'trash' | 'more' | 'lock' | 'clock' | 'layers' | 'upload' | 'sheet' | 'print' | 'chart' | 'gantt' | 'check' | 'pin' | 'yen' | 'minus' | 'info' | 'alert' | 'moon' | 'play' | 'store' | 'grid' | 'eye' | 'note' | 'repeat' | 'menu' | 'user' | 'coffee' | 'grip' | 'undo' | 'redo' | 'layout' | 'panel' | 'search' | 'out' | 'eyeoff' | 'hand' | 'filter' | 'swap' | 'inbox' | 'help' | 'sort' | 'phone' | 'mail' | 'bug' | 'speaker' | 'hand2' | 'dl' | 'send' | 'xls' | 'star' | 'copy' | 'image' | 'folder' | 'file' | 'home' | 'up' | 'down' | 'zoom' | 'reload' | 'qmark' | 'smile' | 'drag' | 'camera' | 'unlock' | 'pointer' | 'movie' | 'money' | 'checkcircle' | 'exclaim' | 'list' | 'schedule' | 'shift' | 'comment' | 'notice' | 'cut' | 'paste' | 'save' | 'return' | 'zoomout' | 'zoomreset' | 'silhouette' | 'twoperson' | 'manager' | 'card' | 'nocard' | 'keyboard' | 'punchin' | 'punchout' | 'bank' | 'hierarchy' | 'status' | 'chevrons' | 'apply' | 'umbrella' | 'contract' | 'switch-user' | 'globe' | 'walk' | 'payment' | 'gift' | 'briefcase' | 'calcheck' | 'logout' | 'apps'",
+    "type": "ArIconName",
     "required": false,
     "description": ""
    },

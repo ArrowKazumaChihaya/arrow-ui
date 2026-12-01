@@ -181,7 +181,7 @@ export function inkOn(hex: string): "white" | "black" {
 export interface TipRow {
   label?: string;
   values: string[];
-  /** マスの中で時刻の前に置く1文字の札（休・予・勤・有・希）と、その種類（札の色分け）。 */
+  /** マスの中で時刻の前に置く1文字の札（シ・休・予・勤・有・提）と、その種類（札の色分け）。 */
   tag?: string;
-  kind?: "break" | "planBreak" | "punch" | "leave" | "avail";
+  kind?: "shift" | "break" | "planBreak" | "punch" | "leave" | "avail";
 }
