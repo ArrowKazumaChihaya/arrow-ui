@@ -631,3 +631,11 @@
 /* 勤怠の表で時刻を入力するときは、1行の高さを入力欄に合わせ、上下に並ぶ入力欄の間をあける（32px 固定のままだと 36px の入力欄が重なる） */
 [data-ar-design="remix"] .attendance_table_wrap .shift_time_col:has(> [data-ar="time-input"]):not([data-ui-fixed], [data-ui-fixed] *){height:auto;min-height:var(--ar-size-control-md)}
 [data-ar-design="remix"] .attendance_table_wrap .shift_time_col:has(> [data-ar="time-input"]) + .shift_time_col:not([data-ui-fixed], [data-ui-fixed] *){margin-top:6px}
+/* 勤怠の表の日ごとの操作（編集・削除／追加）の箱を、入力中の 36px のボタンが入る幅で取る（67px・32px のままだと入力中の行で ✓ と ＋ が重なる。全行同じ幅にして編集の開け閉めで列がずれないように） */
+[data-ar-design="remix"] .operation_daily_col.edit_delete:not([data-ui-fixed], [data-ui-fixed] *){width:calc(var(--ar-size-control-md) * 2 + 3px)}
+[data-ar-design="remix"] .operation_daily_col.add:not([data-ui-fixed], [data-ui-fixed] *){width:var(--ar-size-control-md)}
+/* 勤怠の表の時刻の列は、入力欄を開いても幅が変わらないように、最初から入力欄が入る幅にする（編集を押すと列が広がって表がずれていた） */
+@media(min-width:640px){
+[data-ar-design="remix"] .attendance_table_wrap th:is(.shift_start,.shift_end):not([data-ui-fixed], [data-ui-fixed] *){min-width:78px}
+[data-ar-design="remix"] .attendance_table_wrap th:is(.punch_start,.punch_end,.break_start,.break_end):not([data-ui-fixed], [data-ui-fixed] *){min-width:115px}
+}

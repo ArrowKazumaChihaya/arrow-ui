@@ -38,3 +38,9 @@
 [data-ar-design="remix"] [data-ar="tag"][data-kind="checkable"][data-state~="checked"]{background:var(--ar-accent);color:var(--ar-on-accent);text-shadow:var(--ar-on-accent-shadow)}
 [data-ar-design="remix"] button[data-ar="tag"]:focus-visible{outline:2px solid var(--ar-accent);outline-offset:2px}
 [data-ar-design="remix"] button[data-ar="tag"]:disabled{opacity:.45}
+/* 表のマスの中の札は、マスより長いときは折り返して全文を出す（1行のままだとマスの外へはみ出して切れる） */
+[data-ar-design="remix"] td [data-ar="tag"]{max-width:100%;height:auto;min-height:24px;padding-top:4px;padding-bottom:4px;white-space:normal;text-align:left;line-height:1.3}
+[data-ar-design="remix"] td [data-ar="tag"][data-size="sm"]{min-height:20px;padding-top:2px;padding-bottom:2px}
+[data-ar-design="remix"] td [data-ar="tag"][data-shape="pill"]{min-height:22px}
+[data-ar-design="remix"] td [data-ar="tag"][data-size="xs"]{min-height:16px;padding-top:1px;padding-bottom:1px}
+[data-ar-design="remix"] td [data-ar="tag"][data-shape="pill"][data-size="sm"]{min-height:18px}
