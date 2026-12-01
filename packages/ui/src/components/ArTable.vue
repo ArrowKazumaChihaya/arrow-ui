@@ -124,15 +124,20 @@ watch(
     if (hide.length) hiddenViewKeys.value = [...hiddenViewKeys.value, ...hide];
   },
 );
+/** だれの行か分かる列（コード・氏名・写真のある列）。表示内容で外せず、並べ替えでも動かさない。 */
+const isIdentityCol = (c: ArTableColumn<Row>) => c.kind === "code" || c.kind === "name" || !!c.avatar;
 const requiredViewKeys = computed(
-  () => new Set(props.columns.filter((c, index) => index === 0 || c.key === "actions").map(columnViewKey)),
+  () =>
+    new Set(
+      props.columns.filter((c, index) => index === 0 || c.key === "actions" || !!c.viewRequired || isIdentityCol(c)).map(columnViewKey),
+    ),
 );
 /** 並べ替えで動かせない列（先頭・止めた列・操作の列）。その場所に残し、ほかの列だけを入れ替える。 */
 const fixedViewKeys = computed(
   () =>
     new Set(
       props.columns
-        .filter((c, index) => index === 0 || !!c.sticky || c.key === "actions" || c.kind === "actions")
+        .filter((c, index) => index === 0 || !!c.sticky || c.key === "actions" || c.kind === "actions" || isIdentityCol(c))
         .map(columnViewKey),
     ),
 );
@@ -154,29 +159,31 @@ const viewOrderSetter = computed({
   set: (keys: string[]) => (viewOrder.value = keys.filter((k) => k !== "avatar")),
 });
 /** 表示内容の項目の順（並べ替えの v-model:order）。 */
-const viewOrderAll = computed(() => [...new Set(orderedColumns.value.map(columnViewKey)), "avatar"]);
+const viewOrderAll = computed(() => [
+  ...new Set(orderedColumns.value.flatMap((c) => (c.avatar ? ["avatar", columnViewKey(c)] : [columnViewKey(c)]))),
+]);
 const viewGroups = computed<ArViewOptionGroup[]>(() => {
+  // サムネイルは写真のある列（氏名）のすぐ前に置く（一番下に別に置かない）。
+  const avatarOption = { key: "avatar", label: props.viewOptionsLabels.avatar ?? "サムネイル", fixed: true };
   const options = [
     ...new Map(
       orderedColumns.value
         .filter((c) => c.key !== "actions")
-        .map((c) => [
-          columnViewKey(c),
-          {
-            key: columnViewKey(c),
-            label: groupOf(c)?.title ?? c.title ?? c.key,
-            disabled: requiredViewKeys.value.has(columnViewKey(c)),
-            fixed: fixedViewKeys.value.has(columnViewKey(c)),
-          },
+        .flatMap((c) => [
+          ...(c.avatar ? ([["avatar", avatarOption]] as const) : []),
+          [
+            columnViewKey(c),
+            {
+              key: columnViewKey(c),
+              label: groupOf(c)?.title ?? c.title ?? c.key,
+              disabled: requiredViewKeys.value.has(columnViewKey(c)),
+              fixed: fixedViewKeys.value.has(columnViewKey(c)),
+            },
+          ] as const,
         ]),
     ).values(),
   ];
-  return [
-    { label: props.viewOptionsLabels.columns ?? "表示項目", options },
-    ...(props.columns.some((c) => !!c.avatar)
-      ? [{ options: [{ key: "avatar", label: props.viewOptionsLabels.avatar ?? "サムネイル" }] }]
-      : []),
-  ];
+  return [{ label: props.viewOptionsLabels.columns ?? "表示項目", options }];
 });
 const viewShown = computed({
   get: () =>
@@ -224,7 +231,9 @@ const head = computed(() => {
     } else
       top.push({ kind: "col", key: c.key, col: c, rowspan: two ? 2 : 1, collapsed: g?.collapsible ? g : undefined });
   }
-  return { two, top, bottom };
+  // 開け閉めできるまとまりがある表は、閉じていても2段の高さにする（開け閉めで見出しの高さが変わらないように）。
+  const tall = !two && list.some((c) => !!groupOf(c)?.collapsible);
+  return { two, tall, top, bottom };
 });
 const headSpan = computed(() => (head.value.two ? 2 : undefined));
 /** まとまりの最初の列（左に線）。 */
@@ -1079,7 +1088,7 @@ const colspan = computed(
           />
           <col v-if="hasActions" data-col="actions" :style="actionsColWidth" />
         </colgroup>
-        <thead data-part="head" :data-tiers="head.two ? 2 : undefined">
+        <thead data-part="head" :data-tiers="head.two ? 2 : head.tall ? 'closed' : undefined">
           <tr>
             <th v-if="handleColumn" data-part="header-cell" data-col="drag" scope="col" :rowspan="headSpan">
               <span data-ar-visually-hidden>{{ L.dragHandle }}</span>

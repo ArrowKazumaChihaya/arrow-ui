@@ -47,8 +47,11 @@ export interface ArRichTextEditorProps {
   variables?: readonly ArVariableGroup[];
   /** 変数のボタンの文字（「ARROWの変数」「ARROW 差し込み項目」など）。 */
   variablesLabel?: string;
-  /** 変数の選び方。省くとデザインの形（forms.ArRichTextEditor.variables）。 */
-  variablesPlacement?: "inline" | "menu";
+  /**
+   * 変数の選び方。省くとデザインの形（forms.ArRichTextEditor.variables）。
+   * "arrow"：ARROW の印のボタン（ArVariablePanel の menu）。押すとまとまりが横に並び、まとまりを押すと変数の一覧（自作書類の「ARROWの変数」と同じ選び方。探す欄もある）。
+   */
+  variablesPlacement?: "inline" | "menu" | "arrow";
   /** inline のとき、変数のパネルを開いておく（v-model:variablesOpen）。 */
   variablesOpen?: boolean;
   /** inline のパネルの下の説明（「押すと、入力していた場所に差し込みます」など）。 */

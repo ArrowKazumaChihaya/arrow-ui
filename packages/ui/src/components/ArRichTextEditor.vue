@@ -590,6 +590,16 @@ const bodyStyle = computed(() => ({ minHeight: props.minHeight, maxHeight: props
     >
       <template v-for="t in tools" :key="t.key">
         <span v-if="t.tool === '|' || t.tool === 'spacer'" data-part="separator" :data-kind="t.tool === 'spacer' ? 'spacer' : undefined" aria-hidden="true" />
+        <ArVariablePanel
+          v-else-if="t.tool === 'variables' && placement === 'arrow'"
+          layout="menu"
+          data-tool="variables"
+          :groups="variables"
+          :title="variablesLabel"
+          :description="variablesNote"
+          :disabled="!editable"
+          @insert="insertVariable"
+        />
         <button
           v-else
           type="button"

@@ -8,6 +8,8 @@
 import { computed, nextTick, ref, watch } from "vue";
 import ArIcon from "./ArIcon.vue";
 import ArEmpty from "./ArEmpty.vue";
+import ArFloat from "../internal/ArFloat.vue";
+import { froalaGlyphs, lineGlyphs } from "../internal/editorGlyphs";
 import { useDesignForm, useId } from "../provider/context";
 import type { ArVariableGroup, ArVariableItem, ArVariablePanelProps } from "./ArVariablePanel.contract";
 
@@ -85,6 +87,74 @@ const shown = computed(() =>
     ? filtered.value.filter((f) => f.group.key === tabKey.value)
     : filtered.value.filter((f) => f.items.length > 0),
 );
+
+/* menu：ARROW の印のボタンと浮かぶメニュー（まとまりを横に並べ、押したまとまりの変数を縦に出す） */
+const mark = froalaGlyphs.variables!;
+const caret = lineGlyphs.caret!;
+const menuOpen = ref(false);
+const triggerEl = ref<HTMLElement | null>(null);
+const menuFloat = ref<InstanceType<typeof ArFloat> | null>(null);
+const menuGroup = ref<string | null>(null);
+const menuPanel = () => (menuFloat.value?.panel as HTMLElement | null | undefined) ?? null;
+/** メニューの一覧：探す言葉があれば全部のまとまりから、なければ押したまとまりだけ。 */
+const menuShown = computed(() =>
+  q.value.trim()
+    ? filtered.value.filter((f) => f.items.length > 0)
+    : filtered.value.filter((f) => f.group.key === menuGroup.value),
+);
+function focusIn(selector: string) {
+  void nextTick(() => menuPanel()?.querySelector<HTMLElement>(selector)?.focus());
+}
+function openMenu() {
+  if (props.disabled) return;
+  menuOpen.value = true;
+  menuGroup.value = null;
+  setQuery("");
+  focusIn('[data-part="group-button"]');
+}
+function closeMenu(refocus = false) {
+  menuOpen.value = false;
+  menuGroup.value = null;
+  if (refocus) triggerEl.value?.focus();
+}
+function toggleMenu() {
+  if (menuOpen.value) closeMenu();
+  else openMenu();
+}
+function toggleMenuGroup(key: string) {
+  menuGroup.value = menuGroup.value === key ? null : key;
+  if (menuGroup.value) focusIn('[data-part="items"] [data-part="item"]');
+}
+function pickFromMenu(it: ArVariableItem, g: ArVariableGroup) {
+  pick(it, g);
+  closeMenu();
+}
+/** メニューの中のキー：まとまりは ←→、一覧は ↑↓、Escape で閉じてボタンへ戻る。 */
+function onMenuKey(e: KeyboardEvent) {
+  const panel = menuPanel();
+  if (!panel) return;
+  if (e.key === "Escape") {
+    e.preventDefault();
+    closeMenu(true);
+    return;
+  }
+  const active = document.activeElement as HTMLElement | null;
+  const part = active?.getAttribute("data-part");
+  const groupsList = [...panel.querySelectorAll<HTMLElement>('[data-part="group-button"]')];
+  const itemsList = [...panel.querySelectorAll<HTMLElement>('[data-part="items"] [data-part="item"]')];
+  if (part === "group-button" && (e.key === "ArrowRight" || e.key === "ArrowLeft")) {
+    e.preventDefault();
+    const i = groupsList.indexOf(active!);
+    groupsList[(i + (e.key === "ArrowRight" ? 1 : -1) + groupsList.length) % groupsList.length]?.focus();
+  } else if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+    if (!itemsList.length) return;
+    e.preventDefault();
+    const i = part === "item" ? itemsList.indexOf(active!) : -1;
+    const next = e.key === "ArrowDown" ? Math.min(i + 1, itemsList.length - 1) : i - 1;
+    if (next < 0) (panel.querySelector<HTMLElement>('[data-part="search-input"]') ?? groupsList[0])?.focus();
+    else itemsList[next]?.focus();
+  }
+}
 const none = computed(() => shown.value.every((f) => f.items.length === 0));
 
 const tokenOf = (it: ArVariableItem) => it.token ?? `{{ $${it.key} }}`;
@@ -105,6 +175,75 @@ const emptyText = computed(() => props.labels.empty.replace("{q}", q.value.trim(
     role="group"
     :aria-label="title ?? labels.tabs"
   >
+    <template v-if="layout === 'menu'">
+      <button
+        ref="triggerEl"
+        type="button"
+        data-part="trigger"
+        :data-state="menuOpen ? 'open' : undefined"
+        aria-haspopup="menu"
+        :aria-expanded="menuOpen"
+        :aria-controls="menuOpen ? `${id}-menu` : undefined"
+        :title="title ?? labels.tabs"
+        :disabled="disabled"
+        @mousedown.prevent
+        @click="toggleMenu"
+      >
+        <svg data-part="trigger-mark" :viewBox="mark.viewBox" aria-hidden="true" focusable="false" v-html="mark.body" />
+        <span v-if="title" data-part="trigger-label">{{ title }}</span>
+        <svg data-part="caret" viewBox="0 0 24 24" aria-hidden="true" focusable="false" v-html="caret.body" />
+      </button>
+      <ArFloat ref="menuFloat" :open="menuOpen" :anchor="triggerEl" placement="bottom-start" :offset="4" ar="variable-menu" :role="undefined" @close="(r: string) => closeMenu(r === 'escape')">
+        <div :id="`${id}-menu`" data-part="menu" :aria-label="title ?? labels.tabs" role="group" @keydown="onMenuKey" @mousedown="($event.target as HTMLElement).closest('input') || $event.preventDefault()">
+          <div data-part="groups" role="menubar" :aria-label="labels.tabs">
+            <button
+              v-for="f in filtered"
+              :key="f.group.key"
+              type="button"
+              role="menuitem"
+              data-part="group-button"
+              :data-state="menuGroup === f.group.key && !q.trim() ? 'open' : undefined"
+              aria-haspopup="menu"
+              :aria-expanded="menuGroup === f.group.key && !q.trim()"
+              @click="setQuery(''), toggleMenuGroup(f.group.key)"
+            >
+              {{ f.group.label }}<svg data-part="caret" viewBox="0 0 24 24" aria-hidden="true" focusable="false" v-html="caret.body" />
+            </button>
+          </div>
+          <label v-if="showSearch" data-part="search">
+            <ArIcon line name="search" data-part="search-icon" />
+            <input
+              data-part="search-input"
+              type="search"
+              :value="q"
+              :placeholder="labels.searchPlaceholder"
+              :aria-label="labels.search"
+              @input="setQuery(($event.target as HTMLInputElement).value)"
+            />
+          </label>
+          <div v-if="menuShown.length || q.trim()" data-part="items" role="menu" :style="maxHeight ? { maxHeight } : undefined">
+            <template v-for="f in menuShown" :key="f.group.key">
+              <div v-if="q.trim()" data-part="group-label">{{ f.group.label }}</div>
+              <button
+                v-for="it in f.items"
+                :key="it.key"
+                type="button"
+                role="menuitem"
+                data-part="item"
+                :title="it.description"
+                :aria-label="insertLabel(it)"
+                @click="pickFromMenu(it, f.group)"
+              >
+                <span data-part="item-label">{{ it.label }}</span>
+              </button>
+            </template>
+            <ArEmpty v-if="q.trim() && !menuShown.length" data-part="empty" role="status" size="sm" icon="search" :text="emptyText" />
+          </div>
+          <div v-if="description || $slots.note" data-part="note"><slot name="note">{{ description }}</slot></div>
+        </div>
+      </ArFloat>
+    </template>
+
     <div v-if="layout === 'list' && (title || description || showSearch || $slots.head)" data-part="head">
       <b v-if="title" data-part="title">{{ title }}</b>
       <span v-if="description" data-part="description">{{ description }}</span>
@@ -160,6 +299,7 @@ const emptyText = computed(() => props.labels.empty.replace("{q}", q.value.trim(
     </div>
 
     <div
+      v-if="layout !== 'menu'"
       :id="`${id}-body`"
       data-part="body"
       :role="layout === 'chips' ? 'tabpanel' : undefined"

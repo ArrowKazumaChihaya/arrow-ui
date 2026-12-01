@@ -112,8 +112,8 @@
 [data-ar-design="remix"] [data-ar="table"][data-variant="board"] th[data-person="single"]:first-child{padding-left:12px}
 [data-ar-design="remix"] [data-ar="table"][data-variant="board"] td [data-part="person"][data-single]{gap:10px}
 [data-ar-design="remix"] [data-ar="table"][data-variant="board"] td [data-part="person"][data-single]>[data-part="name"]>b{font-weight:900}
-/* board の行の右端の操作：上にそろえ、文字のボタン（「シフトに入れる」）とアイコンのボタンの間は 4px */
-[data-ar-design="remix"] [data-ar="table"][data-variant="board"] td>[data-part="actions"]{align-items:flex-start}
+/* board の行の右端の操作：高さの違うボタン（文字のボタンと四角のアイコンのボタン）も中央にそろえ、文字のボタン（「シフトに入れる」）とアイコンのボタンの間は 4px */
+[data-ar-design="remix"] [data-ar="table"][data-variant="board"] td>[data-part="actions"]{align-items:center}
 [data-ar-design="remix"] [data-ar="table"][data-variant="board"] td>[data-part="actions"]>[data-ar="button"]:not([data-icon-only])+[data-ar="button"]{margin-left:2px}
 [data-ar-design="remix"] [data-ar="table"] [data-part="header-cell"][data-col="select"]>[data-part="select-text"]{margin-right:6px;font-size:calc(12px * var(--ar-font-scale, 1))}
 /* 行の並べ替え（シフトパターンの一覧と同じ）：左に 24px のつまみの列（⠿ 15px・text-faint・つかむ手のカーソル）。運んでいる行は淡いテーマ色、置く所はテーマ色の線 */
@@ -134,6 +134,9 @@
 /* 2段の見出し（給与一覧）：上の段のまとまりは中央・左に acc-line の線・下に acc-line、下の段は右寄せの 600。合計の列の見出しは acc-100、セルは acc-25。
    2段の見出しの行は 34px ずつ。押すと開くボタンは ∨／› 14px＋名前＋10.5px 600 mute の「閉じる／内訳」 */
 [data-ar-design="remix"] [data-ar="table"] thead[data-tiers="2"]>tr{height:38px}
+/* 開け閉めできるまとまりが全部閉じている見出し：開いた時（2段）と同じ高さにして、開け閉めで高さを変えない */
+[data-ar-design="remix"] [data-ar="table"] thead[data-tiers="closed"]>tr{height:76px}
+[data-ar-design="remix"] [data-ar="table"][data-density="compact"] thead[data-tiers="closed"]>tr{height:60px}
 [data-ar-design="remix"] [data-ar="table"] th[data-group-cell]{padding:0 8px;border-bottom:1px solid var(--ar-accent-line)}
 [data-ar-design="remix"] [data-ar="table"] :is(th,td)[data-group-start]{border-left:1px solid var(--ar-accent-line)}
 [data-ar-design="remix"] [data-ar="table"] :is(tbody,tfoot) td[data-group-start]{border-left-color:var(--ar-color-border-subtle)}

@@ -35,9 +35,11 @@ export interface ArVariablePanelProps {
    * 形。
    * list：まとまりの見出しの下に「＋ 名前」の行を並べる縦のパネル（書類集計の自作書類の右の「ARROWの変数」）。
    * chips：上にまとまりのタブと探す欄、下に「＋ 名前」の札を並べる（通知のメールテンプレートの「ARROW 差し込み項目」）。
+   * menu：ARROW の印のボタンだけを置き、押すと浮かぶメニューにまとまり（会社情報・社員情報…）を横に並べ、まとまりを押すとその変数の一覧を出す
+   *   （自作書類の Froala の「ARROWの変数」と同じ選び方）。選ぶと入れてメニューを閉じる。探す欄に入れると全部のまとまりから探す。
    */
-  layout?: "list" | "chips";
-  /** 上の題（list の「ARROWの変数」）。chips では出さない。 */
+  layout?: "list" | "chips" | "menu";
+  /** 上の題（list の「ARROWの変数」）。chips では出さない。menu ではボタンの名前（印の右の文字と読み上げ）。 */
   title?: string;
   /** 題の下の説明（「押すと、本文のカーソルの位置に入ります。」など）。chips では札の下に出す。 */
   description?: string;
@@ -91,4 +93,11 @@ export type ArVariablePanelPart =
   | "item-icon"
   | "item-label"
   | "empty"
-  | "note";
+  | "note"
+  | "trigger"
+  | "trigger-mark"
+  | "trigger-label"
+  | "menu"
+  | "groups"
+  | "group-button"
+  | "items";

@@ -142,6 +142,8 @@ export interface ArTableColumn<Row> {
   show?: "open" | "closed";
   /** 表示内容（viewOptions）で、最初は隠しておく列（選べば出す）。今までの列は省いて、いつもどおり最初から出す。 */
   viewHidden?: boolean;
+  /** 表示内容（viewOptions）で隠せない列（いつも出す。入力中の列など。隠していた列でもこの間は出す）。 */
+  viewRequired?: boolean;
   /** まとまりの合計の列（淡いテーマ色の地。見出しは少し濃く）。 */
   total?: boolean;
   /** この列の見出しを、まとまりを開け閉めするボタンにする（columnGroups の key。年調の「合計」→ 月ごとの列）。 */
