@@ -628,3 +628,6 @@
 /* 表の行の中の入力欄・選択欄は、包む入れ物（.no_drag は文字の行、.row は塊）によって上端が約2pxずれていた（カスタム情報の追加の行）。入れ物の行の高さを 0 にして入力欄の上端をそろえる */
 [data-ar-design="remix"] td :is(.no_drag,.row):has(> :is([data-ar="text-input"],[data-ar="select"],[data-ar="date-input"],[data-ar="time-input"],[data-ar="duration-input"]):only-child):not([data-ui-fixed], [data-ui-fixed] *){display:block;line-height:0}
 [data-ar-design="remix"] td :is(.no_drag,.row) > :is([data-ar="text-input"],[data-ar="select"],[data-ar="date-input"],[data-ar="time-input"],[data-ar="duration-input"]):only-child:not([data-ui-fixed], [data-ui-fixed] *){line-height:normal;vertical-align:top}
+/* 勤怠の表で時刻を入力するときは、1行の高さを入力欄に合わせ、上下に並ぶ入力欄の間をあける（32px 固定のままだと 36px の入力欄が重なる） */
+[data-ar-design="remix"] .attendance_table_wrap .shift_time_col:has(> [data-ar="time-input"]):not([data-ui-fixed], [data-ui-fixed] *){height:auto;min-height:var(--ar-size-control-md)}
+[data-ar-design="remix"] .attendance_table_wrap .shift_time_col:has(> [data-ar="time-input"]) + .shift_time_col:not([data-ui-fixed], [data-ui-fixed] *){margin-top:6px}

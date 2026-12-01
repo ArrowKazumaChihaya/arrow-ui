@@ -283,3 +283,6 @@
 [data-ar-design="remix"] td [data-ar="time-input"][data-size="sm"]>[data-part="day-toggle"]:not([data-ui-fixed] *){padding:0 7px;font-size:calc(11px * var(--ar-font-scale, 1))}
 [data-ar-design="remix"] td [data-ar="duration-input"][data-size="sm"]:not([data-ui-fixed] *){font-size:calc(12px * var(--ar-font-scale, 1))}
 [data-ar-design="remix"] td [data-ar="duration-input"][data-size="sm"]>input:not([data-ui-fixed] *){width:48px;height:var(--ar-size-control-md);border-radius:10px;font-size:calc(14px * var(--ar-font-scale, 1))}
+/* 入力中の行（表の行に入力欄がある）のボタンは、入力欄と同じ高さにそろえ、アイコンだけのボタンは同じ大きさの正方形にする */
+[data-ar-design="remix"] tr:has(> td :is([data-ar="time-input"],[data-ar="text-input"],[data-ar="select"],[data-ar="tree-select"],[data-ar="date-input"],[data-ar="duration-input"])) > td [data-ar="button"][data-size="sm"]:not([data-ui-fixed] *){height:var(--ar-size-control-md);border-radius:10px}
+[data-ar-design="remix"] tr:has(> td :is([data-ar="time-input"],[data-ar="text-input"],[data-ar="select"],[data-ar="tree-select"],[data-ar="date-input"],[data-ar="duration-input"])) > td [data-ar="button"][data-size="sm"][data-icon-only]:not([data-ui-fixed] *){width:var(--ar-size-control-md);min-width:var(--ar-size-control-md);padding:0}
