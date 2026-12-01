@@ -134,6 +134,9 @@ describe("ArShiftChart", () => {
     expect(spans).toHaveLength(2);
     expect(spans[0]!.attributes("data-tip")).toBe("09:40〜10:20 2人");
     expect(spans[1]!.attributes("data-join")).toBeDefined();
+    // つながった境目は、左の帯の右の角も丸めない（角丸と角張った角が混ざらない）。
+    expect(spans[0]!.attributes("data-join-next")).toBeDefined();
+    expect(spans[1]!.attributes("data-join-next")).toBeUndefined();
     const cells = w.findAll('[data-kind="count"] [data-part="cell"]');
     // 9時台は 9:40 からの不足があるので不足（真ん中の 9:30 だけを見ない）。11時台は不足なし。
     expect(cells.map((c) => c.attributes("data-tone"))).toEqual(["short", "short", "ok"]);

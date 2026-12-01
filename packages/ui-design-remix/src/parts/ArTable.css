@@ -283,3 +283,5 @@
 [data-ar-design="remix"] td [data-ar="time-input"]:not([data-size="lg"]):not([data-ui-fixed] *){height:var(--ar-size-control-sm);border-radius:9px}
 [data-ar-design="remix"] td [data-ar="time-input"]:not([data-size="lg"])>[data-part="input"]:not([data-ui-fixed] *){width:60px;font-size:calc(13px * var(--ar-font-scale, 1))}
 [data-ar-design="remix"] td [data-ar="time-input"]:not([data-size="lg"])>[data-part="day-toggle"]:not([data-ui-fixed] *){padding:0 6px;font-size:calc(10.5px * var(--ar-font-scale, 1))}
+[data-ar-design="remix"] td [data-ar="duration-input"]:not([data-size="lg"]):not([data-ui-fixed] *){font-size:calc(11.5px * var(--ar-font-scale, 1))}
+[data-ar-design="remix"] td [data-ar="duration-input"]:not([data-size="lg"])>input:not([data-ui-fixed] *){width:44px;height:var(--ar-size-control-sm);border-radius:9px;font-size:calc(13px * var(--ar-font-scale, 1))}

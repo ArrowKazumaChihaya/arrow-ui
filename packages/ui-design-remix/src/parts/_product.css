@@ -629,3 +629,4 @@
 /* 表の上の操作欄（非表示の項目を表示など）は、角丸で切り取る表の枠の隅に付くと角が欠けていた（勤務形態・手当控除）。枠の内側へ4px寄せる */
 [data-ar-design="remix"] .table_component>[data-ui-part="actions"]:not([data-ui-fixed], [data-ui-fixed] *){padding:4px 4px 0}
 [data-ar-design="remix"] .table_component>.pagination_wrap:not([data-ui-fixed], [data-ui-fixed] *){padding:0 4px 4px}
+[data-ar-design="remix"] .branches_table_wrap .branch_control_wrap:not([data-ui-fixed], [data-ui-fixed] *){padding:4px 4px 0}
