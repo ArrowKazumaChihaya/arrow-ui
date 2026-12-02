@@ -695,3 +695,13 @@
 [data-ar-design="remix"] :is(td.drag_handle,.drag_icon_wrap):not(.drag_icon_idle):not([data-ui-fixed], [data-ui-fixed] *){cursor:grab}
 /* 勤怠詳細のタブ（勤怠表・集計・備考）で1行の高さをそろえる：選ぶ欄（36px）の入る高さを下限にする（集計だけ低かった）。 */
 [data-ar-design="remix"] .attendance_table_wrap tbody tr:not([data-ui-fixed], [data-ui-fixed] *){height:calc(var(--ar-size-control-md, 36px) + 7px)}
+/* 店舗の列は中身（選んだ店舗の名前の長さ）で広がらない：列の幅の中に収めて、長い名前は省略する（追加・編集で列幅が変わっていた）。 */
+[data-ar-design="remix"] .attendance_table_wrap .branch_id_col:not([data-ui-fixed], [data-ui-fixed] *){contain:inline-size;min-width:0}
+/* 1日に店舗が2つ以上ある行は、1行の高さをボタン（36px）＋上下4pxにして、上下のボタンどうし・区切りの線とボタンが触れないようにする。 */
+[data-ar-design="remix"] .attendance_table_wrap tbody tr:has(.operation_branchly_col + .operation_branchly_col):not([data-ui-fixed], [data-ui-fixed] *),
+[data-ar-design="remix"] .attendance_table_wrap tbody tr:has(.branch_id_col + .branch_id_col):not([data-ui-fixed], [data-ui-fixed] *){--att-line:calc(var(--ar-size-control-md) + 8px)}
+/* 日付・店舗は、高さを部品から決めない表（備考タブなど）でも1行分の高さをとり、1行目の中央に置く（備考タブだけ左上に寄っていた）。 */
+[data-ar-design="remix"] .attendance_table_wrap :is(.date_col,.branch_id_col):not([data-ui-fixed], [data-ui-fixed] *){min-height:var(--att-line)}
+[data-ar-design="remix"] .attendance_table_wrap .branch_id_col:not([data-ui-fixed], [data-ui-fixed] *){line-height:var(--att-line)}
+/* 店舗が1つの会社の管理者には店舗を選ぶ欄を出さない（空の置き場所だけになる）。その置き場所が1行分と間隔を取り、タブの下などに間が空いていたので、置き場所ごと消す。 */
+[data-ar-design="remix"] :is(.branch_selector_page_component,.branch_selector_component):has(.branch_selector_blank):not(:has(.branch_selector_wrap)):not([data-ui-fixed], [data-ui-fixed] *){display:none}
