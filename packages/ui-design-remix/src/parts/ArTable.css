@@ -296,3 +296,4 @@
 [data-ar-design="remix"] [data-ar="table"] tr[data-part="row"][data-span-continue]>td[data-part="cell"]:not([rowspan]){border-bottom-color:transparent}
 /* シフト募集・一括登録の「まとめて入れる」欄の中の表は、外の点線の枠と二重にならないよう枠を描かない。 */
 [data-ar-design="remix"] [data-bulk-apply] [data-ar="table"]>[data-part="viewport"]{border:0;border-radius:0;background:transparent}
+[data-ar-design="remix"] [data-bulk-apply] [data-ar="table"]>[data-part="viewport"]>[data-part="table"]{border:0;border-radius:0}
