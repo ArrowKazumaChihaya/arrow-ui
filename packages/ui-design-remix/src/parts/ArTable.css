@@ -250,7 +250,11 @@
 /* 追加ボタンの行（before-rows）も入力の行と同じ高さにする（押すと追加ボタンの場所が入力の行になるので、高さが変わると表が動いて見えた）。 */
 [data-ar-design="remix"] [data-ar="table"][data-input-rows]:not([data-variant="board"]) tbody[data-part="before-rows"]>tr{height:calc(var(--ar-size-control-md, 36px) + 10px)}
 [data-ar-design="remix"] [data-ar="table"][data-input-rows]:not([data-variant="board"]) tbody[data-part="before-rows"]>tr>td{padding-top:0;padding-bottom:0}
-[data-ar-design="remix"] [data-ar="table"][data-variant="board"] tbody[data-part="before-rows"]>tr>td{padding-top:4px;padding-bottom:4px}
+[data-ar-design="remix"] [data-ar="table"][data-variant="board"] tbody[data-part="before-rows"]>tr{height:50px}
+[data-ar-design="remix"] [data-ar="table"][data-variant="board"][data-density="compact"] tbody[data-part="before-rows"]>tr{height:46px}
+[data-ar-design="remix"] [data-ar="table"][data-variant="board"] tbody[data-part="before-rows"]>tr>td{padding-top:0;padding-bottom:0}
+/* 入力の行の指定がない表（box など）は、入力の行と同じ上下4pxにする（入力欄36px＋4px×2）。 */
+[data-ar-design="remix"] [data-ar="table"]:not([data-input-rows]):not([data-variant="board"]) tbody[data-part="before-rows"]>tr>td{padding-top:4px;padding-bottom:4px}
 /* 編集・追加しても行の高さを変えない：入力（30px）の欄は上下の余白を詰めて、表示中の行（複数行は1行36px、compact は36px）に収める */
 [data-ar-design="remix"] [data-ar="table"] td[data-part="cell"][data-editing]{padding-top:3px;padding-bottom:3px}
 [data-ar-design="remix"] [data-ar="table"] tr[data-part="row"][data-line]>td[data-line-cell][data-editing]{padding-top:3px;padding-bottom:3px}
