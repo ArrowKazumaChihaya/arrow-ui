@@ -1,4 +1,4 @@
-/* @covers ArTable 1.10.0 */
+/* @covers ArTable 1.11.0 */
 /* ArTable（box＝.lst/.lr：外枠 角丸12・線、見出し34・行44。board＝シフト画面の .v-tr：外枠なし、角の丸い見出し・行50・合計の帯） */
 [data-ar-design="remix"] [data-ar="table"]{font-feature-settings:"palt" 1;color:var(--ar-color-text);font-size:calc(13px * var(--ar-font-scale, 1));line-height:1.5}
 [data-ar-design="remix"] [data-ar="table"]>[data-part="viewport"]:focus-visible{outline:2px solid var(--ar-accent);outline-offset:2px}
@@ -286,8 +286,8 @@
 /* 表の中の小さいボタン（行の編集・削除・追加・実行・キャンセルなど）は、入力欄と同じ 36px にそろえ、アイコンだけのボタンは同じ大きさの正方形にする（入力中の行だけ大きいと、行ごとに大きさが違って見える） */
 [data-ar-design="remix"] td [data-ar="button"][data-size="sm"]:not([data-ui-fixed] *):not(:is([data-ar="time-input"],[data-ar="text-input"],[data-ar="select"],[data-ar="tree-select"],[data-ar="date-input"],[data-ar="duration-input"],[data-ar="cascader"],[data-ar="shift-grid"]) *){height:var(--ar-size-control-md);border-radius:10px}
 [data-ar-design="remix"] td [data-ar="button"][data-size="sm"][data-icon-only]:not([data-ui-fixed] *):not(:is([data-ar="time-input"],[data-ar="text-input"],[data-ar="select"],[data-ar="tree-select"],[data-ar="date-input"],[data-ar="duration-input"],[data-ar="cascader"],[data-ar="shift-grid"]) *){width:var(--ar-size-control-md);min-width:var(--ar-size-control-md);padding:0}
-/* 操作の列（ボタンだけの列）：幅は「左の余白＋ボタンの並び（大きさと間）＋右の余白」で固定し、左右の余白は同じ 12px。表の幅が余っても広げない。 */
-[data-ar-design="remix"] [data-ar="table"] :is(thead,tbody,tfoot)>tr>:is(td,th):is([data-kind="actions"],[data-col="actions"]):is([data-part="cell"],[data-part="header-cell"]):not([data-ar-x]){padding-left:12px;padding-right:12px}
+/* 操作の列（ボタンだけの列）：幅は「左の余白＋ボタンの並び（大きさと間）＋右の余白」で固定し、左右の余白は同じ 8px。表の幅が余っても広げない。 */
+[data-ar-design="remix"] [data-ar="table"] :is(thead,tbody,tfoot)>tr>:is(td,th):is([data-kind="actions"],[data-col="actions"]):is([data-part="cell"],[data-part="header-cell"]):not([data-ar-x]){padding-left:8px;padding-right:8px}
 [data-ar-design="remix"] [data-ar="table"]:not([data-sized]) :is(thead,tbody,tfoot)>tr>:is(td,th):is([data-kind="actions"],[data-col="actions"]):is([data-part="cell"],[data-part="header-cell"]):not([data-ar-x]){width:1px;white-space:nowrap}
 [data-ar-design="remix"] [data-ar="table"] :is(thead,tbody,tfoot)>tr>td:is([data-kind="actions"],[data-col="actions"]):is([data-part="cell"])>[data-ar="cluster"]:not([data-ar-x]){flex-wrap:nowrap}
 /* 表の中の小さいボタンは 36px（上の規則）。行がまだ無い時の操作の列の幅も、この大きさで取っておく（追加の行が出ても列の幅が変わらない）。 */

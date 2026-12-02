@@ -214,7 +214,11 @@ export interface ArTableColumnGroup {
  * 合計の行の1つのセル。文字か数、または小さな見出しつきの値（シフト画面の「出勤 / 4名」）。
  * span で右の列とつなげる（つないだ列の値は使わない）。
  */
-export type ArTableFooterValue = string | number | { label?: string; value: string | number; span?: number };
+/** 合計の行の値。align を省くと列の寄せと同じ（複数の列をつないだ札つきの合計を左に寄せる時は "start"）。 */
+export type ArTableFooterValue =
+  | string
+  | number
+  | { label?: string; value: string | number; span?: number; align?: "start" | "center" | "end" };
 
 export interface ArTableSort {
   key: string;

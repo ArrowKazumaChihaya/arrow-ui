@@ -423,6 +423,7 @@ const footCells = computed(() => {
     raw: ArTableFooterValue | undefined;
     label?: string;
     value: string | number;
+    align?: "start" | "center" | "end";
   }[] = [];
   const list = cols.value;
   for (let i = 0; i < list.length; i++) {
@@ -431,7 +432,7 @@ const footCells = computed(() => {
     const obj = raw !== null && typeof raw === "object" ? raw : null;
     const span = Math.max(1, Math.min(obj?.span ?? 1, list.length - i));
     const value: string | number = obj ? obj.value : typeof raw === "string" || typeof raw === "number" ? raw : "";
-    out.push({ col, span, raw, label: obj?.label, value });
+    out.push({ col, span, raw, label: obj?.label, value, align: obj?.align });
     i += span - 1;
   }
   return out;
@@ -829,7 +830,7 @@ watch(
   { immediate: true },
 );
 /** 操作の列の、ボタンの左右の余白。 */
-const ACTIONS_PAD = 12;
+const ACTIONS_PAD = 8;
 /** 小さいボタンの大きさ（測る前の既定の幅を、ボタン2つ分としてここから出す）。 */
 const controlSm = ref(0);
 function actionsWidthOf(key: string, fallback: number): number {
@@ -1539,7 +1540,7 @@ const colspan = computed(
               :key="f.col.key"
               data-part="cell"
               :colspan="f.span > 1 ? f.span : undefined"
-              :data-align="alignOf(f.col)"
+              :data-align="f.align ?? alignOf(f.col)"
               :data-numeric="f.col.numeric || undefined"
               :data-sticky="stickAttr(f.col)"
               :data-sticky-edge="edgeAttr(f.col)"

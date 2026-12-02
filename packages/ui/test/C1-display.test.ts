@@ -390,8 +390,8 @@ describe("ArTable 列の幅は中身で変えない", () => {
   });
 });
 
-describe("ArTable 操作の列はボタンの並び＋左右12px、見出しは入りきる幅", () => {
-  it("操作の欄の幅はボタンの並びの幅に左右12pxを足した幅（測るまでは既定の幅）", async () => {
+describe("ArTable 操作の列はボタンの並び＋左右8px、見出しは入りきる幅", () => {
+  it("操作の欄の幅はボタンの並びの幅に左右8pxを足した幅（測るまでは既定の幅）", async () => {
     const rect = HTMLElement.prototype.getBoundingClientRect;
     HTMLElement.prototype.getBoundingClientRect = function (this: HTMLElement) {
       if (this.dataset.ar === "button") {
@@ -409,9 +409,9 @@ describe("ArTable 操作の列はボタンの並び＋左右12px、見出しは�
       });
       await nextTick();
       await nextTick();
-      // ボタン2つ（100〜166）＝66px ＋ 左右12px ＝ 90px。
-      expect(w.find('col[data-col="actions"]').attributes("style")).toContain("width: 90px");
-      expect(w.find("table").attributes("style")).toContain("width: 210px"); // jsdom は入れ物の幅が0なので、名前は詰めた幅（120px）。
+      // ボタン2つ（100〜166）＝66px ＋ 左右8px ＝ 82px。
+      expect(w.find('col[data-col="actions"]').attributes("style")).toContain("width: 82px");
+      expect(w.find("table").attributes("style")).toContain("width: 202px"); // jsdom は入れ物の幅が0なので、名前は詰めた幅（120px）。
     } finally {
       HTMLElement.prototype.getBoundingClientRect = rect;
     }

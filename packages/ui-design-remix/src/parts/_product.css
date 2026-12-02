@@ -342,9 +342,9 @@
 [data-ar-design="remix"] table[data-ui-part="table"] td [data-ar="button"][data-icon-only]:not([data-ui-fixed], [data-ui-fixed] *){min-width:30px;min-height:30px}
 [data-ar-design="remix"] table[data-ui-part="table"] td .no_drag:not([data-ui-fixed], [data-ui-fixed] *){max-width:100%;min-width:0}
 [data-ar-design="remix"] table[data-ui-part="table"] td .branch_selector_component:not([data-ui-fixed], [data-ui-fixed] *){width:100%;min-width:0;max-width:100%}
-/* 操作の列（.button）：幅は「左の余白＋ボタンの並び（大きさと間）＋右の余白」で固定し、左右の余白は同じ 12px。表の幅が余っても広げない（width:1% の列は余った幅を最後に受け取るので、中身の幅ぴったりのまま）。 */
+/* 操作の列（.button）：幅は「左の余白＋ボタンの並び（大きさと間）＋右の余白」で固定し、左右の余白は同じ 8px。表の幅が余っても広げない（width:1% の列は余った幅を最後に受け取るので、中身の幅ぴったりのまま）。 */
 [data-ar-design="remix"] table[data-ui-part="table"] :is(th,td).button:not([data-ui-fixed], [data-ui-fixed] *){white-space:nowrap;overflow:visible;position:sticky;right:0;z-index:2}
-[data-ar-design="remix"] table[data-ui-part="table"] :is(th,td).button:not(.attendance_table_wrap *):not([data-ui-fixed], [data-ui-fixed] *){width:1%;min-width:0;max-width:none;padding-left:12px;padding-right:12px}
+[data-ar-design="remix"] table[data-ui-part="table"] :is(th,td).button:not(.attendance_table_wrap *):not([data-ui-fixed], [data-ui-fixed] *){width:1%;min-width:0;max-width:none;padding-left:8px;padding-right:8px}
 /* 勤怠詳細は列の幅を決めた表（table-layout:fixed）で、操作の列は今までどおり。 */
 [data-ar-design="remix"] .attendance_table_wrap table[data-ui-part="table"] :is(th,td).button:not([data-ui-fixed], [data-ui-fixed] *){width:100px;min-width:100px}
 [data-ar-design="remix"] .attendance_table_wrap table[data-ui-part="table"] td.button:has([data-ar="button"]:nth-of-type(3)):not([data-ui-fixed], [data-ui-fixed] *){width:138px;min-width:138px}
@@ -652,3 +652,13 @@
 }
 /* 勤怠の表の文字（時刻など）を、ほかの表（シフトの勤務メンバーなど）と同じ 13.5px にする（13px で一回り小さく見えた） */
 [data-ar-design="remix"] .attendance_table_wrap tbody td:not([data-ui-fixed], [data-ui-fixed] *){font-size:calc(13.5px * var(--ar-font-scale, 1))}
+/* 勤怠詳細の列を詰める（12/02 一覧性）：時刻の列は入力欄＋左右4px、丸めた時刻は52px、打刻店舗130px、通勤手当96px。表示中と編集中で列の幅が同じ。 */
+[data-ar-design="remix"] .attendance_table_wrap table th:is(.shift_start,.shift_end,.plan_break_start,.plan_break_end):not([data-ui-fixed], [data-ui-fixed] *){width:70px;min-width:70px}
+[data-ar-design="remix"] .attendance_table_wrap table th:is(.punch_start,.punch_end,.break_start,.break_end,.actual_break_start,.actual_break_end):not([data-ui-fixed], [data-ui-fixed] *){width:107px;min-width:107px}
+[data-ar-design="remix"] .attendance_table_wrap table th:is(.punch_round_start,.punch_round_end,.break_round_start,.break_round_end,.round_time):not([data-ui-fixed], [data-ui-fixed] *){width:52px;min-width:52px}
+[data-ar-design="remix"] .attendance_table_wrap table th.branch_id:not([data-ui-fixed], [data-ui-fixed] *){width:130px;min-width:130px}
+[data-ar-design="remix"] .attendance_table_wrap table th.work_type:not([data-ui-fixed], [data-ui-fixed] *){width:136px;min-width:136px}
+[data-ar-design="remix"] .attendance_table_wrap table th.carfare:not([data-ui-fixed], [data-ui-fixed] *){width:96px;min-width:96px}
+[data-ar-design="remix"] .attendance_table_wrap table td [data-ar="text-input"]:not([data-ui-fixed], [data-ui-fixed] *){max-width:80px}
+[data-ar-design="remix"] .attendance_table_wrap table td:has(.shift_time_col):not([data-ui-fixed], [data-ui-fixed] *){padding-left:4px;padding-right:4px}
+[data-ar-design="remix"] .attendance_table_wrap table .branchly_shift:not([data-ui-fixed], [data-ui-fixed] *){padding-left:4px;padding-right:4px}
