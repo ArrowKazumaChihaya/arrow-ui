@@ -1,4 +1,4 @@
-/* @covers ArDescriptions 1.1.0 */
+/* @covers ArDescriptions 1.2.0 */
 /* ArDescriptions（素の ant-design-vue 4 の Descriptions。plain＝既定：「ラベル：値」14px、行の下16。bordered（small）＝角丸8・rgba(5,5,5,.06) の枠、ラベルは rgba(0,0,0,.02) の地・余白 8/16、1行の高さ 38） */
 /* 文字は ARROW の地の書体（今の画面は div・td などに游ゴシックが当たり、antd の書体は外の箱だけ）。 */
 [data-ar-design="classic"] [data-ar="descriptions"]{color:rgba(0,0,0,.88);font-family:"Yu Gothic Medium","游ゴシック Medium",YuGothic,"游ゴシック体","ヒラギノ角ゴ Pro W3",メイリオ,sans-serif;font-size:calc(14px * var(--ar-font-scale, 1));line-height:22px}

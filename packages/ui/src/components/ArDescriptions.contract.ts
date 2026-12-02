@@ -28,6 +28,8 @@ export interface ArDescriptionsProps {
   title?: string;
   /** 見出しの段階。 */
   headingLevel?: 2 | 3 | 4;
+  /** true＝ラベルの列を一番長いラベルの幅に合わせ、折り返さない（計算根拠など、ラベルを1行で読ませたい時）。狭い枠では今までどおり上下に並べる。 */
+  labelFit?: boolean;
 }
 
 /** slot：item-<key>（{ item }）・label-<key>（{ item }）・extra（見出しの右）。 */

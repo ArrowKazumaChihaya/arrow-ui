@@ -160,6 +160,15 @@ describe("ArAvatar・ArAvatarGroup", () => {
 });
 
 describe("ArDescriptions・ArStatistic・ArCountdown", () => {
+  it("labelFit はラベルの列を合わせる印を付け、付けない時は印を出さない", () => {
+    const items = [{ key: "a", label: "前月の給与（社会保険料等控除後）", value: "250,000円" }];
+    const fit = mount(ArDescriptions, { props: { column: 1, labelFit: true, items } });
+    expect(fit.attributes("data-label-fit")).toBe("true");
+    fit.unmount();
+    const plain = mount(ArDescriptions, { props: { column: 1, items } });
+    expect(plain.attributes("data-label-fit")).toBeUndefined();
+    plain.unmount();
+  });
   it.each(["plain", "bordered"] as const)("%s の縦並びは説明と値・slot・列結合を保ち、表示切替で本文を作り直さない", async (variant) => {
     const note = "長い申請事由をラベルの下で最後まで表示します。\n追記も保持します。";
     const w = mount(ArDescriptions, {

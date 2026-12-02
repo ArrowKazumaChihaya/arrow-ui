@@ -6,13 +6,13 @@
 import { computed } from "vue";
 import type { ArDescriptionsItem, ArDescriptionsProps } from "./ArDescriptions.contract";
 
-const props = withDefaults(defineProps<ArDescriptionsProps>(), { column: 3, variant: "bordered", layout: "inline", title: undefined, headingLevel: 3 });
+const props = withDefaults(defineProps<ArDescriptionsProps>(), { column: 3, variant: "bordered", layout: "inline", title: undefined, headingLevel: 3, labelFit: false });
 const span = (it: ArDescriptionsItem) => Math.max(1, Math.min(it.span ?? 1, props.column));
 const cols = computed(() => ({ "--ar-desc-columns": String(props.column) }));
 </script>
 
 <template>
-  <div data-ar="descriptions" data-part="root" :data-variant="variant" :data-layout="layout">
+  <div data-ar="descriptions" data-part="root" :data-variant="variant" :data-layout="layout" :data-label-fit="labelFit || undefined">
     <div v-if="title || $slots.extra" data-part="header">
       <component :is="`h${headingLevel}`" v-if="title" data-part="title">{{ title }}</component>
       <div v-if="$slots.extra" data-part="extra"><slot name="extra" /></div>
