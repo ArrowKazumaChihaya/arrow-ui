@@ -662,3 +662,8 @@
 [data-ar-design="remix"] .attendance_table_wrap table td [data-ar="text-input"]:not([data-ui-fixed], [data-ui-fixed] *){max-width:80px}
 [data-ar-design="remix"] .attendance_table_wrap table td:has(.shift_time_col):not([data-ui-fixed], [data-ui-fixed] *){padding-left:4px;padding-right:4px}
 [data-ar-design="remix"] .attendance_table_wrap table .branchly_shift:not([data-ui-fixed], [data-ui-fixed] *){padding-left:4px;padding-right:4px}
+/* シフト募集・シフト一括登録の「まとめて入れる」欄（12/02 旧画面の形）：点線の枠で囲み、下の「適用」と矢印で日ごとの表へつなぐ。 */
+[data-ar-design="remix"] [data-bulk-apply]:not([data-ui-fixed], [data-ui-fixed] *){padding:14px 16px;border:2px dashed color-mix(in srgb,var(--ar-accent) 45%,transparent);border-radius:14px;background:var(--ar-color-surface-alt)}
+[data-ar-design="remix"] [data-bulk-apply] [data-ar="table"]:not([data-ui-fixed], [data-ui-fixed] *){background:var(--ar-color-surface)}
+[data-ar-design="remix"] [data-bulk-apply-arrow]:not([data-ui-fixed], [data-ui-fixed] *){display:flex;justify-content:center;color:var(--ar-accent)}
+[data-ar-design="remix"] [data-bulk-apply-arrow] [data-ar="icon"]:not([data-ui-fixed], [data-ui-fixed] *){width:32px;height:32px}
