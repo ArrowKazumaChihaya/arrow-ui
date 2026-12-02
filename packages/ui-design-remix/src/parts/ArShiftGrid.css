@@ -158,3 +158,6 @@
 [data-ar-design="remix"] [data-ar="shift-grid"] [data-part="cell"]>:is([data-part="shift"],[data-part="avail"])>[data-part="detail"]>[data-part="times"]>[data-part="line"]{display:block}
 [data-ar-design="remix"] [data-ar="shift-grid"] [data-part="cell"]>:is([data-part="shift"],[data-part="avail"])>[data-part="detail"]>[data-part="detail-tag"]{display:inline-flex;align-items:center;justify-content:center;align-self:stretch;height:auto;min-height:1.5em;box-sizing:border-box}
 [data-ar-design="remix"] [data-ar="shift-grid"] [data-part="cell"]>:is([data-part="shift"],[data-part="avail"])>[data-part="detail"]>[data-part="detail-tag"]:has(+ [data-part="times"]:empty){padding:0 5px;white-space:nowrap}
+/* 時刻のない札（全日有給など）は、時刻の列と間をあけずにマスの真ん中に置く。 */
+[data-ar-design="remix"] [data-ar="shift-grid"] [data-part="cell"]>:is([data-part="shift"],[data-part="avail"])>[data-part="detail"]>[data-part="detail-tag"]:has(+ [data-part="times"]:empty){grid-column:1 / -1;justify-self:center}
+[data-ar-design="remix"] [data-ar="shift-grid"] [data-part="cell"]>:is([data-part="shift"],[data-part="avail"])>[data-part="detail"]>[data-part="times"]:empty{display:none}

@@ -277,6 +277,9 @@
 [data-ar-design="remix"] table[data-ui-part="table"] .sticky_row.sticky_col.col1 th:first-child:not([data-ui-fixed], [data-ui-fixed] *) { z-index:3; }
 /* 見出しが2段のとき、左に止めるのは1段目の先頭（日付など。下の段にまたがる）だけ。2段目の先頭（シフトの「開始」など）まで止めると、横にスクロールしたとき日付の上に重なる。 */
 [data-ar-design="remix"] table[data-ui-part="table"] thead.sticky_col.col1 tr:not(:first-child)>th:first-child:not([data-ui-fixed], [data-ui-fixed] *) { left:auto; z-index:2; }
+/* 止めた1列目（日付・氏名など）：左へ送って隠れた列がある時（表が data-scroll-more-start を付ける）だけ、右の端にほんのり影（ArTable と同じ）。 */
+[data-ar-design="remix"] table[data-ui-part="table"] :is(tbody,tfoot).sticky_col.col1 tr>td:first-child:not([data-ui-fixed], [data-ui-fixed] *),[data-ar-design="remix"] table[data-ui-part="table"] thead.sticky_col.col1 tr:first-child>th:first-child:not([data-ui-fixed], [data-ui-fixed] *){box-shadow:6px 0 8px -6px rgba(15,23,42,0);transition:box-shadow .25s ease}
+[data-ar-design="remix"] [data-scroll-more-start]>table[data-ui-part="table"] :is(tbody,tfoot).sticky_col.col1 tr>td:first-child:not([data-ui-fixed], [data-ui-fixed] *),[data-ar-design="remix"] [data-scroll-more-start]>table[data-ui-part="table"] thead.sticky_col.col1 tr:first-child>th:first-child:not([data-ui-fixed], [data-ui-fixed] *){box-shadow:6px 0 8px -6px rgba(15,23,42,.18)}
 [data-ar-design="remix"] :is([data-ui-part="link"],a:not([data-ar])):not([data-ui-fixed], [data-ui-fixed] *) { color:var(--ar-accent-ink);text-decoration:none; }
 [data-ar-design="remix"] [data-ui-part="notice"]:not([data-ui-fixed], [data-ui-fixed] *) { color:var(--ar-color-text-muted); }
 [data-ar-design="remix"] [data-ui-part="badge"]:not([data-ui-fixed], [data-ui-fixed] *) { display:inline-flex;align-items:center;border-radius:6px;background:var(--ar-accent-subtle);color:var(--ar-accent-ink);padding:3px 7px;font-size:calc(12px * var(--ar-font-scale, 1));font-weight:600; }
@@ -339,10 +342,14 @@
 [data-ar-design="remix"] table[data-ui-part="table"] td [data-ar="button"][data-icon-only]:not([data-ui-fixed], [data-ui-fixed] *){min-width:30px;min-height:30px}
 [data-ar-design="remix"] table[data-ui-part="table"] td .no_drag:not([data-ui-fixed], [data-ui-fixed] *){max-width:100%;min-width:0}
 [data-ar-design="remix"] table[data-ui-part="table"] td .branch_selector_component:not([data-ui-fixed], [data-ui-fixed] *){width:100%;min-width:0;max-width:100%}
-/* Two 30px actions, their gap, and cell padding must fit even in fixed-layout tables. */
-[data-ar-design="remix"] table[data-ui-part="table"] :is(th,td).button:not([data-ui-fixed], [data-ui-fixed] *){width:100px;min-width:100px;white-space:nowrap;overflow:visible;position:sticky;right:0;z-index:2}
+/* 操作の列（.button）：幅は「左の余白＋ボタンの並び（大きさと間）＋右の余白」で固定し、左右の余白は同じ 12px。表の幅が余っても広げない（width:1px で中身の幅ぴったり）。 */
+[data-ar-design="remix"] table[data-ui-part="table"] :is(th,td).button:not([data-ui-fixed], [data-ui-fixed] *){white-space:nowrap;overflow:visible;position:sticky;right:0;z-index:2}
+[data-ar-design="remix"] table[data-ui-part="table"] :is(th,td).button:not(.attendance_table_wrap *):not([data-ui-fixed], [data-ui-fixed] *){width:1px;min-width:0;padding-left:12px;padding-right:12px}
+/* 勤怠詳細は列の幅を決めた表（table-layout:fixed）で、操作の列は今までどおり。 */
+[data-ar-design="remix"] .attendance_table_wrap table[data-ui-part="table"] :is(th,td).button:not([data-ui-fixed], [data-ui-fixed] *){width:100px;min-width:100px}
+[data-ar-design="remix"] .attendance_table_wrap table[data-ui-part="table"] td.button:has([data-ar="button"]:nth-of-type(3)):not([data-ui-fixed], [data-ui-fixed] *){width:138px;min-width:138px}
+[data-ar-design="remix"] table[data-ui-part="table"] td.button:not(.attendance_table_wrap *)>:is(.no_drag,.is_drag):not([data-ui-fixed], [data-ui-fixed] *){width:auto}
 [data-ar-design="remix"] table[data-ui-part="table"] th.button:not([data-ui-fixed], [data-ui-fixed] *){z-index:3}
-[data-ar-design="remix"] table[data-ui-part="table"] td.button:has([data-ar="button"]:nth-of-type(3)):not([data-ui-fixed], [data-ui-fixed] *){width:138px;min-width:138px}
 [data-ar-design="remix"] table[data-ui-part="table"] td.button .no_drag:not([data-ui-fixed], [data-ui-fixed] *){max-width:none}
 [data-ar-design="remix"] table[data-ui-part="table"] tbody tr[data-add-row]>td:not([data-ui-fixed], [data-ui-fixed] *){background:var(--ar-color-surface)}
 [data-ar-design="remix"] [data-ui-part="tableViewport"]:not([data-ui-fixed], [data-ui-fixed] *){box-sizing:border-box;max-width:100%;min-width:0}
@@ -608,12 +615,14 @@
 /* 勤怠詳細の備考タブ：列の幅は見出しの幅で固定する（追加・編集で入力欄が出ても、ボタンの列ほか列の幅を変えない）。余りは備考の列が受け取る。 */
 [data-ar-design="remix"] .attendance_table_wrap[data-v-uica23177efdef] .table_wrap table:not([data-ui-fixed], [data-ui-fixed] *){table-layout:fixed;width:max(100%, var(--remarks-table-min-width))}
 [data-ar-design="remix"] .attendance_table_wrap[data-v-uica23177efdef] .branch_id_col :is([data-ar="select"],[data-ar="tree-select"]):not([data-ui-fixed], [data-ui-fixed] *){width:100%;max-width:100%;min-width:0}
-/* 並べ替えの表：追加・編集中のつまみは場所を残して見えなくする（項目名・列の幅がずれない）。 */
-[data-ar-design="remix"] .drag_icon_wrap.drag_icon_idle:not([data-ui-fixed], [data-ui-fixed] *){visibility:hidden}
+/* 並べ替えのつまみ（⠿）は ArTable と同じ見た目：24px の場所の真ん中に薄い色、項目名との間は 8px。押せない間（追加・編集中など）も場所は残して薄くする。 */
+[data-ar-design="remix"] .drag_icon_wrap.drag_icon_idle:not([data-ui-fixed], [data-ui-fixed] *){opacity:.35;cursor:default}
 [data-ar-design="remix"] td.drag_cell>*:not([data-ui-fixed], [data-ui-fixed] *){display:inline-block;vertical-align:middle}
 /* 並べ替えの表：つまみ（⠿）と項目名の1行目を真横にそろえる。項目名の文字（p・行の高さ1.6）とつまみの箱を、同じ文字の大きさ・行の高さにする。 */
 [data-ar-design="remix"] td.drag_cell>:is(.is_drag,.no_drag,.drag_icon_wrap):not([data-ui-fixed], [data-ui-fixed] *){font-size:inherit;line-height:inherit;margin:0}
 [data-ar-design="remix"] td.drag_cell>.drag_icon_wrap:not([data-ui-fixed], [data-ui-fixed] *){display:inline-flex;align-items:center}
+[data-ar-design="remix"] td.drag_cell>.drag_icon_wrap:not([data-ui-fixed], [data-ui-fixed] *){width:24px;justify-content:center;margin-right:8px;color:var(--ar-color-text-faint)}
+[data-ar-design="remix"] td.drag_cell>.is_drag:not([data-ui-fixed], [data-ui-fixed] *){width:calc(100% - 32px)}
 [data-ar-design="remix"] td.drag_cell>:is(.is_drag,.no_drag)>[data-ar="ellipsis"]:not([data-ui-fixed], [data-ui-fixed] *){vertical-align:middle;line-height:inherit}
 /* 勤怠詳細：操作のボタンは行の上下の真ん中（有給半日などで時間帯の行が増えても上に寄らない）。入力中の行だけは1行目の入力にそろえて上に置く */
 [data-ar-design="remix"] .attendance_table_wrap tbody tr:has(input) td:has(.operation_col):not([data-ui-fixed], [data-ui-fixed] *){vertical-align:top}

@@ -442,6 +442,9 @@ const editableTable = computed(() => props.columns.some((c) => "editor" in c && 
 /** 操作の欄の幅。幅を決めた表（sized）は、ボタンが横に並ぶ幅ぴったりにして広げない（ボタンの左に余白を作らない）。 */
 const actionsColWidth = computed(() => {
   if (sized.value) return { width: `${actionsSlotWidth.value}px` };
+  // 幅を決めない表も、ボタンを測れたら「ボタンの並び＋左右の余白」に固定する（列の中で左右の余白をそろえる）。
+  const content = actionsContent.value.__actions;
+  if (content) return { width: `${Math.ceil(content) + ACTIONS_PAD * 2}px` };
   if (props.actionsWidth !== undefined) return { width: `${props.actionsWidth}px` };
   if (editableTable.value) return { width: "136px" };
   return props.fit ? { width: "96px" } : undefined;
@@ -870,23 +873,29 @@ function headMeasureContext(): CanvasRenderingContext2D | null {
 /** 操作の列のボタンの並び（広がる時だけ書き換える）と、見出しの文字が入りきる幅を測る。 */
 function measureContentWidths(): void {
   const t = tableEl.value;
-  if (!sized.value || !t) return;
+  if (!t) return;
   const actions: Record<string, number> = { ...actionsContent.value };
   let actionsChanged = false;
   for (const td of Array.from(t.querySelectorAll<HTMLElement>("tbody td"))) {
-    const key = td.dataset.kind === "actions" ? td.dataset.col : td.dataset.col === "actions" ? "__actions" : undefined;
+    // 操作の列（kind:"actions"）は列の key、actions の欄は "__actions"。
+    const key = td.dataset.kind === "actions" ? td.dataset.actionsKey : td.dataset.col === "actions" ? "__actions" : undefined;
     if (!key) continue;
     const buttons = Array.from(td.querySelectorAll<HTMLElement>('[data-ar="button"]'));
     if (!buttons.length) continue;
     let left = Infinity;
     let right = -Infinity;
+    let sum = 0;
     for (const b of buttons) {
       const r = b.getBoundingClientRect();
       if (r.width === 0) continue;
       left = Math.min(left, r.left);
       right = Math.max(right, r.right);
+      sum += r.width;
     }
-    const w = right - left;
+    // 列が狭くてボタンが重なる・折り返す時も、横に並べた幅（ボタンの幅＋間）で測る。
+    const parent = buttons[0]?.parentElement ?? null;
+    const gap = parent && buttons.every((b) => b.parentElement === parent) ? Number.parseFloat(getComputedStyle(parent).columnGap) || 0 : 0;
+    const w = Math.max(right - left, gap ? sum + gap * (buttons.length - 1) : 0);
     if (w > 0 && w > (actions[key] ?? 0) + 0.5) {
       actions[key] = w;
       actionsChanged = true;
@@ -896,6 +905,7 @@ function measureContentWidths(): void {
     actionsContent.value = actions;
     actionsWidthMemo.set(memoKey.value, actions);
   }
+  if (!sized.value) return;
   const heads: Record<string, number> = { ...headMin.value };
   let headsChanged = false;
   const ctx = headMeasureContext();
@@ -1430,6 +1440,7 @@ const colspan = computed(
                   :data-emphasis="c.emphasis"
                   :data-wrap="c.wrap || undefined"
                   :data-kind="c.kind"
+                  :data-actions-key="c.kind === 'actions' ? c.key : undefined"
                   :data-blank="
                     (!canEdit(row, c) && isBlank(cellValue(row, c, lineOf(c, j - 1))) && (!isLineCol(c) || j === 1)) ||
                     undefined
