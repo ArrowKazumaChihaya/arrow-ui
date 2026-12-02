@@ -342,13 +342,13 @@
 [data-ar-design="remix"] table[data-ui-part="table"] td [data-ar="button"][data-icon-only]:not([data-ui-fixed], [data-ui-fixed] *){min-width:30px;min-height:30px}
 [data-ar-design="remix"] table[data-ui-part="table"] td .no_drag:not([data-ui-fixed], [data-ui-fixed] *){max-width:100%;min-width:0}
 [data-ar-design="remix"] table[data-ui-part="table"] td .branch_selector_component:not([data-ui-fixed], [data-ui-fixed] *){width:100%;min-width:0;max-width:100%}
-/* 操作の列（.button）：幅は「左の余白＋ボタンの並び（大きさと間）＋右の余白」で固定し、左右の余白は同じ 12px。表の幅が余っても広げない（width:1px で中身の幅ぴったり）。 */
+/* 操作の列（.button）：幅は「左の余白＋ボタンの並び（大きさと間）＋右の余白」で固定し、左右の余白は同じ 12px。表の幅が余っても広げない（width:1% の列は余った幅を最後に受け取るので、中身の幅ぴったりのまま）。 */
 [data-ar-design="remix"] table[data-ui-part="table"] :is(th,td).button:not([data-ui-fixed], [data-ui-fixed] *){white-space:nowrap;overflow:visible;position:sticky;right:0;z-index:2}
-[data-ar-design="remix"] table[data-ui-part="table"] :is(th,td).button:not(.attendance_table_wrap *):not([data-ui-fixed], [data-ui-fixed] *){width:1px;min-width:0;padding-left:12px;padding-right:12px}
+[data-ar-design="remix"] table[data-ui-part="table"] :is(th,td).button:not(.attendance_table_wrap *):not([data-ui-fixed], [data-ui-fixed] *){width:1%;min-width:0;max-width:none;padding-left:12px;padding-right:12px}
 /* 勤怠詳細は列の幅を決めた表（table-layout:fixed）で、操作の列は今までどおり。 */
 [data-ar-design="remix"] .attendance_table_wrap table[data-ui-part="table"] :is(th,td).button:not([data-ui-fixed], [data-ui-fixed] *){width:100px;min-width:100px}
 [data-ar-design="remix"] .attendance_table_wrap table[data-ui-part="table"] td.button:has([data-ar="button"]:nth-of-type(3)):not([data-ui-fixed], [data-ui-fixed] *){width:138px;min-width:138px}
-[data-ar-design="remix"] table[data-ui-part="table"] td.button:not(.attendance_table_wrap *)>:is(.no_drag,.is_drag):not([data-ui-fixed], [data-ui-fixed] *){width:auto}
+[data-ar-design="remix"] table[data-ui-part="table"] td.button:not(.attendance_table_wrap *)>:is(.no_drag,.is_drag):not([data-ui-fixed], [data-ui-fixed] *){width:max-content;max-width:none;white-space:nowrap}
 [data-ar-design="remix"] table[data-ui-part="table"] th.button:not([data-ui-fixed], [data-ui-fixed] *){z-index:3}
 [data-ar-design="remix"] table[data-ui-part="table"] td.button .no_drag:not([data-ui-fixed], [data-ui-fixed] *){max-width:none}
 [data-ar-design="remix"] table[data-ui-part="table"] tbody tr[data-add-row]>td:not([data-ui-fixed], [data-ui-fixed] *){background:var(--ar-color-surface)}
