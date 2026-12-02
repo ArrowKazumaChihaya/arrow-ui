@@ -615,14 +615,16 @@
 /* 勤怠詳細の備考タブ：列の幅は見出しの幅で固定する（追加・編集で入力欄が出ても、ボタンの列ほか列の幅を変えない）。余りは備考の列が受け取る。 */
 [data-ar-design="remix"] .attendance_table_wrap[data-v-uica23177efdef] .table_wrap table:not([data-ui-fixed], [data-ui-fixed] *){table-layout:fixed;width:max(100%, var(--remarks-table-min-width))}
 [data-ar-design="remix"] .attendance_table_wrap[data-v-uica23177efdef] .branch_id_col :is([data-ar="select"],[data-ar="tree-select"]):not([data-ui-fixed], [data-ui-fixed] *){width:100%;max-width:100%;min-width:0}
-/* 並べ替えのつまみ（⠿）は ArTable と同じ見た目：24px の場所の真ん中に薄い色、項目名との間は 8px。押せない間（追加・編集中など）も場所は残して薄くする。 */
+/* 並べ替えのつまみ（⠿）は ArTable と同じ見た目：24px の場所の真ん中に薄い色、項目名との間は 12px。押せない間（追加・編集中など）も場所は残して薄くする。 */
 [data-ar-design="remix"] .drag_icon_wrap.drag_icon_idle:not([data-ui-fixed], [data-ui-fixed] *){opacity:.35;cursor:default}
 [data-ar-design="remix"] td.drag_cell>*:not([data-ui-fixed], [data-ui-fixed] *){display:inline-block;vertical-align:middle}
 /* 並べ替えの表：つまみ（⠿）と項目名の1行目を真横にそろえる。項目名の文字（p・行の高さ1.6）とつまみの箱を、同じ文字の大きさ・行の高さにする。 */
 [data-ar-design="remix"] td.drag_cell>:is(.is_drag,.no_drag,.drag_icon_wrap):not([data-ui-fixed], [data-ui-fixed] *){font-size:inherit;line-height:inherit;margin:0}
 [data-ar-design="remix"] td.drag_cell>.drag_icon_wrap:not([data-ui-fixed], [data-ui-fixed] *){display:inline-flex;align-items:center}
-[data-ar-design="remix"] td.drag_cell>.drag_icon_wrap:not([data-ui-fixed], [data-ui-fixed] *){width:24px;justify-content:center;margin-right:8px;color:var(--ar-color-text-faint)}
-[data-ar-design="remix"] td.drag_cell>.is_drag:not([data-ui-fixed], [data-ui-fixed] *){width:calc(100% - 32px)}
+[data-ar-design="remix"] td.drag_cell>.drag_icon_wrap:not([data-ui-fixed], [data-ui-fixed] *){width:24px;justify-content:center;margin-right:12px;color:var(--ar-color-text-faint)}
+[data-ar-design="remix"] td.drag_cell>.is_drag:not([data-ui-fixed], [data-ui-fixed] *){width:calc(100% - 36px)}
+/* つまみのある項目名を編集する時：入力の既定の幅で列が広がらないように、入力はマスの幅いっぱいにして列の幅の計算には入れない（編集しても列の幅が変わらない）。 */
+[data-ar-design="remix"] table[data-ui-part="table"] td.drag_cell>.is_drag :is([data-ar="text-input"],[data-ar="select"]):not([data-ui-fixed], [data-ui-fixed] *){width:100%;min-width:0;max-width:100%;contain:inline-size}
 [data-ar-design="remix"] td.drag_cell>:is(.is_drag,.no_drag)>[data-ar="ellipsis"]:not([data-ui-fixed], [data-ui-fixed] *){vertical-align:middle;line-height:inherit}
 /* 勤怠詳細：操作のボタンは行の上下の真ん中（有給半日などで時間帯の行が増えても上に寄らない）。入力中の行だけは1行目の入力にそろえて上に置く */
 [data-ar-design="remix"] .attendance_table_wrap tbody tr:has(input) td:has(.operation_col):not([data-ui-fixed], [data-ui-fixed] *){vertical-align:top}
