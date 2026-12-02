@@ -187,7 +187,8 @@
 }
 
 /* Dialog contents that still use the classic table, period box and arrows: drawn like the library's. */
-[data-ar-design="remix"] [data-ar="modal"] table:not([data-ui-fixed], [data-ui-fixed] *) {
+/* 部品の表（ArTable）は自分の枠を持つので除く（ダイアログの中で枠が二重になっていた：通知詳細の対象者など）。 */
+[data-ar-design="remix"] [data-ar="modal"] table:not([data-ar="table"] *):not([data-ui-fixed], [data-ui-fixed] *) {
   border-collapse: separate;
   border-spacing: 0;
   border: 1px solid var(--ar-color-border, #e6ebf0);
@@ -195,8 +196,8 @@
   overflow: hidden;
   background: var(--ar-color-surface, #fff);
 }
-[data-ar-design="remix"] [data-ar="modal"] table th:not([data-ui-fixed], [data-ui-fixed] *),
-[data-ar-design="remix"] [data-ar="modal"] table td:not([data-ui-fixed], [data-ui-fixed] *) {
+[data-ar-design="remix"] [data-ar="modal"] table:not([data-ar="table"] *) th:not([data-ui-fixed], [data-ui-fixed] *),
+[data-ar-design="remix"] [data-ar="modal"] table:not([data-ar="table"] *) td:not([data-ui-fixed], [data-ui-fixed] *) {
   border: 0;
   border-bottom: 1px solid var(--ar-color-border-subtle, #f0f3f6);
   background: transparent;
@@ -204,12 +205,12 @@
   font-size:calc(13px * var(--ar-font-scale, 1));
 }
 /* ダイアログの中の表の見出しも、ふつうの表と同じ見た目（区切り線・色）。見出しの行がない表の1行目だけ見出しの色にする */
-[data-ar-design="remix"] [data-ar="modal"] table:not(:has(thead)) tr:first-child > th:not([data-ui-fixed], [data-ui-fixed] *) {
+[data-ar-design="remix"] [data-ar="modal"] table:not([data-ar="table"] *):not(:has(thead)) tr:first-child > th:not([data-ui-fixed], [data-ui-fixed] *) {
   background: var(--ar-accent-subtle, #f0f5fb);
   color: var(--ar-color-text-secondary, #4a5562);
   font-weight: 700;
 }
-[data-ar-design="remix"] [data-ar="modal"] table tr:last-child > td:not([data-ui-fixed], [data-ui-fixed] *) {
+[data-ar-design="remix"] [data-ar="modal"] table:not([data-ar="table"] *) tr:last-child > td:not([data-ui-fixed], [data-ui-fixed] *) {
   border-bottom: 0;
 }
 [data-ar-design="remix"] [data-ar="modal"] img[src$="apply.png"]:not([data-ui-fixed], [data-ui-fixed] *) {
@@ -240,7 +241,7 @@
   margin: 0;
 }
 
-[data-ar-design="remix"] [data-ar="modal"] table thead th.sunday:not([data-ui-fixed], [data-ui-fixed] *) {
+[data-ar-design="remix"] [data-ar="modal"] table:not([data-ar="table"] *) thead th.sunday:not([data-ui-fixed], [data-ui-fixed] *) {
   color: var(--ar-color-sun, #c8322b) !important;
 }
 [data-ar-design="remix"] [data-ar="modal"] .table_wrap:not([data-ui-fixed], [data-ui-fixed] *) {
@@ -639,9 +640,6 @@
 /* 表の行の中の入力欄・選択欄は、包む入れ物（.no_drag は文字の行、.row は塊）によって上端が約2pxずれていた（カスタム情報の追加の行）。入れ物の行の高さを 0 にして入力欄の上端をそろえる */
 [data-ar-design="remix"] td :is(.no_drag,.row):has(> :is([data-ar="text-input"],[data-ar="select"],[data-ar="date-input"],[data-ar="time-input"],[data-ar="duration-input"]):only-child):not([data-ui-fixed], [data-ui-fixed] *){display:block;line-height:0}
 [data-ar-design="remix"] td :is(.no_drag,.row) > :is([data-ar="text-input"],[data-ar="select"],[data-ar="date-input"],[data-ar="time-input"],[data-ar="duration-input"]):only-child:not([data-ui-fixed], [data-ui-fixed] *){line-height:normal;vertical-align:top}
-/* 勤怠の表で時刻を入力するときは、1行の高さを入力欄に合わせ、上下に並ぶ入力欄の間をあける（32px 固定のままだと 36px の入力欄が重なる） */
-[data-ar-design="remix"] .attendance_table_wrap .shift_time_col:has(> [data-ar="time-input"]):not([data-ui-fixed], [data-ui-fixed] *){height:auto;min-height:var(--ar-size-control-md)}
-[data-ar-design="remix"] .attendance_table_wrap .shift_time_col:has(> [data-ar="time-input"]) + .shift_time_col:not([data-ui-fixed], [data-ui-fixed] *){margin-top:6px}
 /* 勤怠の表の日ごとの操作（編集・削除／追加）の箱を、入力中の 36px のボタンが入る幅で取る（67px・32px のままだと入力中の行で ✓ と ＋ が重なる。全行同じ幅にして編集の開け閉めで列がずれないように） */
 [data-ar-design="remix"] .operation_daily_col.edit_delete:not([data-ui-fixed], [data-ui-fixed] *){width:calc(var(--ar-size-control-md) * 2 + 3px)}
 [data-ar-design="remix"] .operation_daily_col.add:not([data-ui-fixed], [data-ui-fixed] *){width:var(--ar-size-control-md)}
@@ -654,7 +652,7 @@
 [data-ar-design="remix"] .attendance_table_wrap tbody td:not([data-ui-fixed], [data-ui-fixed] *){font-size:calc(13.5px * var(--ar-font-scale, 1))}
 /* 勤怠詳細の列を詰める（12/02 一覧性）：時刻の列は入力欄＋左右4px、丸めた時刻は52px、打刻店舗130px、通勤手当96px。表示中と編集中で列の幅が同じ。 */
 [data-ar-design="remix"] .attendance_table_wrap table th:is(.shift_start,.shift_end,.plan_break_start,.plan_break_end):not([data-ui-fixed], [data-ui-fixed] *){width:70px;min-width:70px}
-[data-ar-design="remix"] .attendance_table_wrap table th:is(.punch_start,.punch_end,.break_start,.break_end,.actual_break_start,.actual_break_end):not([data-ui-fixed], [data-ui-fixed] *){width:107px;min-width:107px}
+[data-ar-design="remix"] .attendance_table_wrap table th:is(.punch_start,.punch_end,.break_start,.break_end,.actual_break_start,.actual_break_end):not(.plan_break_start,.plan_break_end):not([data-ui-fixed], [data-ui-fixed] *){width:107px;min-width:107px}
 [data-ar-design="remix"] .attendance_table_wrap table th:is(.punch_round_start,.punch_round_end,.break_round_start,.break_round_end,.round_time):not([data-ui-fixed], [data-ui-fixed] *){width:52px;min-width:52px}
 [data-ar-design="remix"] .attendance_table_wrap table th.branch_id:not([data-ui-fixed], [data-ui-fixed] *){width:130px;min-width:130px}
 [data-ar-design="remix"] .attendance_table_wrap table th.work_type:not([data-ui-fixed], [data-ui-fixed] *){width:136px;min-width:136px}
@@ -669,3 +667,23 @@
 [data-ar-design="remix"] [data-bulk-apply-arrow] [data-ar="icon"]:not([data-ui-fixed], [data-ui-fixed] *){width:32px;height:32px}
 /* シフト募集の日ごとの表：入れ物の真ん中に置く（左に寄せない）。 */
 [data-ar-design="remix"] [data-bulk-days] [data-ar="table"]>[data-part="viewport"]:not([data-ui-fixed], [data-ui-fixed] *){margin-inline:auto}
+/* 勤怠の表の行をそろえる（12/02）：1行の高さは表の行ごとの --att-line（表示中32px、時刻を入力している行は入力欄＋6px）。
+   時間の列・店舗の列・操作の列・日付がこの値を使うので、種類や行数が違っても同じ番目の行が同じ高さに並ぶ。
+   どのセルも上から並べ、1つだけ置く列（日付・形態・通勤手当）は1行目の高さの中央に置く（中央・下に寄らない）。 */
+[data-ar-design="remix"] .attendance_table_wrap tbody tr:not([data-ui-fixed], [data-ui-fixed] *){--att-line:32px}
+@media(max-width:499px){[data-ar-design="remix"] .attendance_table_wrap tbody tr:not([data-ui-fixed], [data-ui-fixed] *){--att-line:27px}}
+[data-ar-design="remix"] .attendance_table_wrap tbody tr:has(.shift_time_col > [data-ar="time-input"]):not([data-ui-fixed], [data-ui-fixed] *){--att-line:calc(var(--ar-size-control-md) + 6px)}
+[data-ar-design="remix"] .attendance_table_wrap tbody td:not([data-ui-fixed], [data-ui-fixed] *){vertical-align:top}
+[data-ar-design="remix"] .attendance_table_wrap .shift_time_col:not([data-ui-fixed], [data-ui-fixed] *){height:var(--att-line);min-height:0;margin:0}
+[data-ar-design="remix"] .attendance_table_wrap :is(.work_type_col,.hourly_paidhol_col,.carfare_col):not([data-ui-fixed], [data-ui-fixed] *){min-height:var(--att-line)}
+[data-ar-design="remix"] .attendance_table_wrap .branch_id_col:not([data-ui-fixed], [data-ui-fixed] *){align-items:flex-start}
+[data-ar-design="remix"] .attendance_table_wrap .branch_id_col>*:has(:is([data-ar="select"],[data-ar="tree-select"])):not([data-ui-fixed], [data-ui-fixed] *),[data-ar-design="remix"] .attendance_table_wrap .branch_id_col>:is([data-ar="select"],[data-ar="tree-select"]):not([data-ui-fixed], [data-ui-fixed] *){flex:1 1 auto;min-width:0;margin-top:calc((var(--att-line) - var(--ar-size-control-md)) / 2)}
+[data-ar-design="remix"] .attendance_table_wrap .operation_branchly_col:not([data-ui-fixed], [data-ui-fixed] *){display:flex;align-items:flex-start;justify-content:flex-start}
+[data-ar-design="remix"] .attendance_table_wrap .operation_branchly_col>.operation_button_wrap:not([data-ui-fixed], [data-ui-fixed] *){display:flex;align-items:center;gap:3px;height:var(--att-line)}
+[data-ar-design="remix"] .attendance_table_wrap .operation_branchly_col>.operation_button_wrap>.operation_button:not([data-ui-fixed], [data-ui-fixed] *){margin-left:0}
+[data-ar-design="remix"] .attendance_table_wrap tbody tr:has(.shift_time_col > [data-ar="time-input"]) td:has(.operation_col):not([data-ui-fixed], [data-ui-fixed] *){vertical-align:top}
+/* 1日に店舗が複数あるときは、店舗ごとのまとまりの間に線を引く（時間・店舗・操作の列で同じ高さに引くので、横に1本の区切りに見える）。 */
+[data-ar-design="remix"] .attendance_table_wrap :is(.branchly_shift+.branchly_shift,.branch_id_col+.branch_id_col,.operation_branchly_col+.operation_branchly_col):not([data-ui-fixed], [data-ui-fixed] *){box-shadow:inset 0 1px 0 var(--ar-color-border)}
+/* 追加・編集で店舗を選ぶ欄は列の幅の中に収める（列が広がらない）。 */
+[data-ar-design="remix"] .attendance_table_wrap .branch_id_col:has(:is([data-ar="select"],[data-ar="tree-select"])):not([data-ui-fixed], [data-ui-fixed] *){min-width:0;overflow:hidden}
+[data-ar-design="remix"] .attendance_table_wrap .branch_id_col :is([data-ar="select"],[data-ar="tree-select"]):not([data-ui-fixed], [data-ui-fixed] *){width:100%;max-width:100%;min-width:0}

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * ArShiftChart 1.2 — シフトのチャート。1行＝1人のバー（パターンの色・休憩は白い斜線）を、表示する時間の上に並べる。
+ * ArShiftChart 1.3 — シフトのチャート。1.3：シフトのある人は名前の下に時刻を出さない（バーと重複するため）。1行＝1人のバー（パターンの色・休憩は白い斜線）を、表示する時間の上に並べる。
  * バーのドラッグで移動・両端で伸び縮み・休憩の移動と伸び縮み（ドラッグの間隔できざむ）、空いた行のドラッグで追加、提出（緑の点線の枠）からの追加。
  * 下に1時間ごとの人数・募集・不足の行。上に表示する時間・シフトに合わせる・ドラッグの間隔・印刷。読み取り専用・スマホ・印刷用の形を持つ。
  * データは製品の形（0:00 からの分）で受け取り、変えた結果はイベントで返す（保存は製品）。
@@ -395,10 +395,11 @@ const view = computed(() =>
     const editable = rowEditable(r);
     const add = canAdd(r);
     const draft = d && d.key === r.key && d.kind !== "op" && d.moved ? d.draft : undefined;
+    // シフトのある人は時刻をバーに出しているので、名前の下には重ねて出さない（休み・提出・シフトなしの注記だけ出す）。
     const sub =
       r.sub ??
       (t.shifts.length
-        ? spanText(t.shifts)
+        ? ""
         : r.leave
           ? r.leave
           : r.available?.length
@@ -580,7 +581,7 @@ const keysId = `${uid}-keys`;
             <ArAvatar data-part="avatar" size="sm" :tone="v.tone" :src="v.r.image" :icon="avatarForm === 'balloon' ? 'user' : undefined" :text="v.initial" />
             <span data-part="name-text">
               <b data-part="name-main">{{ v.r.name }}</b>
-              <small data-part="name-sub">{{ v.sub }}</small>
+              <small v-if="v.sub" data-part="name-sub">{{ v.sub }}</small>
             </span>
           </slot>
         </div>

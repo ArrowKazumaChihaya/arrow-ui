@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * ArTimeChart 1.3 — 時間の横棒のチャート。month は1日＝1行の1か月（勤怠の種類ごとの色の帯・上の線がシフト・下の線が深夜）、day は1日の内容ごとの行。
+ * ArTimeChart 1.4 — 時間の横棒のチャート。1.4：month の stacked は行の上から並べる（シフトの線が上、その下に段）。month は1日＝1行の1か月（勤怠の種類ごとの色の帯・上の線がシフト・下の線が深夜）、day は1日の内容ごとの行。
  * 帯に乗せると「種類・時間帯・時間数」の吹き出し。month の日付は押せる（select。その日の大きなチャートを開く）。
  * キーボード：month の日付は Tab で移って Enter。行の読み上げに帯の中身（種類・時間帯）を含める。
  */
@@ -176,7 +176,8 @@ const stackedRowHeight = (r: ArTimeChartRow) => ({
 const rowBlockStyle = (x: StackBlock) => ({
   left: `${pct(x.start)}%`,
   width: `${pct(x.end) - pct(x.start)}%`,
-  bottom: `calc(var(--ar-chart-row-stack-line, 4px) + 8px + var(--ar-chart-row-stack-unit, 14px) * ${x.bottom})`,
+  // 1.4：行の上から並べる（シフトの線→基本の段→割増の段）。下からだと、帯が1つだけの日は行の下に寄り、日ごとに高さがそろわなかった。
+  top: `calc(6px + var(--ar-chart-row-stack-line, 4px) + 4px + var(--ar-chart-row-stack-unit, 14px) * ${x.bottom})`,
   height: `calc(var(--ar-chart-row-stack-unit, 14px) * ${x.height})`,
 });
 // シフトの線だけのとき（積む層が無いとき）は、上に空の段を残さない。

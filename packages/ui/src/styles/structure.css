@@ -100,7 +100,9 @@
 [data-ar="table"][data-sized] td[data-part="cell"]:has([data-ar="button"],[data-ar="text-input"],[data-ar="select"],[data-ar="time-input"],[data-ar="date-input"],input,textarea){overflow:visible}
 [data-ar="table"][data-sized] td[data-part="cell"] [data-part="person"]{min-width:0;max-width:100%}
 [data-ar="table"][data-sized] td[data-part="cell"] [data-part="person"]>[data-part="name"]{min-width:0;overflow:hidden}
-[data-ar="table"][data-sized] td[data-part="cell"] [data-part="person"]>[data-part="name"]>*{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+[data-ar="table"][data-sized] td[data-part="cell"] [data-part="person"]>[data-part="name"]>:not([data-part="sub"]){display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* 名前の下の行（コード・パターン）は色の印と文字を横に並べる（block にすると印が1行分取り、名前との間が空いて見えた）。 */
+[data-ar="table"][data-sized] td[data-part="cell"] [data-part="person"]>[data-part="name"]>[data-part="sub"]{display:flex;align-items:center;min-width:0;overflow:hidden;white-space:nowrap}
 [data-ar="table"][data-sized] th[data-part="header-cell"]>[data-part="sort"]{max-width:100%;min-width:0}
 [data-ar="table"][data-sized] th[data-part="header-cell"]>[data-part="sort"]>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 [data-ar="table"] th[data-kind]{box-sizing:border-box}

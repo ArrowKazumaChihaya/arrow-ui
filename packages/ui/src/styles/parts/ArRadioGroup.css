@@ -6,7 +6,6 @@
 /* 列・縦に並べたカードは、いちばん長い名前に合わせた同じ幅にする（入れ物いっぱいに伸ばさない。はい／いいえが画面の半分ずつになっていた）。
    block のとき・選択肢の下に中身（extra）があるときは今までどおり幅いっぱい。狭い画面では入れ物の幅まで縮む。 */
 [data-ar="radio-group"]:is([data-columns],[data-direction="vertical"]):not([data-block]):not(:has(>[data-part="extra"])),[data-ar="checkbox-group"][data-columns]:not([data-block])>[data-part="list"],[data-ar="checkbox-group"][data-variant="card"][data-direction="vertical"]:not([data-block]),[data-ar="flag-group"][data-variant="card"][data-direction="vertical"]:not([data-block]){width:fit-content;max-width:100%}
-[data-ar="radio-group"][data-columns]>[data-part="item"],[data-ar="checkbox-group"][data-columns]>[data-part="list"]>*{min-width:min(120px,100%)}
 /* ArRadioGroup のボタン型：本物のラジオを項目いっぱいに重ねる */
 [data-ar="radio-group"][data-type="button"]{display:inline-flex;flex-wrap:nowrap}
 [data-ar="radio-group"][data-type="button"][data-block]{display:flex}
