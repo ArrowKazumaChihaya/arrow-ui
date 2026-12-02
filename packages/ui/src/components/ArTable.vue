@@ -996,7 +996,12 @@ function relayout(): void {
   if (!root || !vp) return;
   const scale = Number.parseFloat(getComputedStyle(root).getPropertyValue("--ar-font-scale")) || 1;
   const body = tableEl.value?.querySelector("tbody") ?? root;
-  controlSm.value = Number.parseFloat(getComputedStyle(body).getPropertyValue("--ar-size-control-sm")) || 0;
+  // 行がまだ無い時の操作の列の幅に使う、表の中のボタンの大きさ（デザインが表の中のボタンを大きくしている時はその大きさ）。
+  const bodyStyle = getComputedStyle(body);
+  controlSm.value =
+    Number.parseFloat(bodyStyle.getPropertyValue("--ar-table-action-size")) ||
+    Number.parseFloat(bodyStyle.getPropertyValue("--ar-size-control-sm")) ||
+    0;
   const isNarrow = root.clientWidth < NARROW_WIDTH;
   if (scale !== fontScale.value || isNarrow !== narrow.value) {
     // 文字の大きさや詰めた幅が変わったら、ボタンの並びと見出しを測り直す。

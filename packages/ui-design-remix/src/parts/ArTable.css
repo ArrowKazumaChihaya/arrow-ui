@@ -290,3 +290,5 @@
 [data-ar-design="remix"] [data-ar="table"] :is(thead,tbody,tfoot)>tr>:is(td,th):is([data-kind="actions"],[data-col="actions"]):is([data-part="cell"],[data-part="header-cell"]):not([data-ar-x]){padding-left:12px;padding-right:12px}
 [data-ar-design="remix"] [data-ar="table"]:not([data-sized]) :is(thead,tbody,tfoot)>tr>:is(td,th):is([data-kind="actions"],[data-col="actions"]):is([data-part="cell"],[data-part="header-cell"]):not([data-ar-x]){width:1px;white-space:nowrap}
 [data-ar-design="remix"] [data-ar="table"] :is(thead,tbody,tfoot)>tr>td:is([data-kind="actions"],[data-col="actions"]):is([data-part="cell"])>[data-ar="cluster"]:not([data-ar-x]){flex-wrap:nowrap}
+/* 表の中の小さいボタンは 36px（上の規則）。行がまだ無い時の操作の列の幅も、この大きさで取っておく（追加の行が出ても列の幅が変わらない）。 */
+[data-ar-design="remix"] [data-ar="table"]{--ar-table-action-size:var(--ar-size-control-md)}
