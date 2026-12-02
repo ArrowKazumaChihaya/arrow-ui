@@ -667,3 +667,5 @@
 [data-ar-design="remix"] [data-bulk-apply] [data-ar="table"]:not([data-ui-fixed], [data-ui-fixed] *){background:var(--ar-color-surface)}
 [data-ar-design="remix"] [data-bulk-apply-arrow]:not([data-ui-fixed], [data-ui-fixed] *){display:flex;justify-content:center;color:var(--ar-accent)}
 [data-ar-design="remix"] [data-bulk-apply-arrow] [data-ar="icon"]:not([data-ui-fixed], [data-ui-fixed] *){width:32px;height:32px}
+/* シフト募集の日ごとの表：入れ物の真ん中に置く（左に寄せない）。 */
+[data-ar-design="remix"] [data-bulk-days] [data-ar="table"]>[data-part="viewport"]:not([data-ui-fixed], [data-ui-fixed] *){margin-inline:auto}

@@ -84,7 +84,7 @@ export const covers = {
   ArPayslipLine: "1.1.0",
   ArPayslipTable: "1.0.0",
   ArPdfViewer: "1.0.0",
-  ArPeriodBox: "1.1.0",
+  ArPeriodBox: "1.2.0",
   ArPeriodNav: "1.1.0",
   ArPills: "1.0.0",
   ArPointerBadge: "1.0.0",

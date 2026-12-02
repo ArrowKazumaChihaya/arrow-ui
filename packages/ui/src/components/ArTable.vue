@@ -381,6 +381,19 @@ const rowspanOf = (row: Row, c: ArTableColumn<Row>, i: number) => {
   for (let k = i; k < Math.min(props.rows.length, i + Math.max(1, base)); k++) n += lineCount(props.rows[k]!);
   return n;
 };
+/** rowSpan でまたぐまとまりの途中の行（下の線を引かない。同じ日の時間帯の2行目などを1つに見せる）。 */
+const spanContinues = computed(() => {
+  const out = new Set<number>();
+  const spanning = cols.value.filter((c) => c.rowSpan);
+  if (!spanning.length) return out;
+  props.rows.forEach((row, i) => {
+    for (const c of spanning) {
+      const n = spanOf(row, c, i);
+      for (let k = i; k < i + n - 1; k++) out.add(k);
+    }
+  });
+  return out;
+});
 const hoverKey = ref<ArRowKey | null>(null);
 
 /** 形（ArDesign.forms.ArTable.selectHead）：label は見出しのチェックの左に「全選択」の文字を出す。 */
@@ -1354,6 +1367,7 @@ const colspan = computed(
               :data-clickable="rowClickable || undefined"
               :data-line="anyLines ? j - 1 : undefined"
               :data-line-last="anyLines && j === lineCount(row) ? '' : undefined"
+              :data-span-continue="(spanContinues.has(i) && (!anyLines || j === lineCount(row))) || undefined"
               :data-drop="
                 dropAt?.key === keyOf(row) &&
                 dragging !== keyOf(row) &&

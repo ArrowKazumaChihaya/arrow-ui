@@ -55,6 +55,10 @@ export interface ArPeriodBoxProps {
   disabled?: boolean;
   /** 読み上げの名前（例：「募集する期間」）。 */
   label: string;
+  /** 1.2：false＝月の切り替えの右に「12月1日（火）〜12月31日（木）31日間」を出さない（月と前半・後半で分かる時）。 */
+  showPeriod?: boolean;
+  /** 1.2：月の切り替えなどを真ん中に置く（ポップアップの上に置く時）。 */
+  centered?: boolean;
   labels?: Partial<ArPeriodBoxLabels>;
 }
 

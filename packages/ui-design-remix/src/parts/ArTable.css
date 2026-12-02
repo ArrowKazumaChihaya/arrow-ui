@@ -292,3 +292,7 @@
 [data-ar-design="remix"] [data-ar="table"] :is(thead,tbody,tfoot)>tr>td:is([data-kind="actions"],[data-col="actions"]):is([data-part="cell"])>[data-ar="cluster"]:not([data-ar-x]){flex-wrap:nowrap}
 /* 表の中の小さいボタンは 36px（上の規則）。行がまだ無い時の操作の列の幅も、この大きさで取っておく（追加の行が出ても列の幅が変わらない）。 */
 [data-ar-design="remix"] [data-ar="table"]{--ar-table-action-size:var(--ar-size-control-md)}
+/* rowSpan でまたぐまとまりの途中の行は下の線を引かない（同じ日の2行目の時間帯を線で区切らない）。 */
+[data-ar-design="remix"] [data-ar="table"] tr[data-part="row"][data-span-continue]>td[data-part="cell"]:not([rowspan]){border-bottom-color:transparent}
+/* シフト募集・一括登録の「まとめて入れる」欄の中の表は、外の点線の枠と二重にならないよう枠を描かない。 */
+[data-ar-design="remix"] [data-bulk-apply] [data-ar="table"]>[data-part="viewport"]{border:0;border-radius:0;background:transparent}

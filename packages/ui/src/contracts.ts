@@ -146,7 +146,7 @@ export const contracts = {
   ArPayslip: "1.3.0",
   ArPayslipLine: "1.1.0",
   ArPayslipTable: "1.0.0",
-  ArPeriodBox: "1.1.0",
+  ArPeriodBox: "1.2.0",
   ArPeriodNav: "1.1.0",
   ArPunchButton: "1.0.0",
   ArPunchPanel: "1.1.0",

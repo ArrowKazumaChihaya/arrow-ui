@@ -12280,7 +12280,7 @@
  },
  {
   "name": "ArPeriodBox",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "期間の箱。1か月／半月／カスタムの切り替えと期間、中に決まり（スロット）、下に「適用」。\n期間は \"YYYY-MM-DD\" の start・end で受け渡し、1か月・半月を選ぶと月の初め〜末日、1〜15日／16日〜末日にそろえる。\n日付を直して1か月・半月に合わなくなったら「カスタム」に変える。形（range／nav）はデザインが選ぶ。\n1.1：modes にカスタムがないときは、日付を打つ欄を出さず、月の切り替え（半月は前半・後半）と期間の文字（曜日・日数つき）を出す。",
   "props": [
    {
@@ -12339,6 +12339,20 @@
     "type": "string",
     "required": true,
     "description": "読み上げの名前（例：「募集する期間」）。"
+   },
+   {
+    "name": "showPeriod",
+    "type": "boolean",
+    "required": false,
+    "description": "1.2：false＝月の切り替えの右に「12月1日（火）〜12月31日（木）31日間」を出さない（月と前半・後半で分かる時）。",
+    "default": "true"
+   },
+   {
+    "name": "centered",
+    "type": "boolean",
+    "required": false,
+    "description": "1.2：月の切り替えなどを真ん中に置く（ポップアップの上に置く時）。",
+    "default": "false"
    },
    {
     "name": "labels",

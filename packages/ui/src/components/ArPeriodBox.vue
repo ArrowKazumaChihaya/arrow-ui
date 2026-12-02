@@ -18,6 +18,8 @@ import type { ArDateRangeValue } from "./ArDateRange.contract";
 
 const props = withDefaults(defineProps<ArPeriodBoxProps>(), {
   modes: () => ["month", "half", "custom"],
+  showPeriod: true,
+  centered: false,
   applyText: undefined,
   applyDisabled: false,
   hint: undefined,
@@ -104,7 +106,7 @@ const monthLabel = computed(() => `${start.value.y}年${start.value.m}月`);
 </script>
 
 <template>
-  <div data-ar="period-box" data-part="root" :data-layout="layout" :data-disabled="disabled || undefined" role="group" :aria-label="label">
+  <div data-ar="period-box" data-part="root" :data-layout="layout" :data-disabled="disabled || undefined" :data-centered="centered || undefined" role="group" :aria-label="label">
     <div data-part="box">
       <template v-if="layout === 'nav'">
         <ArPeriodNav
@@ -159,7 +161,7 @@ const monthLabel = computed(() => `${start.value.y}年${start.value.m}月`);
             :disabled="disabled"
             @update:model-value="pickHalf"
           />
-          <span data-part="period" aria-live="polite">
+          <span v-if="showPeriod" data-part="period" aria-live="polite">
             <template v-for="(d, i) in [dayText(modelValue.start), dayText(modelValue.end)]" :key="i">
               <span v-if="i === 1" data-part="tilde">〜</span>
               <span data-part="date">{{ d.text }}<span data-part="weekday" :data-kind="d.kind">{{ d.weekday }}</span></span>
