@@ -51,7 +51,7 @@
 [data-ar="table"] td>[data-part="cell-editor"][data-editor="time-range"]{flex-wrap:nowrap}
 [data-ar="table"] td>[data-part="cell-editor"]>[data-part="line-remove"]{display:inline-flex;align-items:center;justify-content:center;flex:none;margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer}
 [data-ar="table"] td>[data-part="cell-editor"]>[data-part="line-remove"]:focus-visible{outline:revert}
-[data-ar="table"] td>[data-part="drag-handle"]:disabled{cursor:not-allowed}
+[data-ar="table"] td>[data-part="drag-handle"]:disabled{cursor:default}
 
 /* 折返し列はソートボタンの文字も列幅へ収める。 */
 [data-ar="table"] th[data-wrap]>[data-part="sort"]{max-width:100%;white-space:normal;overflow-wrap:anywhere}
@@ -67,4 +67,5 @@
 [data-ar="table"]>[data-part="scroll-shade"]{position:absolute;width:12px;pointer-events:none;opacity:0;transition:opacity .25s ease;z-index:4}
 [data-ar="table"]>[data-part="scroll-shade"][data-on]{opacity:1}
 /* 並べ替えを今だけ止めている時（追加・編集中など）は、つまみを隠して場所だけ残す（列の幅・項目名の位置を変えない）。 */
-[data-ar="table"] [data-part="drag-handle"][data-idle]{visibility:hidden}
+/* 並べ替えられない時もつまみは消さずに薄く出す（表ごとに消える・消えないが分かれていた）。 */
+[data-ar="table"] [data-part="drag-handle"][data-idle]{opacity:.35;cursor:default;pointer-events:none}

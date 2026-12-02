@@ -11,6 +11,8 @@
 [data-ar="profile-card"][data-layout="compact"] [data-part="summary"]{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:16px}
 [data-ar="profile-card"][data-layout="compact"] [data-part="header"]{display:contents}
 [data-ar="profile-card"][data-layout="compact"] [data-part="identity"]{flex:0 1 auto;align-items:center;gap:12px}
+/* 写真と名前の場所は名前の長さによらず同じ幅にとり、右の権限・所属などの位置を人ごとに動かさない（長い名前は折り返す）。 */
+@container (min-width:601px){[data-ar="profile-card"][data-layout="compact"] [data-part="identity"]{flex:0 0 16rem;width:16rem}}
 [data-ar="profile-card"][data-layout="compact"] [data-part="summary"]>[data-ar="descriptions"]{flex:1 1 24rem;min-width:0}
 /* 項目は2段に並べる（上：1つ目・3つ目・5つ目…／下：2つ目・4つ目…の列ごと）。横一列に5つ並ぶと読みにくかった。狭い時は折り返す */
 [data-ar="profile-card"][data-layout="compact"] [data-ar="descriptions"]>[data-part="list"]{display:grid;grid-auto-flow:column;grid-template-rows:auto auto;grid-template-columns:none;grid-auto-columns:max-content;justify-content:start;align-items:center;gap:8px 16px}

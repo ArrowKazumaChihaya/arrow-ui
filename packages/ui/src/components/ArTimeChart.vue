@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * ArTimeChart 1.4 — 時間の横棒のチャート。1.4：month の stacked は行の上から並べる（シフトの線が上、その下に段）。month は1日＝1行の1か月（勤怠の種類ごとの色の帯・上の線がシフト・下の線が深夜）、day は1日の内容ごとの行。
+ * ArTimeChart 1.5 — 時間の横棒のチャート。1.5：行の高さの下限を --ar-chart-row-min で決められる。1.4：month の stacked は行の上から並べる（シフトの線が上、その下に段）。month は1日＝1行の1か月（勤怠の種類ごとの色の帯・上の線がシフト・下の線が深夜）、day は1日の内容ごとの行。
  * 帯に乗せると「種類・時間帯・時間数」の吹き出し。month の日付は押せる（select。その日の大きなチャートを開く）。
  * キーボード：month の日付は Tab で移って Enter。行の読み上げに帯の中身（種類・時間帯）を含める。
  */
@@ -63,7 +63,7 @@ const barsOf = (r: ArTimeChartRow) => [...r.bars, ...(r.tracks?.flatMap((t) => t
 const thinTrack = (t: ArTimeChartTrack) => t.bars.length > 0 && t.bars.every(b => b.kind === "shift" || b.kind === "night");
 const trackHeight = (t: ArTimeChartTrack) => thinTrack(t) ? "var(--ar-chart-track-line-height, 8px)" : "var(--ar-chart-track-height, 22px)";
 const rowHeight = (r: ArTimeChartRow) => tracksOf(r).length
-  ? { minHeight: `calc(${tracksOf(r).map(trackHeight).join(" + ")} + 12px)` } : undefined;
+  ? { minHeight: `max(var(--ar-chart-row-min, 0px), calc(${tracksOf(r).map(trackHeight).join(" + ")} + 12px))` } : undefined;
 
 const range = computed<[number, number]>(() => {
   if (props.range) return [props.range[0], props.range[1]];
@@ -171,7 +171,8 @@ const rowStack = (r: ArTimeChartRow) => stackOf(tracksOf(r).length ? tracksOf(r)
 const rowStackTotal = (r: ArTimeChartRow) => Math.max(0, ...rowStack(r).map((x) => x.bottom + x.height));
 const rowShiftLines = (r: ArTimeChartRow) => barsOf(r).filter((b) => b.kind === "shift");
 const stackedRowHeight = (r: ArTimeChartRow) => ({
-  minHeight: `calc(var(--ar-chart-row-stack-unit, 14px) * ${Math.max(1, rowStackTotal(r))} + var(--ar-chart-row-stack-line, 4px) + 14px)`,
+  // 行の高さの下限はデザインが --ar-chart-row-min で決める（表とそろえるため）。
+  minHeight: `max(var(--ar-chart-row-min, 0px), calc(var(--ar-chart-row-stack-unit, 14px) * ${Math.max(1, rowStackTotal(r))} + var(--ar-chart-row-stack-line, 4px) + 14px))`,
 });
 const rowBlockStyle = (x: StackBlock) => ({
   left: `${pct(x.start)}%`,

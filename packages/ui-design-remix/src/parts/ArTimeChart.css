@@ -1,4 +1,4 @@
-/* @covers ArTimeChart 1.4.0 */
+/* @covers ArTimeChart 1.5.0 */
 /* ArTimeChart：勤怠キャンバスの勤怠詳細の「チャート」（.r-chleg 凡例 11.5px・16×10 角丸3 の色、.r-chg 角丸12・ln の内側の線、見出し acc-50 の 30px・11.5px 700 acc-ink、目盛り 10.5px 700、
    日の名前 168px（12.5px 700・曜日 日は赤 土は青・形態 11px mute）、帯の場所 高さ38・ln-2 の上の線・#EEF1F4 の目盛りの線、土日は #FAFBFD の地・有給全日は斜線の地、
    帯：シフトは上の 4px の線（#5591CE）、勤務は 13px から 16px の角丸4（通常 #4EB187。割増の色は今の ARROW と同じ系統：法定内残業 #FFA8A8・法定外残業 #FF5656・週 #BE3F3F・月 #742828・60時間 #DB0000・法定外休日 #FFF27A・法定休日 #DCCF56）、深夜は下の 4px の線（#6126A5）、休憩は灰色の斜線、打刻もれは赤い斜線）
@@ -83,7 +83,7 @@
 [data-ar-design="remix"] [data-ar="time-chart"][data-compact]>[data-part="stack"]>[data-part="stack-inner"]{margin-inline:10px}
 
 /* month の stacked：1段 14px・シフトの線 4px（行の高さは段の数に合わせる） */
-[data-ar-design="remix"] [data-ar="time-chart"][data-mode="month"]{--ar-chart-row-stack-unit:14px;--ar-chart-row-stack-line:4px}
+[data-ar-design="remix"] [data-ar="time-chart"][data-mode="month"]{--ar-chart-row-stack-unit:14px;--ar-chart-row-stack-line:4px;--ar-chart-row-min:44px}
 [data-ar-design="remix"] [data-ar="time-chart"] [data-part="lane"]>[data-ar="tooltip"][data-row-block] [data-part="block"]{border-radius:1px}
 [data-ar-design="remix"] [data-ar="time-chart"] [data-part="lane"]>[data-ar="tooltip"][data-row-line] [data-part="block"]{border-radius:2px}
 /* stacked の行：month の帯の置き方（上から13px・高さ16px）を使わず、行の上から並べる（シフトの細い線→段。段の位置は部品が top で決める） */
@@ -94,3 +94,9 @@
 [data-ar-design="remix"] [data-ar="time-chart"]>[data-part="grid"]>[data-part="head"]>[data-part="head-info"]{color:var(--ar-accent-ink);font-size:calc(11.5px * var(--ar-font-scale, 1));font-weight:700}
 [data-ar-design="remix"] [data-ar="time-chart"]>[data-part="grid"]>[data-part="row"]>[data-part="info"]{border-top:1px solid var(--ar-color-border-subtle);border-right:1px solid var(--ar-color-border-subtle);background:#fff;color:var(--ar-color-text);font-size:calc(12px * var(--ar-font-scale, 1));line-height:1.4}
 [data-ar-design="remix"] [data-ar="time-chart"]>[data-part="grid"]>:is([data-part="head"],[data-part="row"])>:is([data-part="head-info"],[data-part="info"])>[data-part="info-cell"]{padding:4px 8px;text-align:center}
+/* 1.4：month は勤怠詳細のほかのタブ（表）とそろえる：見出しは 13px・700・中央、値は 13.5px、1行は 44px（表の行と同じ高さ）。 */
+[data-ar-design="remix"] [data-ar="time-chart"][data-mode="month"]>[data-part="grid"]>[data-part="head"]>*{height:44px}
+[data-ar-design="remix"] [data-ar="time-chart"][data-mode="month"]>[data-part="grid"]>[data-part="head"]>:is([data-part="head-label"],[data-part="head-info"]){justify-content:center;padding-left:0;font-size:calc(13px * var(--ar-font-scale, 1));font-weight:700;letter-spacing:0}
+[data-ar-design="remix"] [data-ar="time-chart"][data-mode="month"]>[data-part="grid"]>[data-part="head"]>[data-part="head-info"]>[data-part="info-cell"]{display:flex;align-items:center;justify-content:center}
+[data-ar-design="remix"] [data-ar="time-chart"][data-mode="month"]>[data-part="grid"]>[data-part="row"]>:is([data-part="row-label"],[data-part="lane"],[data-part="info"]){min-height:44px}
+[data-ar-design="remix"] [data-ar="time-chart"][data-mode="month"]>[data-part="grid"]>[data-part="row"]>[data-part="info"]{font-size:calc(13.5px * var(--ar-font-scale, 1))}
