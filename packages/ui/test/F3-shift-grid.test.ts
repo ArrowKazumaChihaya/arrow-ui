@@ -63,6 +63,17 @@ describe("ArShiftGrid", () => {
     expect(cell(w, 1, 2).get('[data-part="avail"]').text()).toBe("提");
   });
 
+  it("入れない日として提出したマスは「入れない」の札、表示内容で提出を消すと出さない", async () => {
+    const c2 = { ...cells, "2": { ...cells["2"], "2026-10-19": { unavailable: true } } };
+    const w = mount(ArShiftGrid, { props: { ...base, cells: c2 } });
+    const tag = cell(w, 1, 1).get('[data-part="unavailable"] [data-part="detail-tag"]');
+    expect(tag.attributes("data-kind")).toBe("unavailable");
+    expect(tag.text()).toBe("入れない");
+    await w.setProps({ show: { avail: false } });
+    expect(cell(w, 1, 1).find('[data-part="unavailable"]').exists()).toBe(false);
+    w.unmount();
+  });
+
   it("キーボード：矢印で選び、Shift で広げ、コピー・貼り付け・削除・元に戻す・やり直す", async () => {
     const w = mount(ArShiftGrid, { props: base, attachTo: document.body });
     const vp = w.get('[data-part="viewport"]');

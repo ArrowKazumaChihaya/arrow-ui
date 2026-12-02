@@ -51,6 +51,8 @@ export interface ArShiftGridCell {
   leave?: boolean | { label?: string; time?: ArShiftGridTime };
   /** 提出（勤務可能）。シフトがない日に緑の点線の「希望」で出し、押すと avail イベント。シフトがある日は右上の小さな印（時間は吹き出し）。 */
   avail?: { times: readonly ArShiftGridTime[]; note?: string } | null;
+  /** 1.4：入れない日として提出した（シフトのないマスに「入れない」の札を出す。表示内容の「提出」と同じく出し分ける）。 */
+  unavailable?: boolean;
   /** このマスは変えられない（権限など）。ロックの日は ArShiftGridDay.locked。 */
   readonly?: boolean;
   /** 吹き出しの文字を自分で作る（改行は \n）。 */
@@ -266,6 +268,9 @@ export interface ArShiftGridLabels {
   /** 全日の有給の札（「全日有給」）。 */
   leaveAllTag: string;
   availTag: string;
+  /** 1.4：入れない日として提出したマスの札の名前・文字。 */
+  unavailable: string;
+  unavailableTag: string;
   noShift: string;
   noPattern: string;
   weekdays: readonly string[];

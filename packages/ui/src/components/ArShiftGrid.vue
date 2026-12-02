@@ -126,6 +126,8 @@ const L = computed<ArShiftGridLabels>(() => ({
   leaveTag: "有",
   leaveAllTag: "全日有給",
   availTag: "提",
+  unavailable: "入れない日",
+  unavailableTag: "入れない",
   noShift: "シフトなし",
   noPattern: "パターンなし",
   weekdays: ["日", "月", "火", "水", "木", "金", "土"],
@@ -342,6 +344,8 @@ interface CellView {
   availText: string;
   /** 提出だけのマスの時刻（「提」の札の後ろに並べる）。 */
   availLines: string[];
+  /** 入れない日として提出したマス（シフトがない時に「入れない」の札）。 */
+  unavailable: boolean;
   tip: TipRow[];
   aria: string;
   locked: boolean;
@@ -454,6 +458,7 @@ const cellViews = computed<CellView[][]>(() => {
         avail,
         availText,
         availLines,
+        unavailable: !shift && !leave && !avail && show.value.avail && !!c?.unavailable,
         tip: tipRows,
         aria: (tipRows.length ? tipRows : tip).map((r) => [r.label, ...r.values].filter(Boolean).join(" ")).join("、") || `${m.name}　${dv.dateText}　${L.value.noShift}`,
         locked: dv.locked || !!dv.d.locked,
@@ -1174,6 +1179,7 @@ const dayOf = (dv: DayView) => dv.d;
                       </template>
                       <template v-else>○</template>
                     </button>
+                    <span v-else-if="cv(mv.r, c).unavailable" data-part="unavailable" :title="L.unavailable"><b data-part="detail-tag" data-kind="unavailable">{{ L.unavailableTag }}</b></span>
                   </template>
                   <span
                     v-else

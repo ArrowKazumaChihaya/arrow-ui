@@ -154,7 +154,7 @@ export const contracts = {
   ArSectionHead: "1.0.0",
   ArShiftChart: "1.2.0",
   ArShiftDaySheet: "1.0.0",
-  ArShiftGrid: "1.3.0",
+  ArShiftGrid: "1.4.0",
   ArShiftViewTable: "1.0.1",
   ArThumbnail: "1.3.0",
   ArTimeChart: "1.3.0",

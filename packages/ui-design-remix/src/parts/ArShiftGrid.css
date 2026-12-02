@@ -1,4 +1,4 @@
-/* @covers ArShiftGrid 1.3.0 */
+/* @covers ArShiftGrid 1.4.0 */
 /* ArShiftGrid：シフトキャンバスのテーブルタブ（RxTable・RxBar・RxTableOpts・RxSpTable）。
    表 .v-tw（角丸14・ln の内側の線・白）、見出し .v-h1（42px・acc-50・12px 700、曜日 10px 600、今日は 22px の acc の丸と下の 2px の線、非公開は薄く）、
    .v-h2（30px・鍵／目の印 12px #8592A0、チャートは 6 12 18 24 の 9.5px の目盛り）、.v-h3 イベント（10px 700 の色の点と名前）、
@@ -161,3 +161,6 @@
 /* 時刻のない札（全日有給など）は、時刻の列と間をあけずにマスの真ん中に置く。 */
 [data-ar-design="remix"] [data-ar="shift-grid"] [data-part="cell"]>:is([data-part="shift"],[data-part="avail"])>[data-part="detail"]>[data-part="detail-tag"]:has(+ [data-part="times"]:empty){grid-column:1 / -1;justify-self:center}
 [data-ar-design="remix"] [data-ar="shift-grid"] [data-part="cell"]>:is([data-part="shift"],[data-part="avail"])>[data-part="detail"]>[data-part="times"]:empty{display:none}
+/* 1.4：入れない日として提出したマス。シフトのない日に「入れない」の札をマスの真ん中に（薄い赤）。 */
+[data-ar-design="remix"] [data-ar="shift-grid"] [data-part="cell"]>[data-part="unavailable"]{display:flex;align-items:center;justify-content:center;width:100%;height:100%}
+[data-ar-design="remix"] [data-ar="shift-grid"] [data-part="cell"]>[data-part="unavailable"]>[data-part="detail-tag"][data-kind="unavailable"]{display:inline-flex;align-items:center;justify-content:center;height:1.5em;padding:0 5px;border-radius:4px;background:var(--ar-color-danger-faint,#FDECEC);color:var(--ar-color-danger-ink,#B42318);font-size:.86em;font-weight:700;line-height:1;white-space:nowrap}
