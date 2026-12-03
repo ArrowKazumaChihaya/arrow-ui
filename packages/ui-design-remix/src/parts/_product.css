@@ -460,7 +460,8 @@
 /* 勤怠の表（勤怠表・集計・備考）：見出しは左寄せなので、値も左に寄せて縦をそろえる（操作の列は除く）。
    時間の列（通常〜合計）は幅を取り、「7時間00分」と隣の列の値の間をあける。 */
 [data-ar-design="remix"] .attendance_table_wrap table tbody td:not(.operation):not([data-ui-fixed], [data-ui-fixed] *){text-align:start}
-[data-ar-design="remix"] .attendance_table_wrap :is(.date_col,.carfare_col):not([data-ui-fixed], [data-ui-fixed] *){justify-content:flex-start}
+/* 日付は列の中央に置く（マイページの勤怠詳細・打刻申請のように日付の列が広い表で、日付だけ左に寄って見えた）。 */
+[data-ar-design="remix"] .attendance_table_wrap .carfare_col:not([data-ui-fixed], [data-ui-fixed] *){justify-content:flex-start}
 /* 形態（選択でも文字でも）と有給の半日・時間の時間帯は中央に置く（見出しと同じく中央。編集中に文字に変わっても位置が変わらない）。 */
 [data-ar-design="remix"] .attendance_table_wrap :is(.work_type_col,.hourly_paidhol_col):not([data-ui-fixed], [data-ui-fixed] *){justify-content:center;text-align:center}
 [data-ar-design="remix"] .attendance_table_wrap .branchly_shift:not([data-ui-fixed], [data-ui-fixed] *){text-align:start}
@@ -703,5 +704,10 @@
 /* 日付・店舗は、高さを部品から決めない表（備考タブなど）でも1行分の高さをとり、1行目の中央に置く（備考タブだけ左上に寄っていた）。 */
 [data-ar-design="remix"] .attendance_table_wrap :is(.date_col,.branch_id_col):not([data-ui-fixed], [data-ui-fixed] *){min-height:var(--att-line)}
 [data-ar-design="remix"] .attendance_table_wrap .branch_id_col:not([data-ui-fixed], [data-ui-fixed] *){line-height:var(--att-line)}
+/* 操作の列のまとまりも、店舗・時間のまとまりと同じく「1行の高さ＋上下3px」で数え、上から並べる（操作の列だけ上下の余白を高さに含めていて、まとまり1つごとに6pxずれ、2つ目のボタンと区切りの線が他の列と合っていなかった）。 */
+[data-ar-design="remix"] .attendance_table_wrap .operation_branchly_col:not([data-ui-fixed], [data-ui-fixed] *){box-sizing:content-box;padding-top:3px;padding-bottom:3px}
+[data-ar-design="remix"] .attendance_table_wrap .operation_daily_col:not([data-ui-fixed], [data-ui-fixed] *){vertical-align:top}
+[data-ar-design="remix"] .attendance_table_wrap .operation_branchly_col>.operation_button_wrap>.operation_button:not([data-ui-fixed], [data-ui-fixed] *){display:flex;align-items:center}
+[data-ar-design="remix"] .attendance_table_wrap tbody td:has(.operation_col):not([data-ui-fixed], [data-ui-fixed] *){vertical-align:top}
 /* 店舗が1つの会社の管理者には店舗を選ぶ欄を出さない（空の置き場所だけになる）。その置き場所が1行分と間隔を取り、タブの下などに間が空いていたので、置き場所ごと消す。 */
 [data-ar-design="remix"] :is(.branch_selector_page_component,.branch_selector_component):has(.branch_selector_blank):not(:has(.branch_selector_wrap)):not([data-ui-fixed], [data-ui-fixed] *){display:none}
