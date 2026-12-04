@@ -711,3 +711,13 @@
 [data-ar-design="remix"] .attendance_table_wrap tbody td:has(.operation_col):not([data-ui-fixed], [data-ui-fixed] *){vertical-align:top}
 /* 店舗が1つの会社の管理者には店舗を選ぶ欄を出さない（空の置き場所だけになる）。その置き場所が1行分と間隔を取り、タブの下などに間が空いていたので、置き場所ごと消す。 */
 [data-ar-design="remix"] :is(.branch_selector_page_component,.branch_selector_component):has(.branch_selector_blank):not(:has(.branch_selector_wrap)):not([data-ui-fixed], [data-ui-fixed] *){display:none}
+/* 項目1つ分の入力欄だけを表の行に出す（入社の入力項目の設定・入社テンプレート・デフォルト値）。
+   入力フォーム（カード→小見出し→項目の行）から、枠・見出し・項目名を消して、入力欄だけを残す。項目名は表の行に出ている。 */
+[data-ar-design="remix"] [data-item-field-only] :is([data-ar="card"],[data-ar="card"]>[data-part="body"],[data-ar="sub-item"],[data-ar="sub-item"]>[data-part="content"]):not([data-ui-fixed], [data-ui-fixed] *){display:contents}
+[data-ar-design="remix"] [data-item-field-only] :is([data-ar="card"]>[data-part="head"],[data-ar="sub-item"]>[data-part="title"]):not([data-ui-fixed], [data-ui-fixed] *){display:none}
+[data-ar-design="remix"] [data-item-field-only] [data-ar="item"]:not([data-ui-fixed], [data-ui-fixed] *){display:block;border:0;padding:0;min-height:0;background:none}
+[data-ar-design="remix"] [data-item-field-only] [data-ar="item"]>[data-part="content"]:not([data-ui-fixed], [data-ui-fixed] *){padding:0;min-width:0}
+/* 1つ目の項目名は出さない。2つ目からの行（健康保険組合・源泉所得税を計算しない理由など）は、入力欄の上に小さく名前を出す。 */
+[data-ar-design="remix"] [data-item-field-only] [data-ar="item"]>[data-part="title"]:not([data-ui-fixed], [data-ui-fixed] *){display:none}
+[data-ar-design="remix"] [data-item-field-only] [data-ar="item"]~[data-ar="item"]:not([data-ui-fixed], [data-ui-fixed] *){margin-top:var(--ar-space-2,8px)}
+[data-ar-design="remix"] [data-item-field-only] [data-ar="item"]~[data-ar="item"]>[data-part="title"]:not([data-ui-fixed], [data-ui-fixed] *){display:block;width:auto;padding:0 0 var(--ar-space-1,4px);font-size:var(--ar-font-size-sm,12px)}
