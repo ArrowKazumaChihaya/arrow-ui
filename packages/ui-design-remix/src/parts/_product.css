@@ -720,4 +720,4 @@
 /* 1つ目の項目名は出さない。2つ目からの行（健康保険組合・源泉所得税を計算しない理由など）は、入力欄の上に小さく名前を出す。 */
 [data-ar-design="remix"] [data-item-field-only] [data-ar="item"]>[data-part="title"]:not([data-ui-fixed], [data-ui-fixed] *){display:none}
 [data-ar-design="remix"] [data-item-field-only] [data-ar="item"]~[data-ar="item"]:not([data-ui-fixed], [data-ui-fixed] *){margin-top:var(--ar-space-2,8px)}
-[data-ar-design="remix"] [data-item-field-only] [data-ar="item"]~[data-ar="item"]>[data-part="title"]:not([data-ui-fixed], [data-ui-fixed] *){display:block;width:auto;padding:0 0 var(--ar-space-1,4px);font-size:var(--ar-font-size-sm,12px)}
+[data-ar-design="remix"] [data-item-field-only] [data-ar="item"]~[data-ar="item"]>[data-part="title"]:not([data-ui-fixed], [data-ui-fixed] *){display:block;width:auto;padding:0 0 var(--ar-space-1,4px);font-size:calc(12px * var(--ar-font-scale, 1))}
