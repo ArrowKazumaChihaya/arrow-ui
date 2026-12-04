@@ -14,6 +14,7 @@ export type ArTimeChartKind =
   | "overtime"
   | "weekOver"
   | "monthOver"
+  | "yearOver"
   | "sixtyOver"
   | "outhol"
   | "lawhol"
@@ -27,7 +28,7 @@ export interface ArTimeChartBar {
   /** 終わり（0:00 からの分。翌日は 1440 を足す）。 */
   end: number;
   /**
-   * 種類。shift＝シフト（month は上の線）、work＝通常勤務、preover＝法定内残業、overtime＝法定外残業（weekOver 週・monthOver 月・sixtyOver 60時間超）、
+   * 種類。shift＝シフト（month は上の線）、work＝通常勤務、preover＝法定内残業、overtime＝法定外残業（weekOver 週・monthOver 月・yearOver 年＝年単位変形労働制の対象期間・sixtyOver 60時間超）、
    * outhol＝法定外休日勤務、lawhol＝法定休日勤務、night＝深夜（month は下の線）、break＝休憩（斜線）、missing＝打刻もれ（赤い斜線）。
    */
   kind: ArTimeChartKind;

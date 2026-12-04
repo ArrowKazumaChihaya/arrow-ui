@@ -1,4 +1,4 @@
-/* @covers ArTimeChart 1.5.0 */
+/* @covers ArTimeChart 1.6.0 */
 /* ArTimeChart：勤怠キャンバスの勤怠詳細の「チャート」（.r-chleg 凡例 11.5px・16×10 角丸3 の色、.r-chg 角丸12・ln の内側の線、見出し acc-50 の 30px・11.5px 700 acc-ink、目盛り 10.5px 700、
    日の名前 168px（12.5px 700・曜日 日は赤 土は青・形態 11px mute）、帯の場所 高さ38・ln-2 の上の線・#EEF1F4 の目盛りの線、土日は #FAFBFD の地・有給全日は斜線の地、
    帯：シフトは上の 4px の線（#5591CE）、勤務は 13px から 16px の角丸4（通常 #4EB187。割増の色は今の ARROW と同じ系統：法定内残業 #FFA8A8・法定外残業 #FF5656・週 #BE3F3F・月 #742828・60時間 #DB0000・法定外休日 #FFF27A・法定休日 #DCCF56）、深夜は下の 4px の線（#6126A5）、休憩は灰色の斜線、打刻もれは赤い斜線）
@@ -46,7 +46,7 @@
 [data-ar-design="remix"] [data-ar="time-chart"] [data-kind="work"]{background:#4EB187}
 /* 色は今の ARROW（classic）と同じ系統にする（使っている人が見慣れた色。法定休日は黄、法定外休日は淡い黄、残業は赤の系統、深夜は紫） */
 [data-ar-design="remix"] [data-ar="time-chart"] [data-kind="preover"]{background:#FFA8A8}
-[data-ar-design="remix"] [data-ar="time-chart"] :is([data-kind="overtime"],[data-kind="weekOver"],[data-kind="monthOver"],[data-kind="sixtyOver"]){background:#D86A3A}
+[data-ar-design="remix"] [data-ar="time-chart"] :is([data-kind="overtime"],[data-kind="weekOver"],[data-kind="monthOver"],[data-kind="yearOver"],[data-kind="sixtyOver"]){background:#D86A3A}
 [data-ar-design="remix"] [data-ar="time-chart"] [data-kind="outhol"]{background:#FFF27A}
 [data-ar-design="remix"] [data-ar="time-chart"] [data-kind="lawhol"]{background:#DCCF56}
 [data-ar-design="remix"] [data-ar="time-chart"] [data-kind="night"]{background:#6126A5}
@@ -62,6 +62,7 @@
 [data-ar-design="remix"] [data-ar="time-chart"] [data-kind="overtime"]{background:#FF5656}
 [data-ar-design="remix"] [data-ar="time-chart"] [data-kind="weekOver"]{background:#BE3F3F}
 [data-ar-design="remix"] [data-ar="time-chart"] [data-kind="monthOver"]{background:#742828}
+[data-ar-design="remix"] [data-ar="time-chart"] [data-kind="yearOver"]{background:#3D1414}
 [data-ar-design="remix"] [data-ar="time-chart"] [data-kind="sixtyOver"]{background:#DB0000}
 
 [data-ar-design="remix"] [data-ar="time-chart"]{--ar-chart-track-height:18px;--ar-chart-track-bar-height:12px}

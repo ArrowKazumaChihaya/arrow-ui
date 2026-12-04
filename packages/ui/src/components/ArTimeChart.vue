@@ -33,6 +33,7 @@ const KIND: Record<ArTimeChartKind, string> = {
   overtime: "法定外残業",
   weekOver: "週の法定外残業",
   monthOver: "月の法定外残業",
+  yearOver: "年の法定外残業",
   sixtyOver: "60時間超の残業",
   outhol: "法定外休日",
   lawhol: "法定休日",
@@ -95,7 +96,7 @@ const clock = (m: number) => {
   return `${h}:${String(((m % 60) + 60) % 60).padStart(2, "0")}`;
 };
 const lane = (k: ArTimeChartKind) =>
-  props.mode !== "month" ? "main" : k === "shift" ? "shift" : k === "night" ? "night" : ["preover", "overtime", "weekOver", "monthOver", "sixtyOver"].includes(k) ? "over" : "main";
+  props.mode !== "month" ? "main" : k === "shift" ? "shift" : k === "night" ? "night" : ["preover", "overtime", "weekOver", "monthOver", "yearOver", "sixtyOver"].includes(k) ? "over" : "main";
 const tipOf = (b: ArTimeChartBar) => {
   if (b.tip) return b.tip;
   const lines = [b.name ?? kindName(b.kind)];
@@ -130,7 +131,7 @@ const rowAria = (r: ArTimeChartRow) =>
 const legendKinds = computed<ArTimeChartKind[]>(() => {
   if (!props.legend) return [];
   if (Array.isArray(props.legend)) return [...props.legend];
-  const order: ArTimeChartKind[] = ["work", "preover", "overtime", "weekOver", "monthOver", "sixtyOver", "outhol", "lawhol", "night", "shift", "break", "missing"];
+  const order: ArTimeChartKind[] = ["work", "preover", "overtime", "weekOver", "monthOver", "yearOver", "sixtyOver", "outhol", "lawhol", "night", "shift", "break", "missing"];
   const seen = new Set(props.rows.flatMap((r) => barsOf(r).map((b) => b.kind)));
   return order.filter((k) => seen.has(k));
 });
