@@ -2593,10 +2593,16 @@ ul
 .date_col[data-v-ui040a3e8cc0ed]:where([data-ar-design="classic"], [data-ar-design="classic"] *),
 .work_type_col[data-v-ui040a3e8cc0ed]:where([data-ar-design="classic"], [data-ar-design="classic"] *),
 .hourly_paidhol_col[data-v-ui040a3e8cc0ed]:where([data-ar-design="classic"], [data-ar-design="classic"] *),
-.branchly_shift[data-v-ui040a3e8cc0ed]:where([data-ar-design="classic"], [data-ar-design="classic"] *),
 .branch_id_col[data-v-ui040a3e8cc0ed]:where([data-ar-design="classic"], [data-ar-design="classic"] *),
 .carfare_col[data-v-ui040a3e8cc0ed]:where([data-ar-design="classic"], [data-ar-design="classic"] *) {
   padding: 3px 8px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+/* 時刻の列幅は入力欄の幅に合わせてあるため、左右の余白を付けると入力欄の右側が切れる。 */
+.branchly_shift[data-v-ui040a3e8cc0ed]:where([data-ar-design="classic"], [data-ar-design="classic"] *) {
+  padding: 3px 0;
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -2648,10 +2654,6 @@ ul
 .attendance_table_wrap.separated_break_table
   .carfare_col[data-v-ui040a3e8cc0ed]:where([data-ar-design="classic"], [data-ar-design="classic"] *) {
   padding: 3px 5px;
-}
-.attendance_table_wrap.separated_break_table
-  .branchly_shift[data-v-ui040a3e8cc0ed]:where([data-ar-design="classic"], [data-ar-design="classic"] *) {
-  padding: 3px 0;
 }
 .operation_branchly_col[data-v-ui040a3e8cc0ed]:where([data-ar-design="classic"], [data-ar-design="classic"] *) {
   padding: 3px 0;
@@ -2893,10 +2895,6 @@ ul
 .attendance_table_wrap.separated_break_table
   .carfare_col[data-v-ui040a3e8cc0ed]:where([data-ar-design="classic"], [data-ar-design="classic"] *) {
   padding: 3px 4px;
-}
-.attendance_table_wrap.separated_break_table
-  .branchly_shift[data-v-ui040a3e8cc0ed]:where([data-ar-design="classic"], [data-ar-design="classic"] *) {
-  padding: 3px 0;
 }
 .attendance_table_wrap
   th[data-v-ui040a3e8cc0ed]:where([data-ar-design="classic"], [data-ar-design="classic"] *) {

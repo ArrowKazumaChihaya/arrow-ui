@@ -8735,12 +8735,15 @@ td:has(div)
 .attendance_table_wrap
   .branch_id_col[data-v-uica23177efdef]:where([data-ar-design="classic"], [data-ar-design="classic"] *),
 .attendance_table_wrap
-  .branchly_shift[data-v-uica23177efdef]:where([data-ar-design="classic"], [data-ar-design="classic"] *),
-.attendance_table_wrap
   .remark_col[data-v-uica23177efdef]:where([data-ar-design="classic"], [data-ar-design="classic"] *),
 .attendance_table_wrap
   .empty_col[data-v-uica23177efdef]:where([data-ar-design="classic"], [data-ar-design="classic"] *) {
   padding: 3px 8px;
+}
+/* 勤怠表と同じく、時刻の列には左右の余白を付けない。 */
+.attendance_table_wrap
+  .branchly_shift[data-v-uica23177efdef]:where([data-ar-design="classic"], [data-ar-design="classic"] *) {
+  padding: 3px 0;
 }
 .attendance_table_wrap.separated_break_table
   .date_col[data-v-uica23177efdef]:where([data-ar-design="classic"], [data-ar-design="classic"] *),
@@ -8749,10 +8752,6 @@ td:has(div)
 .attendance_table_wrap.separated_break_table
   .branch_id_col[data-v-uica23177efdef]:where([data-ar-design="classic"], [data-ar-design="classic"] *) {
   padding: 3px 4px;
-}
-.attendance_table_wrap.separated_break_table
-  .branchly_shift[data-v-uica23177efdef]:where([data-ar-design="classic"], [data-ar-design="classic"] *) {
-  padding: 3px 0;
 }
 .attendance_table_wrap
   .table_wrap
