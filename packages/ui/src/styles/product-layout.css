@@ -6711,12 +6711,15 @@ th.toggle[data-v-ui1e028877e6aa] {
 .attendance_table_wrap
   .branch_id_col[data-v-uica23177efdef],
 .attendance_table_wrap
-  .branchly_shift[data-v-uica23177efdef],
-.attendance_table_wrap
   .remark_col[data-v-uica23177efdef],
 .attendance_table_wrap
   .empty_col[data-v-uica23177efdef] {
   padding: 3px 8px;
+}
+/* 勤怠表と同じく、時刻の列には左右の余白を付けない。 */
+.attendance_table_wrap
+  .branchly_shift[data-v-uica23177efdef] {
+  padding: 3px 0;
 }
 .attendance_table_wrap.separated_break_table
   .date_col[data-v-uica23177efdef],
@@ -6725,10 +6728,6 @@ th.toggle[data-v-ui1e028877e6aa] {
 .attendance_table_wrap.separated_break_table
   .branch_id_col[data-v-uica23177efdef] {
   padding: 3px 4px;
-}
-.attendance_table_wrap.separated_break_table
-  .branchly_shift[data-v-uica23177efdef] {
-  padding: 3px 0;
 }
 .attendance_table_wrap
   .table_wrap
@@ -24680,10 +24679,15 @@ ul
 .date_col[data-v-ui040a3e8cc0ed],
 .work_type_col[data-v-ui040a3e8cc0ed],
 .hourly_paidhol_col[data-v-ui040a3e8cc0ed],
-.branchly_shift[data-v-ui040a3e8cc0ed],
 .branch_id_col[data-v-ui040a3e8cc0ed],
 .carfare_col[data-v-ui040a3e8cc0ed] {
   padding: 3px 8px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+/* 時刻の列幅は入力欄の幅に合わせてあるため、左右の余白を付けると入力欄の右側が切れる。 */
+.branchly_shift[data-v-ui040a3e8cc0ed] {
+  padding: 3px 0;
   overflow: hidden;
   white-space: nowrap;
 }
@@ -24720,10 +24724,6 @@ ul
 .attendance_table_wrap.separated_break_table
   .carfare_col[data-v-ui040a3e8cc0ed] {
   padding: 3px 5px;
-}
-.attendance_table_wrap.separated_break_table
-  .branchly_shift[data-v-ui040a3e8cc0ed] {
-  padding: 3px 0;
 }
 .operation_branchly_col[data-v-ui040a3e8cc0ed] {
   padding: 3px 0;
@@ -24947,10 +24947,6 @@ ul
 .attendance_table_wrap.separated_break_table
   .carfare_col[data-v-ui040a3e8cc0ed] {
   padding: 3px 4px;
-}
-.attendance_table_wrap.separated_break_table
-  .branchly_shift[data-v-ui040a3e8cc0ed] {
-  padding: 3px 0;
 }
 .attendance_table_wrap
   th[data-v-ui040a3e8cc0ed] {
